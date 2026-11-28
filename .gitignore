@@ -1,0 +1,13 @@
+# Scratch directories and tool caches
+.tmp/
+.codegraph/
+
+# Nested v0.4 package repositories keep their own history.
+/libraries/
+
+# Restored v0.3 source tree; each restored library keeps its own git history.
+/legacy/
+
+# Python tool caches
+__pycache__/
+

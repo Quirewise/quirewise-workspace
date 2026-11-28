@@ -1,0 +1,225 @@
+name: workspace-ci
+
+# Public CI runs a native workspace build without the private PDG/PDZ package.
+# When WORKSPACE_TOKEN is available, it runs the full private gate: full CTest,
+# PDG/PDZ labels and the complete conformance corpus.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      WORKSPACE_TOKEN: ${{ secrets.WORKSPACE_TOKEN }}
+      OWNER: ${{ github.repository_owner }}
+      HAS_TOKEN: ${{ secrets.WORKSPACE_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build
+          python -m pip install --upgrade build wheel
+
+      - name: Checkout workspace dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p workspace/libraries
+          clone_repo() {
+            repo="$1"
+            dest="$2"
+            if [ -d "$dest" ]; then return 0; fi
+            if [ -n "${WORKSPACE_TOKEN:-}" ]; then
+              if git clone --depth 1 "https://x-access-token:${WORKSPACE_TOKEN}@github.com/${OWNER}/$repo.git" "$dest"; then
+                return 0
+              fi
+              rm -rf "$dest"
+            fi
+            if git clone --depth 1 "https://github.com/${OWNER}/$repo.git" "$dest"; then
+              return 0
+            fi
+            echo "warning: cannot clone $repo; public CI will skip it" >&2
+            rm -rf "$dest"
+            return 0
+          }
+            clone_repo quirewise-core "workspace/libraries/quirewise-core"
+            clone_repo quirewise-base "workspace/libraries/quirewise-base"
+            clone_repo quirewise-txt "workspace/libraries/quirewise-txt"
+            clone_repo quirewise-pdf "workspace/libraries/quirewise-pdf"
+            clone_repo quirewise-office "workspace/libraries/quirewise-office"
+            clone_repo quirewise-ebook "workspace/libraries/quirewise-ebook"
+            clone_repo quirewise-image "workspace/libraries/quirewise-image"
+            clone_repo quirewise-page "workspace/libraries/quirewise-page"
+            clone_repo quirewise-pdg "workspace/libraries/quirewise-pdg"
+            clone_repo quirewise-archive "workspace/libraries/quirewise-archive"
+            clone_repo quirewise-data "workspace/libraries/quirewise-data"
+            clone_repo quirewise-vector "workspace/libraries/quirewise-vector"
+            clone_repo quirewise-media "workspace/libraries/quirewise-media"
+            clone_repo quirewise-xps "workspace/libraries/quirewise-xps"
+            clone_repo quirewise-cli "workspace/libraries/quirewise-cli"
+            clone_repo quirewise-conformance "workspace/libraries/quirewise-conformance"
+          clone_repo quirewise-dist Quirewise-dist
+
+      - name: Configure full workspace
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          cmake -S Quirewise-dist/build -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DQUIREWISE_WORKSPACE="$PWD/workspace" \
+            -DQUIREWISE_FLAVOR=full \
+            -DQUIREWISE_PRODUCT_VERSION=0.5.0
+
+      - name: Build full workspace
+        if: env.HAS_TOKEN == 'true'
+        run: cmake --build build
+
+      - name: Run full CTest
+        if: env.HAS_TOKEN == 'true'
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Run PDG/PDZ tests
+        if: env.HAS_TOKEN == 'true'
+        run: ctest --test-dir build -L pdg --output-on-failure
+
+      - name: Conformance
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          python workspace/libraries/quirewise-conformance/runner.py \
+            --quirewise build/quirewise-cli/quirewise \
+            --corpus workspace/libraries/quirewise-conformance/corpus/manifest.json \
+            --schema-dir workspace/docs/plan/v0.4/schema \
+            --report conformance.json
+
+      - name: Configure native workspace
+        if: env.HAS_TOKEN != 'true'
+        run: |
+          cmake -S Quirewise-dist/build -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DQUIREWISE_WORKSPACE="$PWD/workspace" \
+            -DQUIREWISE_FLAVOR=native \
+            -DQUIREWISE_PRODUCT_VERSION=0.5.0
+
+      - name: Build native workspace
+        if: env.HAS_TOKEN != 'true'
+        run: cmake --build build
+
+      - name: Run native CTest
+        if: env.HAS_TOKEN != 'true'
+        run: ctest --test-dir build --output-on-failure
+
+  macos:
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    env:
+      WORKSPACE_TOKEN: ${{ secrets.WORKSPACE_TOKEN }}
+      OWNER: ${{ github.repository_owner }}
+      HAS_TOKEN: ${{ secrets.WORKSPACE_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install build tools
+        run: |
+          brew install ninja
+          python -m pip install --upgrade build wheel
+
+      - name: Checkout workspace dependencies
+        run: |
+          set -euo pipefail
+          mkdir -p workspace/libraries
+          clone_repo() {
+            repo="$1"
+            dest="$2"
+            if [ -d "$dest" ]; then return 0; fi
+            if [ -n "${WORKSPACE_TOKEN:-}" ]; then
+              if git clone --depth 1 "https://x-access-token:${WORKSPACE_TOKEN}@github.com/${OWNER}/$repo.git" "$dest"; then
+                return 0
+              fi
+              rm -rf "$dest"
+            fi
+            if git clone --depth 1 "https://github.com/${OWNER}/$repo.git" "$dest"; then
+              return 0
+            fi
+            echo "warning: cannot clone $repo; public CI will skip it" >&2
+            rm -rf "$dest"
+            return 0
+          }
+            clone_repo quirewise-core "workspace/libraries/quirewise-core"
+            clone_repo quirewise-base "workspace/libraries/quirewise-base"
+            clone_repo quirewise-txt "workspace/libraries/quirewise-txt"
+            clone_repo quirewise-pdf "workspace/libraries/quirewise-pdf"
+            clone_repo quirewise-office "workspace/libraries/quirewise-office"
+            clone_repo quirewise-ebook "workspace/libraries/quirewise-ebook"
+            clone_repo quirewise-image "workspace/libraries/quirewise-image"
+            clone_repo quirewise-page "workspace/libraries/quirewise-page"
+            clone_repo quirewise-pdg "workspace/libraries/quirewise-pdg"
+            clone_repo quirewise-archive "workspace/libraries/quirewise-archive"
+            clone_repo quirewise-data "workspace/libraries/quirewise-data"
+            clone_repo quirewise-vector "workspace/libraries/quirewise-vector"
+            clone_repo quirewise-media "workspace/libraries/quirewise-media"
+            clone_repo quirewise-xps "workspace/libraries/quirewise-xps"
+            clone_repo quirewise-cli "workspace/libraries/quirewise-cli"
+            clone_repo quirewise-conformance "workspace/libraries/quirewise-conformance"
+          clone_repo quirewise-dist Quirewise-dist
+
+      - name: Configure full workspace
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          cmake -S Quirewise-dist/build -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DQUIREWISE_WORKSPACE="$PWD/workspace" \
+            -DQUIREWISE_FLAVOR=full \
+            -DQUIREWISE_PRODUCT_VERSION=0.5.0
+
+      - name: Build full workspace
+        if: env.HAS_TOKEN == 'true'
+        run: cmake --build build
+
+      - name: Run full CTest
+        if: env.HAS_TOKEN == 'true'
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Run PDG/PDZ tests
+        if: env.HAS_TOKEN == 'true'
+        run: ctest --test-dir build -L pdg --output-on-failure
+
+      - name: Conformance
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          python workspace/libraries/quirewise-conformance/runner.py \
+            --quirewise build/quirewise-cli/quirewise \
+            --corpus workspace/libraries/quirewise-conformance/corpus/manifest.json \
+            --schema-dir workspace/docs/plan/v0.4/schema \
+            --report conformance.json
+
+      - name: Configure native workspace
+        if: env.HAS_TOKEN != 'true'
+        run: |
+          cmake -S Quirewise-dist/build -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DQUIREWISE_WORKSPACE="$PWD/workspace" \
+            -DQUIREWISE_FLAVOR=native \
+            -DQUIREWISE_PRODUCT_VERSION=0.5.0
+
+      - name: Build native workspace
+        if: env.HAS_TOKEN != 'true'
+        run: cmake --build build
+
+      - name: Run native CTest
+        if: env.HAS_TOKEN != 'true'
+        run: ctest --test-dir build --output-on-failure

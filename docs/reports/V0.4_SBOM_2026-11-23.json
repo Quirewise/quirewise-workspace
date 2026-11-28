@@ -1,0 +1,31 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-23T00:00:00Z",
+    "component": {
+      "type": "application",
+      "name": "quirewise",
+      "version": "0.4.0",
+      "licenses": [{"license": {"id": "MIT"}}]
+    }
+  },
+  "components": [
+    {"type": "library", "name": "quirewise-core", "version": "0.4.0", "licenses": [{"license": {"id": "MIT"}}]},
+    {"type": "library", "name": "quirewise-txt", "version": "0.4.0", "licenses": [{"license": {"id": "MIT"}}]},
+    {"type": "library", "name": "quirewise-pdf", "version": "0.4.0", "licenses": [{"license": {"id": "MIT"}}]},
+    {"type": "library", "name": "quirewise-office", "version": "0.4.0", "licenses": [{"license": {"id": "MIT"}}]},
+    {"type": "library", "name": "quirewise-ebook", "version": "0.4.0", "licenses": [{"license": {"id": "MIT"}}]},
+    {"type": "application", "name": "quirewise-cli", "version": "0.4.0", "licenses": [{"license": {"id": "MIT"}}]},
+    {"type": "application", "name": "quirewise-conformance", "version": "0.4.0", "licenses": [{"license": {"id": "MIT"}}]}
+  ],
+  "dependencies": [
+    {"ref": "quirewise-txt", "dependsOn": ["quirewise-core"]},
+    {"ref": "quirewise-pdf", "dependsOn": ["quirewise-core"]},
+    {"ref": "quirewise-office", "dependsOn": ["quirewise-core"]},
+    {"ref": "quirewise-ebook", "dependsOn": ["quirewise-core"]},
+    {"ref": "quirewise-cli", "dependsOn": ["quirewise-core", "quirewise-txt", "quirewise-pdf", "quirewise-office", "quirewise-ebook"]},
+    {"ref": "quirewise-conformance", "dependsOn": ["quirewise-cli"]}
+  ]
+}

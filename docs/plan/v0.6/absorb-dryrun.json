@@ -1,0 +1,3150 @@
+{
+  "entries": [
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-runtime/include/quirewise/document.h",
+      "destination": "libraries/quirewise-base/include/quirewise/base/page_contract.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-runtime/include/quirewise/format.h",
+      "destination": "libraries/quirewise-base/include/quirewise/base/format.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-runtime/include/quirewise/runtime.h",
+      "destination": "libraries/quirewise-base/include/quirewise/base/runtime.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-runtime/include/quirewise/status.h",
+      "destination": "libraries/quirewise-base/include/quirewise/base/status.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-runtime/src/runtime.c",
+      "destination": "libraries/quirewise-base/src/v03/runtime/src/runtime.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-compression/include/quirewise/compression.h",
+      "destination": "libraries/quirewise-base/include/quirewise/base/compression.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-compression/src/checksum.c",
+      "destination": "libraries/quirewise-base/src/v03/compression/src/checksum.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-compression/src/deflate.c",
+      "destination": "libraries/quirewise-base/src/v03/compression/src/deflate.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-compression/src/deflate_encode.c",
+      "destination": "libraries/quirewise-base/src/v03/compression/src/deflate_encode.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-compression/src/internal/lzma.c",
+      "destination": "libraries/quirewise-base/src/v03/compression/src/internal/lzma.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-compression/src/internal/qw_lzma.h",
+      "destination": "libraries/quirewise-base/src/v03/compression/src/internal/qw_lzma.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-compression/src/internal/xz_dec.c",
+      "destination": "libraries/quirewise-base/src/v03/compression/src/internal/xz_dec.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-compression/src/internal/xz_dec.h",
+      "destination": "libraries/quirewise-base/src/v03/compression/src/internal/xz_dec.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-compression/src/seven_zip.c",
+      "destination": "libraries/quirewise-base/src/v03/compression/src/seven_zip.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-compression/src/xz.c",
+      "destination": "libraries/quirewise-base/src/v03/compression/src/xz.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-compression/src/zlib.c",
+      "destination": "libraries/quirewise-base/src/v03/compression/src/zlib.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-crypto/include/quirewise/crypto.h",
+      "destination": "libraries/quirewise-base/include/quirewise/base/crypto.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-crypto/src/aes128.c",
+      "destination": "libraries/quirewise-base/src/v03/crypto/src/aes128.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-crypto/src/aes256.c",
+      "destination": "libraries/quirewise-base/src/v03/crypto/src/aes256.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-crypto/src/blowfish.c",
+      "destination": "libraries/quirewise-base/src/v03/crypto/src/blowfish.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-crypto/src/blowfish_tables.c",
+      "destination": "libraries/quirewise-base/src/v03/crypto/src/blowfish_tables.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-crypto/src/crypto.c",
+      "destination": "libraries/quirewise-base/src/v03/crypto/src/crypto.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-crypto/src/founder_keystream.c",
+      "destination": "libraries/quirewise-base/src/v03/crypto/src/founder_keystream.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-crypto/src/md5.c",
+      "destination": "libraries/quirewise-base/src/v03/crypto/src/md5.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-crypto/src/pdg_des_tables.c",
+      "destination": "libraries/quirewise-base/src/v03/crypto/src/pdg_des_tables.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-crypto/src/pdg_deslike.c",
+      "destination": "libraries/quirewise-base/src/v03/crypto/src/pdg_deslike.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-crypto/src/ripemd128.c",
+      "destination": "libraries/quirewise-base/src/v03/crypto/src/ripemd128.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-crypto/src/sha2.c",
+      "destination": "libraries/quirewise-base/src/v03/crypto/src/sha2.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-crypto/src/tea.c",
+      "destination": "libraries/quirewise-base/src/v03/crypto/src/tea.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-charset/include/quirewise/charset.h",
+      "destination": "libraries/quirewise-base/include/quirewise/base/charset.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-charset/src/charset.c",
+      "destination": "libraries/quirewise-base/src/v03/charset/src/charset.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "base",
+      "package": "quirewise-base",
+      "source": "legacy/v0.3/libraries/quirewise-charset/src/charset_tables.h",
+      "destination": "libraries/quirewise-base/src/v03/charset/src/charset_tables.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/include/quirewise/data.h",
+      "destination": "libraries/quirewise-data/include/quirewise/data/internal/data.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/include/quirewise/docbook.h",
+      "destination": "libraries/quirewise-data/include/quirewise/data/internal/docbook.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/include/quirewise/opml.h",
+      "destination": "libraries/quirewise-data/include/quirewise/data/internal/opml.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/include/quirewise/xml.h",
+      "destination": "libraries/quirewise-data/include/quirewise/data/internal/xml.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/core/architecture_metadata.h",
+      "destination": "libraries/quirewise-data/src/v03/data/src/core/architecture_metadata.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/core/audio_document.h",
+      "destination": "libraries/quirewise-data/src/v03/data/src/core/audio_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/core/data_document.c",
+      "destination": "libraries/quirewise-data/src/v03/data/src/core/data_document.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/core/data_document.h",
+      "destination": "libraries/quirewise-data/src/v03/data/src/core/data_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/core/data_writer_registry.c",
+      "destination": "libraries/quirewise-data/src/v03/data/src/core/data_writer_registry.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/core/format_registry.h",
+      "destination": "libraries/quirewise-data/src/v03/data/src/core/format_registry.h",
+      "include_changes": 2,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/core/layout_document.h",
+      "destination": "libraries/quirewise-data/src/v03/data/src/core/layout_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/core/page_document.h",
+      "destination": "libraries/quirewise-data/src/v03/data/src/core/page_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/core/spreadsheet_document.h",
+      "destination": "libraries/quirewise-data/src/v03/data/src/core/spreadsheet_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/core/subtitle_document.h",
+      "destination": "libraries/quirewise-data/src/v03/data/src/core/subtitle_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/core/text_buffer.h",
+      "destination": "libraries/quirewise-data/src/v03/data/src/core/text_buffer.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/core/writer_registry.h",
+      "destination": "libraries/quirewise-data/src/v03/data/src/core/writer_registry.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/core/xml_api.c",
+      "destination": "libraries/quirewise-data/src/v03/data/src/core/xml_api.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/core/xml_parser.c",
+      "destination": "libraries/quirewise-data/src/v03/data/src/core/xml_parser.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/core/xml_parser.h",
+      "destination": "libraries/quirewise-data/src/v03/data/src/core/xml_parser.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/formats/text/data_api.c",
+      "destination": "libraries/quirewise-data/src/v03/data/src/formats/text/data_api.c",
+      "include_changes": 2,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/formats/text/data_parser_internal.h",
+      "destination": "libraries/quirewise-data/src/v03/data/src/formats/text/data_parser_internal.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/formats/text/data_write_api.c",
+      "destination": "libraries/quirewise-data/src/v03/data/src/formats/text/data_write_api.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/formats/text/docbook_format.c",
+      "destination": "libraries/quirewise-data/src/v03/data/src/formats/text/docbook_format.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/formats/text/json_format.c",
+      "destination": "libraries/quirewise-data/src/v03/data/src/formats/text/json_format.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/formats/text/opml_format.c",
+      "destination": "libraries/quirewise-data/src/v03/data/src/formats/text/opml_format.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/formats/text/toml_format.c",
+      "destination": "libraries/quirewise-data/src/v03/data/src/formats/text/toml_format.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/formats/text/vcard_format.c",
+      "destination": "libraries/quirewise-data/src/v03/data/src/formats/text/vcard_format.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/formats/text/xml_format.c",
+      "destination": "libraries/quirewise-data/src/v03/data/src/formats/text/xml_format.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/formats/text/xml_format_internal.h",
+      "destination": "libraries/quirewise-data/src/v03/data/src/formats/text/xml_format_internal.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "data",
+      "package": "quirewise-data",
+      "source": "legacy/v0.3/libraries/quirewise-data/src/formats/text/yaml_format.c",
+      "destination": "libraries/quirewise-data/src/v03/data/src/formats/text/yaml_format.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/include/quirewise/archive.h",
+      "destination": "libraries/quirewise-archive/include/quirewise/archive/internal/archive.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/include/quirewise/rar.h",
+      "destination": "libraries/quirewise-archive/src/v03/archive/include/quirewise/rar.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/include/quirewise/seven_zip.h",
+      "destination": "libraries/quirewise-archive/src/v03/archive/include/quirewise/seven_zip.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/core/architecture_metadata.h",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/core/architecture_metadata.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/core/byte_utils.h",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/core/byte_utils.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/core/crc32.h",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/core/crc32.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/core/page_document.h",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/core/page_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/archive_api.c",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/archive_api.c",
+      "include_changes": 2,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/rar4_filename_parser.c",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/rar4_filename_parser.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/rar4_filename_parser.h",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/rar4_filename_parser.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/rar4_parser.c",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/rar4_parser.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/rar4_parser.h",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/rar4_parser.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/rar5_parser.c",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/rar5_parser.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/rar5_parser.h",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/rar5_parser.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/rar_api.c",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/rar_api.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/rar_parser.h",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/rar_parser.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/seven_zip_api.c",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/seven_zip_api.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/seven_zip_codec.c",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/seven_zip_codec.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/seven_zip_codec.h",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/seven_zip_codec.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/seven_zip_extract.c",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/seven_zip_extract.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/seven_zip_extract.h",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/seven_zip_extract.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/seven_zip_files_info.c",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/seven_zip_files_info.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/seven_zip_files_info.h",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/seven_zip_files_info.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/seven_zip_header_info.c",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/seven_zip_header_info.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/seven_zip_header_info.h",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/seven_zip_header_info.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/seven_zip_native.c",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/seven_zip_native.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/seven_zip_native.h",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/seven_zip_native.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/seven_zip_streams.c",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/seven_zip_streams.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/seven_zip_streams.h",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/seven_zip_streams.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/tar_native.c",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/tar_native.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/tar_native.h",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/tar_native.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/zip_native.c",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/zip_native.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/archive/zip_native.h",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/archive/zip_native.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "archive",
+      "package": "quirewise-archive",
+      "source": "legacy/v0.3/libraries/quirewise-archive/src/formats/image/image_internal.h",
+      "destination": "libraries/quirewise-archive/src/v03/archive/src/formats/image/image_internal.h",
+      "include_changes": 2,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/include/quirewise/image.h",
+      "destination": "libraries/quirewise-image/include/quirewise/image/internal/image.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/include/quirewise/image_folder.h",
+      "destination": "libraries/quirewise-image/src/v03/image/include/quirewise/image_folder.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/include/quirewise/image_processing.h",
+      "destination": "libraries/quirewise-image/src/v03/image/include/quirewise/image_processing.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/core/architecture_metadata.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/core/architecture_metadata.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/core/byte_utils.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/core/byte_utils.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/core/natural_sort.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/core/natural_sort.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/core/natural_sort.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/core/natural_sort.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/core/page_document.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/core/page_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/core/platform_unicode.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/core/platform_unicode.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/core/platform_unicode.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/core/platform_unicode.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/apng_probe.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/apng_probe.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/bmp_decoder.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/bmp_decoder.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/dcm_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/dcm_codec.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/dds_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/dds_codec.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/exr_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/exr_codec.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/extra_encode.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/extra_encode.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/gif_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/gif_codec.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/gif_encode.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/gif_encode.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/hdr_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/hdr_codec.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/heif_parser.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/heif_parser.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/icns_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/icns_codec.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/icon_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/icon_codec.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/image_api.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/image_api.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/image_decode.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/image_decode.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/image_encode.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/image_encode.c",
+      "include_changes": 2,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/image_folder_parser.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/image_folder_parser.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/image_internal.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/image_internal.h",
+      "include_changes": 2,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/image_name.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/image_name.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/image_name.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/image_name.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/image_processing_api.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/image_processing_api.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jp2_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jp2_codec.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jp2_dwt.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jp2_dwt.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jp2_dwt.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jp2_dwt.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jp2_mq.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jp2_mq.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jp2_mq.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jp2_mq.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jp2_packed_headers.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jp2_packed_headers.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jp2_packed_headers.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jp2_packed_headers.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jp2_packet_body.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jp2_packet_body.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jp2_packet_body.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jp2_packet_body.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jp2_packet_header.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jp2_packet_header.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jp2_packet_header.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jp2_packet_header.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jp2_packet_progression.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jp2_packet_progression.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jp2_packet_progression.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jp2_packet_progression.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jp2_parser.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jp2_parser.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jp2_tier1_decoder.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jp2_tier1_decoder.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jp2_tier1_decoder.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jp2_tier1_decoder.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jp2_tier1_model.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jp2_tier1_model.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jp2_tier1_model.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jp2_tier1_model.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jpeg_decoder.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jpeg_decoder.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jpeg_decoder.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jpeg_decoder.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jpeg_encode.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jpeg_encode.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jpeg_parser.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jpeg_parser.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/jxl_parser.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/jxl_parser.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/miff_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/miff_codec.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/mng_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/mng_codec.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/optional_codec_stubs.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/optional_codec_stubs.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/pcx_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/pcx_codec.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/pfm_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/pfm_codec.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/pic_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/pic_codec.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/png_decoder.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/png_decoder.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/pnm_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/pnm_codec.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/psb_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/psb_codec.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/qoi_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/qoi_codec.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/ras_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/ras_codec.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/raw_parser.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/raw_parser.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/scan_advanced_geometry.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/scan_advanced_geometry.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/scan_advanced_geometry.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/scan_advanced_geometry.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/scan_geometry.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/scan_geometry.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/scan_geometry.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/scan_geometry.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/scan_tone.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/scan_tone.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/scan_tone.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/scan_tone.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/sgi_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/sgi_codec.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/simple_encode.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/simple_encode.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/tga_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/tga_codec.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/tiff_decode.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/tiff_decode.c",
+      "include_changes": 2,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/tiff_decode.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/tiff_decode.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/wbmp_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/wbmp_codec.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/webp_encode.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/webp_encode.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/webp_lossless.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/webp_lossless.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/webp_parser.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/webp_parser.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/webp_vp8.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/webp_vp8.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/webp_vp8_probs.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/webp_vp8_probs.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/webp_vp8_quant.h",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/webp_vp8_quant.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/webp_vp8_reconstruct.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/webp_vp8_reconstruct.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/xbm_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/xbm_codec.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/xcf_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/xcf_codec.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "image",
+      "package": "quirewise-image",
+      "source": "legacy/v0.3/libraries/quirewise-image/src/formats/image/xpm_codec.c",
+      "destination": "libraries/quirewise-image/src/v03/image/src/formats/image/xpm_codec.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/include/quirewise/caj.h",
+      "destination": "libraries/quirewise-page/src/v03/page/include/quirewise/caj.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/include/quirewise/ceb.h",
+      "destination": "libraries/quirewise-page/src/v03/page/include/quirewise/ceb.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/include/quirewise/djvu.h",
+      "destination": "libraries/quirewise-page/src/v03/page/include/quirewise/djvu.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/include/quirewise/page_status.h",
+      "destination": "libraries/quirewise-page/src/v03/page/include/quirewise/page_status.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/include/quirewise/uvz_parser.h",
+      "destination": "libraries/quirewise-page/src/v03/page/include/quirewise/uvz_parser.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/core/architecture_metadata.h",
+      "destination": "libraries/quirewise-page/src/v03/page/src/core/architecture_metadata.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/core/audio_document.h",
+      "destination": "libraries/quirewise-page/src/v03/page/src/core/audio_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/core/byte_utils.h",
+      "destination": "libraries/quirewise-page/src/v03/page/src/core/byte_utils.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/core/data_document.h",
+      "destination": "libraries/quirewise-page/src/v03/page/src/core/data_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/core/format_registry.h",
+      "destination": "libraries/quirewise-page/src/v03/page/src/core/format_registry.h",
+      "include_changes": 2,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/core/layout_document.h",
+      "destination": "libraries/quirewise-page/src/v03/page/src/core/layout_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/core/natural_sort.c",
+      "destination": "libraries/quirewise-page/src/v03/page/src/core/natural_sort.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/core/natural_sort.h",
+      "destination": "libraries/quirewise-page/src/v03/page/src/core/natural_sort.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/core/page_document.h",
+      "destination": "libraries/quirewise-page/src/v03/page/src/core/page_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/core/spreadsheet_document.h",
+      "destination": "libraries/quirewise-page/src/v03/page/src/core/spreadsheet_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/core/subtitle_document.h",
+      "destination": "libraries/quirewise-page/src/v03/page/src/core/subtitle_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/archive/zip_native.h",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/archive/zip_native.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/caj/caj_parser_core.c",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/caj/caj_parser_core.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/caj/caj_parser_internal.h",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/caj/caj_parser_internal.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/ceb/ceb_format.c",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/ceb/ceb_format.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/ceb/ceb_internal.h",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/ceb/ceb_internal.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/ceb/ceb_pdf.c",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/ceb/ceb_pdf.c",
+      "include_changes": 2,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/djvu/djvu_api.c",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/djvu/djvu_api.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/djvu/djvu_bzz.c",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/djvu/djvu_bzz.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/djvu/djvu_bzz.h",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/djvu/djvu_bzz.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/djvu/djvu_doc.c",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/djvu/djvu_doc.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/djvu/djvu_doc.h",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/djvu/djvu_doc.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/djvu/djvu_iff.c",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/djvu/djvu_iff.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/djvu/djvu_iff.h",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/djvu/djvu_iff.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/djvu/djvu_iw44.c",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/djvu/djvu_iw44.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/djvu/djvu_iw44.h",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/djvu/djvu_iw44.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/djvu/djvu_iw44_zigzag.c",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/djvu/djvu_iw44_zigzag.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/djvu/djvu_jb2.c",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/djvu/djvu_jb2.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/djvu/djvu_jb2.h",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/djvu/djvu_jb2.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/djvu/djvu_parser.c",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/djvu/djvu_parser.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/djvu/djvu_parser.h",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/djvu/djvu_parser.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/djvu/djvu_zp.c",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/djvu/djvu_zp.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/djvu/djvu_zp.h",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/djvu/djvu_zp.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/djvu/djvu_zp_table.c",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/djvu/djvu_zp_table.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-page/src/formats/uvz/uvz_parser.c",
+      "destination": "libraries/quirewise-page/src/v03/page/src/formats/uvz/uvz_parser.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/include/pdg.h",
+      "destination": "libraries/quirewise-page/include/quirewise/page/internal/pdg.h",
+      "include_changes": 0,
+      "changed": false
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/include/pdz.h",
+      "destination": "libraries/quirewise-page/include/quirewise/page/internal/pdz.h",
+      "include_changes": 0,
+      "changed": false
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/include/pdz_pdf.h",
+      "destination": "libraries/quirewise-page/src/v03/pdg/include/pdz_pdf.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/core/byte_utils.h",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/core/byte_utils.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/djvu/djvu_parser.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/djvu/djvu_parser.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/djvu/djvu_parser.h",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/djvu/djvu_parser.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/image/image_backend.h",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/image/image_backend.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdg/pdg_crypto.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdg/pdg_crypto.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdg/pdg_decoder.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdg/pdg_decoder.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdg/pdg_djvu.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdg/pdg_djvu.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdg/pdg_fax.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdg/pdg_fax.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdg/pdg_fax.h",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdg/pdg_fax.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdg/pdg_fax_encode.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdg/pdg_fax_encode.c",
+      "include_changes": 0,
+      "changed": false
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdg/pdg_fax_tables.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdg/pdg_fax_tables.c",
+      "include_changes": 0,
+      "changed": false
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdg/pdg_format.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdg/pdg_format.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdg/pdg_internal.h",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdg/pdg_internal.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdg/pdg_parallel.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdg/pdg_parallel.c",
+      "include_changes": 0,
+      "changed": false
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdg/pdg_path.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdg/pdg_path.c",
+      "include_changes": 0,
+      "changed": false
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdg/pdg_render.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdg/pdg_render.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdg/pdg_special.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdg/pdg_special.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdg/pdg_tiff.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdg/pdg_tiff.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdz/pdz_blowfish.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdz/pdz_blowfish.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdz/pdz_container.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdz/pdz_container.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdz/pdz_crypto.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdz/pdz_crypto.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdz/pdz_inflate.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdz/pdz_inflate.c",
+      "include_changes": 0,
+      "changed": false
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdz/pdz_inforule.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdz/pdz_inforule.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdz/pdz_internal.h",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdz/pdz_internal.h",
+      "include_changes": 0,
+      "changed": false
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdz/pdz_pdf.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdz/pdz_pdf.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdz/pdz_ssct.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdz/pdz_ssct.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-pdg/src/formats/pdz/pdz_tea.c",
+      "destination": "libraries/quirewise-page/src/v03/pdg/src/formats/pdz/pdz_tea.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-comic/include/quirewise/comic.h",
+      "destination": "libraries/quirewise-page/include/quirewise/page/internal/comic.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-comic/src/core/byte_utils.h",
+      "destination": "libraries/quirewise-page/src/v03/comic/src/core/byte_utils.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-comic/src/core/natural_sort.c",
+      "destination": "libraries/quirewise-page/src/v03/comic/src/core/natural_sort.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-comic/src/core/natural_sort.h",
+      "destination": "libraries/quirewise-page/src/v03/comic/src/core/natural_sort.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "page",
+      "package": "quirewise-page",
+      "source": "legacy/v0.3/libraries/quirewise-comic/src/formats/comic/comic_parser.c",
+      "destination": "libraries/quirewise-page/src/v03/comic/src/formats/comic/comic_parser.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "vector",
+      "package": "quirewise-vector",
+      "source": "legacy/v0.3/libraries/quirewise-vector/include/quirewise/cad.h",
+      "destination": "libraries/quirewise-vector/src/v03/vector/include/quirewise/cad.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "vector",
+      "package": "quirewise-vector",
+      "source": "legacy/v0.3/libraries/quirewise-vector/include/quirewise/svg.h",
+      "destination": "libraries/quirewise-vector/src/v03/vector/include/quirewise/svg.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "vector",
+      "package": "quirewise-vector",
+      "source": "legacy/v0.3/libraries/quirewise-vector/include/quirewise/svgz.h",
+      "destination": "libraries/quirewise-vector/src/v03/vector/include/quirewise/svgz.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "vector",
+      "package": "quirewise-vector",
+      "source": "legacy/v0.3/libraries/quirewise-vector/src/core/byte_utils.h",
+      "destination": "libraries/quirewise-vector/src/v03/vector/src/core/byte_utils.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "vector",
+      "package": "quirewise-vector",
+      "source": "legacy/v0.3/libraries/quirewise-vector/src/core/xml_parser.h",
+      "destination": "libraries/quirewise-vector/src/v03/vector/src/core/xml_parser.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "vector",
+      "package": "quirewise-vector",
+      "source": "legacy/v0.3/libraries/quirewise-vector/src/formats/cad/cad_internal.h",
+      "destination": "libraries/quirewise-vector/src/v03/vector/src/formats/cad/cad_internal.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "vector",
+      "package": "quirewise-vector",
+      "source": "legacy/v0.3/libraries/quirewise-vector/src/formats/cad/cad_model.c",
+      "destination": "libraries/quirewise-vector/src/v03/vector/src/formats/cad/cad_model.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "vector",
+      "package": "quirewise-vector",
+      "source": "legacy/v0.3/libraries/quirewise-vector/src/formats/cad/cad_parse.c",
+      "destination": "libraries/quirewise-vector/src/v03/vector/src/formats/cad/cad_parse.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "vector",
+      "package": "quirewise-vector",
+      "source": "legacy/v0.3/libraries/quirewise-vector/src/formats/cad/cad_render.c",
+      "destination": "libraries/quirewise-vector/src/v03/vector/src/formats/cad/cad_render.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "vector",
+      "package": "quirewise-vector",
+      "source": "legacy/v0.3/libraries/quirewise-vector/src/formats/cad/dwg_parse.c",
+      "destination": "libraries/quirewise-vector/src/v03/vector/src/formats/cad/dwg_parse.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "vector",
+      "package": "quirewise-vector",
+      "source": "legacy/v0.3/libraries/quirewise-vector/src/formats/cad/dwg_r21.c",
+      "destination": "libraries/quirewise-vector/src/v03/vector/src/formats/cad/dwg_r21.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "vector",
+      "package": "quirewise-vector",
+      "source": "legacy/v0.3/libraries/quirewise-vector/src/formats/svg/svg_api.c",
+      "destination": "libraries/quirewise-vector/src/v03/vector/src/formats/svg/svg_api.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "vector",
+      "package": "quirewise-vector",
+      "source": "legacy/v0.3/libraries/quirewise-vector/src/formats/svg/svg_limits.h",
+      "destination": "libraries/quirewise-vector/src/v03/vector/src/formats/svg/svg_limits.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "vector",
+      "package": "quirewise-vector",
+      "source": "legacy/v0.3/libraries/quirewise-vector/src/formats/svg/svg_native.h",
+      "destination": "libraries/quirewise-vector/src/v03/vector/src/formats/svg/svg_native.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "vector",
+      "package": "quirewise-vector",
+      "source": "legacy/v0.3/libraries/quirewise-vector/src/formats/svg/svg_parser.c",
+      "destination": "libraries/quirewise-vector/src/v03/vector/src/formats/svg/svg_parser.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "vector",
+      "package": "quirewise-vector",
+      "source": "legacy/v0.3/libraries/quirewise-vector/src/formats/svg/svg_renderer.c",
+      "destination": "libraries/quirewise-vector/src/v03/vector/src/formats/svg/svg_renderer.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "vector",
+      "package": "quirewise-vector",
+      "source": "legacy/v0.3/libraries/quirewise-vector/src/formats/svg/svgz_api.c",
+      "destination": "libraries/quirewise-vector/src/v03/vector/src/formats/svg/svgz_api.c",
+      "include_changes": 2,
+      "changed": true
+    },
+    {
+      "target": "vector",
+      "package": "quirewise-vector",
+      "source": "legacy/v0.3/libraries/quirewise-vector/src/formats/svg/svgz_parser_internal.h",
+      "destination": "libraries/quirewise-vector/src/v03/vector/src/formats/svg/svgz_parser_internal.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/include/quirewise/spreadsheet.h",
+      "destination": "libraries/quirewise-office/include/quirewise/office/internal/spreadsheet.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/core/architecture_metadata.h",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/core/architecture_metadata.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/core/audio_document.h",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/core/audio_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/core/data_document.h",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/core/data_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/core/format_registry.h",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/core/format_registry.h",
+      "include_changes": 2,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/core/html_output.c",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/core/html_output.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/core/html_output.h",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/core/html_output.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/core/layout_document.h",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/core/layout_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/core/spreadsheet_document.c",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/core/spreadsheet_document.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/core/spreadsheet_document.h",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/core/spreadsheet_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/core/subtitle_document.h",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/core/subtitle_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/core/text_buffer.h",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/core/text_buffer.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/core/xml_parser.h",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/core/xml_parser.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/formats/archive/ole_compound.c",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/formats/archive/ole_compound.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/formats/archive/ole_compound.h",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/formats/archive/ole_compound.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/formats/archive/zip_native.h",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/formats/archive/zip_native.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/formats/spreadsheet/ods_format.c",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/formats/spreadsheet/ods_format.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/formats/spreadsheet/spreadsheet_api.c",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/formats/spreadsheet/spreadsheet_api.c",
+      "include_changes": 2,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/formats/spreadsheet/spreadsheet_parser_internal.h",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/formats/spreadsheet/spreadsheet_parser_internal.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/formats/spreadsheet/xls_format.c",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/formats/spreadsheet/xls_format.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/formats/spreadsheet/xlsx_format.c",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/formats/spreadsheet/xlsx_format.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/formats/text/csv_format.c",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/formats/text/csv_format.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "office",
+      "package": "quirewise-office",
+      "source": "legacy/v0.3/libraries/quirewise-spreadsheet/src/formats/text/spreadsheet_writer.c",
+      "destination": "libraries/quirewise-office/src/v03/spreadsheet/src/formats/text/spreadsheet_writer.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/include/quirewise/asciidoc.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/include/quirewise/asciidoc.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/include/quirewise/html_grid.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/include/quirewise/html_grid.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/include/quirewise/latex.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/include/quirewise/latex.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/include/quirewise/man.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/include/quirewise/man.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/include/quirewise/markdown.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/include/quirewise/markdown.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/include/quirewise/mediawiki.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/include/quirewise/mediawiki.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/include/quirewise/org.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/include/quirewise/org.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/include/quirewise/plain_text.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/include/quirewise/plain_text.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/include/quirewise/rst.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/include/quirewise/rst.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/include/quirewise/rtf.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/include/quirewise/rtf.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/include/quirewise/textile.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/include/quirewise/textile.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/include/quirewise/typst.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/include/quirewise/typst.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/core/architecture_metadata.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/core/architecture_metadata.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/core/audio_document.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/core/audio_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/core/byte_utils.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/core/byte_utils.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/core/data_document.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/core/data_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/core/format_registry.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/core/format_registry.h",
+      "include_changes": 2,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/core/layout_document.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/core/layout_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/core/spreadsheet_document.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/core/spreadsheet_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/core/subtitle_document.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/core/subtitle_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/core/text_buffer.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/core/text_buffer.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/spreadsheet/html_grid.c",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/spreadsheet/html_grid.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/spreadsheet/html_grid.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/spreadsheet/html_grid.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/adoc_format.c",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/adoc_format.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/latex_format.c",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/latex_format.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/man_format.c",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/man_format.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/markdown_api.c",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/markdown_api.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/markdown_format.c",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/markdown_format.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/markdown_format.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/markdown_format.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/markdown_html.c",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/markdown_html.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/markdown_parser.c",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/markdown_parser.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/markdown_parser.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/markdown_parser.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/mediawiki_format.c",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/mediawiki_format.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/org_format.c",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/org_format.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/plain_text_api.c",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/plain_text_api.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/rst_format.c",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/rst_format.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/rtf_api.c",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/rtf_api.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/rtf_parser.c",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/rtf_parser.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/rtf_parser.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/rtf_parser.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/rtf_picture_parser.c",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/rtf_picture_parser.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/rtf_picture_parser.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/rtf_picture_parser.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/textile_format.c",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/textile_format.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/txt_format.c",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/txt_format.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/txt_format.h",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/txt_format.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "txt",
+      "package": "quirewise-txt",
+      "source": "legacy/v0.3/libraries/quirewise-text/src/formats/text/typst_format.c",
+      "destination": "libraries/quirewise-txt/src/v03/text/src/formats/text/typst_format.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/include/quirewise/epub.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/include/quirewise/epub.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/include/quirewise/fb2.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/include/quirewise/fb2.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/include/quirewise/htmlz.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/include/quirewise/htmlz.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/include/quirewise/mdd.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/include/quirewise/mdd.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/include/quirewise/mdx.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/include/quirewise/mdx.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/include/quirewise/mobi.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/include/quirewise/mobi.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/include/quirewise/pml.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/include/quirewise/pml.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/include/quirewise/text_archive.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/include/quirewise/text_archive.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/core/architecture_metadata.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/core/architecture_metadata.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/core/audio_document.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/core/audio_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/core/byte_utils.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/core/byte_utils.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/core/data_document.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/core/data_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/core/ebook_status.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/core/ebook_status.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/core/format_registry.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/core/format_registry.h",
+      "include_changes": 2,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/core/layout_document.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/core/layout_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/core/spreadsheet_document.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/core/spreadsheet_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/core/subtitle_document.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/core/subtitle_document.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/core/text_buffer.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/core/text_buffer.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/core/xml_parser.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/core/xml_parser.h",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/archive/zip_native.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/archive/zip_native.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/ebook/fb2_api.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/ebook/fb2_api.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/ebook/fb2_format.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/ebook/fb2_format.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/ebook/fb2_format.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/ebook/fb2_format.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/ebook/fb2_image_resources.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/ebook/fb2_image_resources.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/ebook/fb2_image_resources.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/ebook/fb2_image_resources.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/ebook/fb2_parser.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/ebook/fb2_parser.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/ebook/mobi_api.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/ebook/mobi_api.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/ebook/mobi_internal.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/ebook/mobi_internal.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/ebook/mobi_markup.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/ebook/mobi_markup.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/ebook/mobi_native_probe.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/ebook/mobi_native_probe.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/ebook/mobi_palm_doc.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/ebook/mobi_palm_doc.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/ebook/palm_doc_codec.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/ebook/palm_doc_codec.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/epub/epub_api.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/epub/epub_api.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/epub/epub_native.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/epub/epub_native.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/epub/epub_native.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/epub/epub_native.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/mdict/mdd_api.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/mdict/mdd_api.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/mdict/mdd_format.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/mdict/mdd_format.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/mdict/mdict_container.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/mdict/mdict_container.c",
+      "include_changes": 3,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/mdict/mdict_internal.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/mdict/mdict_internal.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/mdict/mdict_render.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/mdict/mdict_render.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/mdict/mdx_api.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/mdict/mdx_api.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/mdict/mdx_format.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/mdict/mdx_format.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/text/archive_writers.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/text/archive_writers.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/text/html_probe.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/text/html_probe.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/text/html_probe.h",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/text/html_probe.h",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/text/htmlz_api.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/text/htmlz_api.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/text/pml_api.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/text/pml_api.c",
+      "include_changes": 0,
+      "changed": true
+    },
+    {
+      "target": "ebook",
+      "package": "quirewise-ebook",
+      "source": "legacy/v0.3/libraries/quirewise-ebook/src/formats/text/text_archive_api.c",
+      "destination": "libraries/quirewise-ebook/src/v03/ebook/src/formats/text/text_archive_api.c",
+      "include_changes": 1,
+      "changed": true
+    },
+    {
+      "target": "media",
+      "package": "quirewise-media",
+      "status": "missing-package"
+    }
+  ],
+  "counts": {
+    "files": 393,
+    "targets": 10,
+    "missing_packages": 1
+  }
+}
