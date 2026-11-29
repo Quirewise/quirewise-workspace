@@ -174,9 +174,11 @@ SHA256SUMS, manifest.json, sbom.cdx.json
 
 当前只在 Windows x64 上产出；Linux/macOS 已进入 CI，但尚未产出正式产物。
 
-> 说明：`0.5.0` 产物是 0.5.0 发布基线，构建于 v0.6–v0.8 源码里程碑之前，
-> 因此不含 PDF 合并/拆分、PDF/A、CCITT 与 JBIG2。v0.6–v0.8 尚未重新打包；
-> 版本号与发布节奏需要 owner 决策。
+> 说明：仓库内 `dist/0.5.0` 产物是 0.5.0 发布基线，构建于 v0.6–v0.8 源码里程碑之前，
+> 因此不含 PDF 合并/拆分、PDF/A、CCITT 与 JBIG2。2026-11-29 已用当前 HEAD 在
+> 临时目录重建并验证 native（14 providers）与 full（55 providers）产物，
+> `verify_release.py` 全绿；正式重新打包与版本号仍需 owner 决策，见
+> [V0.8_RELEASE_REBUILD_2026-11-29.md](docs/reports/V0.8_RELEASE_REBUILD_2026-11-29.md)。
 
 ## 边界与已知限制
 
