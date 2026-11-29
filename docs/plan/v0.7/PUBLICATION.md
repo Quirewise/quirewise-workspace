@@ -46,13 +46,14 @@ native，不跑 PDG/PDZ。
 | `quirewise-pdg` | 全部 PDG/PDZ reader、crypto、render、fixtures、7 条专项测试 |
 | `quirewise-page` | 仅通用 page/comic，不含 PDG/PDZ 代码 |
 | `quirewise-base` | PDG crypto 与 `qwbase_crypto_pdg_*` 已移出 |
-| `quirewise-conformance` | 仍保留 `corpus/ci/page/*.pdg|.pdz` 与 damaged 用例；仓库当前已 public，需要复核 |
+| `quirewise-conformance` | 4 个 PDG/PDZ 夹具（synthetic、CC0-1.0、redistributable），无第三方内容 |
 
 **当前状态（2026-11-29）**：17 个仓库已 public，`quirewise-pdg` 保持 private。
 
 1. `quirewise-pdg` 仍为 private；PDG/PDZ 实现不公开。
-2. `quirewise-conformance` 已 public，但其中仍有 PDG/PDZ 语料；需要在版权复核后
-   移入私有 PDG 仓库或做脱敏处理。
+2. `quirewise-conformance` 的 PDG/PDZ 夹具已完成复核（2026-11-29）：4 个文件均为
+   `synthetic` / `synthetic-generator`、CC0-1.0、`redistributable`，大小 109–379 字节，
+   不含第三方版权内容；保留在公开仓库，不涉及 PDG/PDZ 实现代码。
 3. 18 个仓库的 git 历史已重写为单提交，旧历史不再随仓库公开。
 4. 后续可见性变更仍需项目所有者确认。
 

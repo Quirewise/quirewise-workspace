@@ -1,14 +1,15 @@
 # Quirewise
 
 Quirewise 是一个纯 C11、MIT 许可的文档转换工具链，运行时零第三方依赖。
-已发布产物版本 **0.5.0**；源码树在 0.5.0 之后完成了 v0.6 的归并式吸收、
-v0.7 的 PDG/PDZ 私有包拆分和 v0.8 的 PDF 范围扩展。源码树由 **16 个包**
-组成，不再包含 `legacy/`、`vendor/`、桥接 shim 或 objcopy。
+当前打包版本 **0.5.0**（`quirewise-dist/dist/0.5.0`，尚未发布为 GitHub Release）；
+源码树在 0.5.0 之后完成了 v0.6 的归并式吸收、v0.7 的 PDG/PDZ 私有包拆分和
+v0.8 的 PDF 范围扩展。源码树由 **16 个包**组成，不再包含 `legacy/`、`vendor/`、
+桥接 shim 或 objcopy。
 
 > 状态：**v0.8 PDF 范围扩展完成（源码树）**。native flavor 14 providers，
 > full flavor 55 providers / 111 format ids / 35 write targets；PDF 支持合并/拆分、
 > PDF/A-1b/2b/3b、CCITT 与 JBIG2（generic 读写 + 符号/文本/refinement/Huffman/halftone 读）位图。
-> 0.5.0 发布产物仍停留在 v0.8 之前，重新打包需要版本决策，见「发布产物」。
+> 0.5.0 产物仍停留在 v0.8 之前，重新打包需要版本决策，见「发布产物」。
 
 ## 架构
 
@@ -155,7 +156,7 @@ PDG 拆分报告：[V0.7_PDG_SPLIT.md](docs/reports/V0.7_PDG_SPLIT.md)。
 - GitHub **18 个仓库**已推送：17 个 public，`quirewise-pdg` private；PDG/PDZ 代码不公开。
 - 元仓库 `workspace-ci` 在 Linux/macOS 跑 native CTest；配置 `WORKSPACE_TOKEN` 后追加 full CTest、PDG/PDZ 标签和完整 conformance。
 - 每个包仓库有 `ci.yml`：公开依赖匿名 checkout；有 `WORKSPACE_TOKEN` 时可拉取私有 `quirewise-pdg` 并跑 full。
-- public CI 当前全绿：16 个包、workspace（Linux/macOS native）、dist native release。
+- 15 个 public 包与 workspace CI（Linux/macOS native）在当前 HEAD 全绿；dist native release 最近一次构建（v0.8 之前）通过。
 - 发布仓库只构建/验证，不自动创建 GitHub Release；上传需 owner 明确批准。
 
 ## 发布产物
