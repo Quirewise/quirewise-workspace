@@ -13,6 +13,15 @@
 | [SECURITY.md](../SECURITY.md) | 支持版本、漏洞报告、威胁模型、资源限制 |
 | [RELEASE_NOTES_v0.4.0.md](../RELEASE_NOTES_v0.4.0.md) | v0.4.0 发布说明（历史基线） |
 
+## v0.8 PDF 范围扩展
+
+| 文档 | 内容 |
+|---|---|
+| [V0.8_PDF_SCOPE.md](reports/V0.8_PDF_SCOPE.md) | 失败输出修复、合并/拆分、PDF/A、CCITT 与验证证据 |
+| [ADR-0014](plan/v0.8/ADR-0014-PDF-COMPOSITION.md) | 合并/拆分作为对象级动词 |
+| [ADR-0015](plan/v0.8/ADR-0015-PDF-BITONAL-IMAGES.md) | CCITT/PNG 自实现与 PDF/A 配置 |
+| [ADR-0016](plan/v0.8/ADR-0016-JBIG2.md) | JBIG2 generic-region 读写、MQ 与 PDF 集成 |
+
 ## v0.7 工程化
 
 | 文档 | 内容 |

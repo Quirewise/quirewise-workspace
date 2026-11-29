@@ -5,8 +5,9 @@ Quirewise 是一个纯 C11、MIT 许可的文档转换工具链，运行时零�
 拆成独立的私有包。源码树由 **16 个包**组成，不再包含 `legacy/`、`vendor/`、
 桥接 shim 或 objcopy。
 
-> 状态：**v0.7 工程化整理完成**。native flavor 14 providers，full flavor
-> 55 providers / 111 format ids / 35 write targets。
+> 状态：**v0.8 PDF 范围扩展完成**。native flavor 14 providers，full flavor
+> 55 providers / 111 format ids / 35 write targets；PDF 支持合并/拆分、
+> PDF/A-1b/2b/3b、CCITT 与 JBIG2（generic 读写 + 符号/文本/refinement/Huffman/halftone 读）位图。
 
 ## 架构
 
@@ -16,6 +17,8 @@ Quirewise 是一个纯 C11、MIT 许可的文档转换工具链，运行时零�
 quirewise read    INPUT [options]              # IR v1 JSON、metadata 或 text
 quirewise write   IR_JSON --to TARGET -o OUT   # 把视图写成目标格式
 quirewise convert INPUT --to TARGET -o OUT     # read + project + write
+quirewise merge   A.pdf B.pdf -o OUT           # 对象级合并
+quirewise split   IN.pdf --pages A-B -o OUT    # 对象级拆分
 quirewise --providers                          # 机器可读能力矩阵
 ```
 
@@ -88,6 +91,15 @@ epub, fb2, mobi, azw3
 
 T2/T3 是能力覆盖，不等同于 T1 的 repair/认证等级。
 
+### PDF 专项（v0.8）
+
+| 能力 | 说明 |
+|---|---|
+| 合并/拆分 | 对象级复制页面与资源，保留版式；加密源拒绝，需先解密 |
+| PDF/A | `--profile pdf/a-1b\|pdf/a-2b\|pdf/a-3b`；veraPDF 1.30.4 验证合规 |
+| CCITT | G4 读（完整 2D 模式）/写（H 模式对）、G3 1D 读/写；扫描页 24bpp→~1bpp |
+| JBIG2 | generic region（MQ 模板 0-3/自定义 AT/TPGDON/MMR）写模板 0；读覆盖符号字典/文本/refinement/aggregate/Huffman/halftone 与 random-access，语料见 ADR-0016 |
+
 ## 构建
 
 每个包都可以独立构建、测试和安装：
@@ -122,7 +134,10 @@ python tools/build_full_dev.py --workspace ..\Quirewise
 | format ids | 111 |
 | write targets | 35 |
 | conformance | 109/109 cases，5,047 checks |
-| CTest | full **96/96**（含 PDG/PDZ 专项） |
+| CTest | full **101/101**（含 PDG/PDZ、PDF 组合、CCITT、JBIG2 专项） |
+| PDF/A | veraPDF 1.30.4：1b/2b/3b 对 DOCX/HTML(CJK)/PPTX/EPUB/扫描样本全部合规 |
+| CCITT | 1200×1600 扫描 PNG→PDF→PNG 逐像素一致 |
+| JBIG2 | 1200×1600 扫描 PDF 15 KB（CCITT 40 KB），mutool 渲染 0 像素差；jbig2-bench/UBC 语料见 ADR-0016 |
 | native 发布验证 | CLI / C SDK / Python wheel / Zig 全绿 |
 | full 发布验证 | CLI / C SDK / Python wheel / Zig 全绿 |
 | 活动树 legacy/vendor | 不存在 |
@@ -161,8 +176,10 @@ SHA256SUMS, manifest.json, sbom.cdx.json
 
 - 发布产物目前只有 Windows x64；远程托管尚未完成。
 - T2/T3 的语料覆盖不等同于 T1 认证；部分格式只读。
-- v0.6 不吸收 v0.3 `document` 的 PDF 合并/PDF-A/JBIG2/CCITT 路径，
-  决策见 [ADR-0013](docs/plan/v0.6/ADR-0013-PDF-DOCUMENT-SCOPE.md)。
+- v0.6 未吸收 v0.3 `document` 的 PDF 合并/PDF-A/JBIG2/CCITT 路径；
+  v0.8 以自实现方式补齐合并/拆分、PDF/A、CCITT 与 JBIG2
+  （ADR-0014/0015/0016）。历史决策见
+  [ADR-0013](docs/plan/v0.6/ADR-0013-PDF-DOCUMENT-SCOPE.md)。
 - GitHub 仓库初始全部私有；PDG/PDZ 的公开边界与上传审批见
   [PUBLICATION.md](docs/plan/v0.7/PUBLICATION.md)。
 - 旧 v0.5/v0.6 报告保留为历史记录，其中“vendored / bridge”描述是当时状态。
