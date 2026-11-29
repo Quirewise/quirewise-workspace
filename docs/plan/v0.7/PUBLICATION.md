@@ -71,7 +71,8 @@ native，不跑 PDG/PDZ。
 
 | 测试 | 结果 |
 |---|---|
-| full CTest | **96/96 passed** |
+| full CTest | **101/101 passed** |
+| native CTest | **53/53 passed** |
 | page CTest | **41/41 passed** |
 | pdg CTest | **7/7 passed** |
 | pdg 全量本地 CTest | **49/49 passed** |

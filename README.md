@@ -1,13 +1,14 @@
 # Quirewise
 
 Quirewise 是一个纯 C11、MIT 许可的文档转换工具链，运行时零第三方依赖。
-当前产品版本 **0.5.0**；v0.6 完成 v0.3 的归并式吸收，v0.7 把 PDG/PDZ
-拆成独立的私有包。源码树由 **16 个包**组成，不再包含 `legacy/`、`vendor/`、
-桥接 shim 或 objcopy。
+已发布产物版本 **0.5.0**；源码树在 0.5.0 之后完成了 v0.6 的归并式吸收、
+v0.7 的 PDG/PDZ 私有包拆分和 v0.8 的 PDF 范围扩展。源码树由 **16 个包**
+组成，不再包含 `legacy/`、`vendor/`、桥接 shim 或 objcopy。
 
-> 状态：**v0.8 PDF 范围扩展完成**。native flavor 14 providers，full flavor
-> 55 providers / 111 format ids / 35 write targets；PDF 支持合并/拆分、
+> 状态：**v0.8 PDF 范围扩展完成（源码树）**。native flavor 14 providers，
+> full flavor 55 providers / 111 format ids / 35 write targets；PDF 支持合并/拆分、
 > PDF/A-1b/2b/3b、CCITT 与 JBIG2（generic 读写 + 符号/文本/refinement/Huffman/halftone 读）位图。
+> 0.5.0 发布产物仍停留在 v0.8 之前，重新打包需要版本决策，见「发布产物」。
 
 ## 架构
 
@@ -134,7 +135,7 @@ python tools/build_full_dev.py --workspace ..\Quirewise
 | format ids | 111 |
 | write targets | 35 |
 | conformance | 109/109 cases，5,047 checks |
-| CTest | full **101/101**（含 PDG/PDZ、PDF 组合、CCITT、JBIG2 专项） |
+| CTest | full **101/101**、native **53/53**（含 PDG/PDZ、PDF 组合、CCITT、JBIG2 专项） |
 | PDF/A | veraPDF 1.30.4：1b/2b/3b 对 DOCX/HTML(CJK)/PPTX/EPUB/扫描样本全部合规 |
 | CCITT | 1200×1600 扫描 PNG→PDF→PNG 逐像素一致 |
 | JBIG2 | 1200×1600 扫描 PDF 15 KB（CCITT 40 KB），mutool 渲染 0 像素差；jbig2-bench/UBC 语料见 ADR-0016 |
@@ -151,10 +152,10 @@ PDG 拆分报告：[V0.7_PDG_SPLIT.md](docs/reports/V0.7_PDG_SPLIT.md)。
 
 ## 仓库与 CI
 
-- GitHub **18 个私有仓库已推送**到 Quirewise organization；PDG/PDZ 相关仓库不公开。
-- 元仓库 `workspace-ci` 在 Linux/macOS 跑 full CTest、PDG/PDZ 标签和 conformance。
+- GitHub **18 个仓库**已推送：17 个 public，`quirewise-pdg` private；PDG/PDZ 代码不公开。
+- 元仓库 `workspace-ci` 在 Linux/macOS 跑 native CTest；配置 `WORKSPACE_TOKEN` 后追加 full CTest、PDG/PDZ 标签和完整 conformance。
 - 每个包仓库有 `ci.yml`：公开依赖匿名 checkout；有 `WORKSPACE_TOKEN` 时可拉取私有 `quirewise-pdg` 并跑 full。
-- public CI 当前全绿：16 个包、workspace（Linux/macOS）、dist native release。
+- public CI 当前全绿：16 个包、workspace（Linux/macOS native）、dist native release。
 - 发布仓库只构建/验证，不自动创建 GitHub Release；上传需 owner 明确批准。
 
 ## 发布产物
@@ -172,9 +173,13 @@ SHA256SUMS, manifest.json, sbom.cdx.json
 
 当前只在 Windows x64 上产出；Linux/macOS 已进入 CI，但尚未产出正式产物。
 
+> 说明：`0.5.0` 产物是 0.5.0 发布基线，构建于 v0.6–v0.8 源码里程碑之前，
+> 因此不含 PDF 合并/拆分、PDF/A、CCITT 与 JBIG2。v0.6–v0.8 尚未重新打包；
+> 版本号与发布节奏需要 owner 决策。
+
 ## 边界与已知限制
 
-- 发布产物目前只有 Windows x64；远程托管尚未完成。
+- 发布产物目前只有 Windows x64，且尚未发布为 GitHub Release。
 - T2/T3 的语料覆盖不等同于 T1 认证；部分格式只读。
 - v0.6 未吸收 v0.3 `document` 的 PDF 合并/PDF-A/JBIG2/CCITT 路径；
   v0.8 以自实现方式补齐合并/拆分、PDF/A、CCITT 与 JBIG2
