@@ -1,8 +1,9 @@
 name: workspace-ci
 
-# Public CI runs a native workspace build without the private PDG/PDZ package.
-# When WORKSPACE_TOKEN is available, it runs the full private gate: full CTest,
-# PDG/PDZ labels and the complete conformance corpus.
+# Public CI always builds the native flavor and the full flavor. Without
+# WORKSPACE_TOKEN the private PDG/PDZ package is unavailable, so the full build
+# has 54 providers and conformance excludes pdg/pdz; with the token it runs the
+# 55-provider full gate, PDG/PDZ labels and the complete conformance corpus.
 
 on:
   push:
@@ -72,52 +73,56 @@ jobs:
             clone_repo quirewise-conformance "workspace/libraries/quirewise-conformance"
           clone_repo quirewise-dist Quirewise-dist
 
-      - name: Configure full workspace
-        if: env.HAS_TOKEN == 'true'
-        run: |
-          cmake -S Quirewise-dist/build -B build -G Ninja \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DQUIREWISE_WORKSPACE="$PWD/workspace" \
-            -DQUIREWISE_FLAVOR=full \
-            -DQUIREWISE_PRODUCT_VERSION=0.5.0
-
-      - name: Build full workspace
-        if: env.HAS_TOKEN == 'true'
-        run: cmake --build build
-
-      - name: Run full CTest
-        if: env.HAS_TOKEN == 'true'
-        run: ctest --test-dir build --output-on-failure
-
-      - name: Run PDG/PDZ tests
-        if: env.HAS_TOKEN == 'true'
-        run: ctest --test-dir build -L pdg --output-on-failure
-
-      - name: Conformance
-        if: env.HAS_TOKEN == 'true'
-        run: |
-          python workspace/libraries/quirewise-conformance/runner.py \
-            --quirewise build/quirewise-cli/quirewise \
-            --corpus workspace/libraries/quirewise-conformance/corpus/manifest.json \
-            --schema-dir workspace/docs/plan/v0.4/schema \
-            --report conformance.json
-
       - name: Configure native workspace
-        if: env.HAS_TOKEN != 'true'
         run: |
-          cmake -S Quirewise-dist/build -B build -G Ninja \
+          cmake -S Quirewise-dist/build -B build-native -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
             -DQUIREWISE_WORKSPACE="$PWD/workspace" \
             -DQUIREWISE_FLAVOR=native \
             -DQUIREWISE_PRODUCT_VERSION=0.5.0
 
       - name: Build native workspace
-        if: env.HAS_TOKEN != 'true'
-        run: cmake --build build
+        run: cmake --build build-native
 
       - name: Run native CTest
+        run: ctest --test-dir build-native --output-on-failure
+
+      - name: Configure full workspace
+        run: |
+          cmake -S Quirewise-dist/build -B build-full -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DQUIREWISE_WORKSPACE="$PWD/workspace" \
+            -DQUIREWISE_FLAVOR=full \
+            -DQUIREWISE_PRODUCT_VERSION=0.5.0
+
+      - name: Build full workspace
+        run: cmake --build build-full
+
+      - name: Run full CTest
+        run: ctest --test-dir build-full --output-on-failure
+
+      - name: Run PDG/PDZ tests
+        if: env.HAS_TOKEN == 'true'
+        run: ctest --test-dir build-full -L pdg --output-on-failure
+
+      - name: Conformance (full corpus)
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          python workspace/libraries/quirewise-conformance/runner.py \
+            --quirewise build-full/quirewise-cli/quirewise \
+            --corpus workspace/libraries/quirewise-conformance/corpus/manifest.json \
+            --schema-dir workspace/docs/plan/v0.4/schema \
+            --report conformance.json
+
+      - name: Conformance (public corpus)
         if: env.HAS_TOKEN != 'true'
-        run: ctest --test-dir build --output-on-failure
+        run: |
+          python workspace/libraries/quirewise-conformance/runner.py \
+            --quirewise build-full/quirewise-cli/quirewise \
+            --corpus workspace/libraries/quirewise-conformance/corpus/manifest.json \
+            --schema-dir workspace/docs/plan/v0.4/schema \
+            --exclude-format pdg --exclude-format pdz \
+            --report conformance-public.json
 
   macos:
     runs-on: macos-15-intel
@@ -177,49 +182,54 @@ jobs:
             clone_repo quirewise-conformance "workspace/libraries/quirewise-conformance"
           clone_repo quirewise-dist Quirewise-dist
 
-      - name: Configure full workspace
-        if: env.HAS_TOKEN == 'true'
-        run: |
-          cmake -S Quirewise-dist/build -B build -G Ninja \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DQUIREWISE_WORKSPACE="$PWD/workspace" \
-            -DQUIREWISE_FLAVOR=full \
-            -DQUIREWISE_PRODUCT_VERSION=0.5.0
-
-      - name: Build full workspace
-        if: env.HAS_TOKEN == 'true'
-        run: cmake --build build
-
-      - name: Run full CTest
-        if: env.HAS_TOKEN == 'true'
-        run: ctest --test-dir build --output-on-failure
-
-      - name: Run PDG/PDZ tests
-        if: env.HAS_TOKEN == 'true'
-        run: ctest --test-dir build -L pdg --output-on-failure
-
-      - name: Conformance
-        if: env.HAS_TOKEN == 'true'
-        run: |
-          python workspace/libraries/quirewise-conformance/runner.py \
-            --quirewise build/quirewise-cli/quirewise \
-            --corpus workspace/libraries/quirewise-conformance/corpus/manifest.json \
-            --schema-dir workspace/docs/plan/v0.4/schema \
-            --report conformance.json
-
       - name: Configure native workspace
-        if: env.HAS_TOKEN != 'true'
         run: |
-          cmake -S Quirewise-dist/build -B build -G Ninja \
+          cmake -S Quirewise-dist/build -B build-native -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
             -DQUIREWISE_WORKSPACE="$PWD/workspace" \
             -DQUIREWISE_FLAVOR=native \
             -DQUIREWISE_PRODUCT_VERSION=0.5.0
 
       - name: Build native workspace
-        if: env.HAS_TOKEN != 'true'
-        run: cmake --build build
+        run: cmake --build build-native
 
       - name: Run native CTest
+        run: ctest --test-dir build-native --output-on-failure
+
+      - name: Configure full workspace
+        run: |
+          cmake -S Quirewise-dist/build -B build-full -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DQUIREWISE_WORKSPACE="$PWD/workspace" \
+            -DQUIREWISE_FLAVOR=full \
+            -DQUIREWISE_PRODUCT_VERSION=0.5.0
+
+      - name: Build full workspace
+        run: cmake --build build-full
+
+      - name: Run full CTest
+        run: ctest --test-dir build-full --output-on-failure
+
+      - name: Run PDG/PDZ tests
+        if: env.HAS_TOKEN == 'true'
+        run: ctest --test-dir build-full -L pdg --output-on-failure
+
+      - name: Conformance (full corpus)
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          python workspace/libraries/quirewise-conformance/runner.py \
+            --quirewise build-full/quirewise-cli/quirewise \
+            --corpus workspace/libraries/quirewise-conformance/corpus/manifest.json \
+            --schema-dir workspace/docs/plan/v0.4/schema \
+            --report conformance.json
+
+      - name: Conformance (public corpus)
         if: env.HAS_TOKEN != 'true'
-        run: ctest --test-dir build --output-on-failure
+        run: |
+          python workspace/libraries/quirewise-conformance/runner.py \
+            --quirewise build-full/quirewise-cli/quirewise \
+            --corpus workspace/libraries/quirewise-conformance/corpus/manifest.json \
+            --schema-dir workspace/docs/plan/v0.4/schema \
+            --exclude-format pdg --exclude-format pdz \
+            --report conformance-public.json
+
