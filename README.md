@@ -181,9 +181,14 @@ GitHub Release `v0.8.0` 另含 Zig 交叉编译的 native CLI：
 `win-arm64`、`macos-x64`。跨平台产物为 CLI-only；C SDK / Python wheel /
 Zig 包只产出 Windows x64。
 
+Release 附件命名：跨平台 CLI 为 `quirewise-0.8.0-<platform>.zip`；
+Windows x64 native 套件带 `quirewise-native-*` 前缀，full 套件带
+`quirewise-full-*` 前缀。构建与附件细节见
+[V0.8.0_RELEASE_2026-11-30.md](docs/reports/V0.8.0_RELEASE_2026-11-30.md)。
+
 ## 边界与已知限制
 
-- 发布产物目前只有 Windows x64，且尚未发布为 GitHub Release。
+- 跨平台产物为 CLI-only；C SDK / Python wheel / Zig 包目前只有 Windows x64。
 - T2/T3 的语料覆盖不等同于 T1 认证；部分格式只读。
 - v0.6 未吸收 v0.3 `document` 的 PDF 合并/PDF-A/JBIG2/CCITT 路径；
   v0.8 以自实现方式补齐合并/拆分、PDF/A、CCITT 与 JBIG2
