@@ -111,7 +111,7 @@ jobs:
           python workspace/libraries/quirewise-conformance/runner.py \
             --quirewise build-full/quirewise-cli/quirewise \
             --corpus workspace/libraries/quirewise-conformance/corpus/manifest.json \
-            --schema-dir workspace/docs/plan/v0.4/schema \
+            --schema-dir docs/plan/v0.4/schema \
             --report conformance.json
 
       - name: Conformance (public corpus)
@@ -120,7 +120,7 @@ jobs:
           python workspace/libraries/quirewise-conformance/runner.py \
             --quirewise build-full/quirewise-cli/quirewise \
             --corpus workspace/libraries/quirewise-conformance/corpus/manifest.json \
-            --schema-dir workspace/docs/plan/v0.4/schema \
+            --schema-dir docs/plan/v0.4/schema \
             --exclude-format pdg --exclude-format pdz \
             --report conformance-public.json
 
@@ -220,7 +220,7 @@ jobs:
           python workspace/libraries/quirewise-conformance/runner.py \
             --quirewise build-full/quirewise-cli/quirewise \
             --corpus workspace/libraries/quirewise-conformance/corpus/manifest.json \
-            --schema-dir workspace/docs/plan/v0.4/schema \
+            --schema-dir docs/plan/v0.4/schema \
             --report conformance.json
 
       - name: Conformance (public corpus)
@@ -229,7 +229,7 @@ jobs:
           python workspace/libraries/quirewise-conformance/runner.py \
             --quirewise build-full/quirewise-cli/quirewise \
             --corpus workspace/libraries/quirewise-conformance/corpus/manifest.json \
-            --schema-dir workspace/docs/plan/v0.4/schema \
+            --schema-dir docs/plan/v0.4/schema \
             --exclude-format pdg --exclude-format pdz \
             --report conformance-public.json
 
