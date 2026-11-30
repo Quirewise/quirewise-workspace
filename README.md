@@ -135,8 +135,9 @@ python tools/build_full_dev.py --workspace ..\Quirewise
 | full providers | 55 |
 | format ids | 111 |
 | write targets | 35 |
-| conformance | 109/109 cases，5,047 checks |
+| conformance | 109/109 cases，5,047 checks（有 PDG）；public 门 105/105 cases |
 | CTest | full **101/101**、native **53/53**（含 PDG/PDZ、PDF 组合、CCITT、JBIG2 专项） |
+| public CI（无 token） | native + full（54 providers）；full CTest **93/93** |
 | PDF/A | veraPDF 1.30.4：1b/2b/3b 对 DOCX/HTML(CJK)/PPTX/EPUB/扫描样本全部合规 |
 | CCITT | 1200×1600 扫描 PNG→PDF→PNG 逐像素一致 |
 | JBIG2 | 1200×1600 扫描 PDF 15 KB（CCITT 40 KB），mutool 渲染 0 像素差；jbig2-bench/UBC 语料见 ADR-0016 |
@@ -154,9 +155,9 @@ PDG 拆分报告：[V0.7_PDG_SPLIT.md](docs/reports/V0.7_PDG_SPLIT.md)。
 ## 仓库与 CI
 
 - GitHub **18 个仓库**已推送：17 个 public，`quirewise-pdg` private；PDG/PDZ 代码不公开。
-- 元仓库 `workspace-ci` 在 Linux/macOS 跑 native CTest；配置 `WORKSPACE_TOKEN` 后追加 full CTest、PDG/PDZ 标签和完整 conformance。
+- 元仓库 `workspace-ci` 在 Linux/macOS 同时跑 native 与 full；无 `WORKSPACE_TOKEN` 时 full 为 54 providers（无 PDG/PDZ），conformance 排除 pdg/pdz；有 token 时跑 55 providers、PDG/PDZ 标签和完整 conformance。
 - 每个包仓库有 `ci.yml`：公开依赖匿名 checkout；有 `WORKSPACE_TOKEN` 时可拉取私有 `quirewise-pdg` 并跑 full。
-- 15 个 public 包与 workspace CI（Linux/macOS native）在当前 HEAD 全绿；dist native release 最近一次构建（v0.8 之前）通过。
+- 15 个 public 包与 workspace CI（Linux/macOS，native + full-public）在当前 HEAD 全绿；dist native release 最近一次构建（v0.8 之前）通过。
 - 发布仓库只构建/验证，不自动创建 GitHub Release；上传需 owner 明确批准。
 
 ## 发布产物

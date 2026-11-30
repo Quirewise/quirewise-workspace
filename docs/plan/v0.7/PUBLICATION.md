@@ -34,8 +34,9 @@ owner 在上传前确认：当前登录账号对 `Quirewise` organization 有 ad
 
 公开仓库的 CI 默认匿名 checkout 同 owner 的 public 依赖。设置
 `WORKSPACE_TOKEN`（fine-grained PAT，权限 `Contents: read`）后，私有仓库
-`quirewise-pdg` 可被拉取，full CI 才会启用；没有 token 时公开 CI 只构建
-native，不跑 PDG/PDZ。
+`quirewise-pdg` 可被拉取，启用 55-provider 的 PDG/PDZ 专项与完整 conformance；
+没有 token 时公开 CI 仍构建 full（54 providers，无 PDG/PDZ），并运行排除
+`pdg`/`pdz` 的 public conformance。
 
 ## 2. PDG/PDZ 分布审计
 
@@ -62,11 +63,11 @@ native，不跑 PDG/PDZ。
 完整测试门（full/private）：
 
 - [workspace-ci.yml](../../.github/workflows/workspace-ci.yml)：Linux + macOS，
-  full workspace 构建、full CTest、PDG/PDZ 专项、conformance。
+  同时构建 native 与 full；无 token 时 full 为 54 providers（不含 PDG/PDZ），
+  运行 full CTest 与排除 `pdg`/`pdz` 的 conformance；有 token 时追加
+  55-provider PDG/PDZ 专项与完整 conformance。
 - 每个包仓库有独立 `ci.yml`：匿名拉取 public 依赖；有 token 时拉取 pdg。
 - `quirewise-pdg` 额外执行 `ctest -L pdg`。
-- 无 token 的 public CI 构建 native；full CTest、PDG/PDZ 和完整
-  conformance 只在有 token/私有 PDG 时运行。
 
 当前本地证据：
 
@@ -74,15 +75,18 @@ native，不跑 PDG/PDZ。
 |---|---|
 | full CTest | **101/101 passed** |
 | native CTest | **53/53 passed** |
+| full-public CTest（54 providers） | **93/93 passed** |
 | page CTest | **41/41 passed** |
 | pdg CTest | **7/7 passed** |
 | pdg 全量本地 CTest | **49/49 passed** |
 | conformance | **109/109 cases，5,047 checks** |
+| public conformance（排除 pdg/pdz） | **105/105 cases** |
 | full release verify | passed（55 providers） |
 
 PDG/PDZ 测试只在私有仓库/私有 CI 运行，不能为了公开而删除测试。
-当前 16 个 public 包、workspace 与 dist native CI 已全绿；full CI 需要
-`WORKSPACE_TOKEN`，见 [V0.7_CI.md](../../reports/V0.7_CI.md)。
+当前 15 个 public 包、workspace（native + full-public）与 dist native CI 已全绿；
+55-provider 的私有 PDG 门仍需 `WORKSPACE_TOKEN`，见
+[V0.7_CI.md](../../reports/V0.7_CI.md)。
 
 ## 4. 上传审批
 
