@@ -1,15 +1,15 @@
 # Quirewise
 
 Quirewise 是一个纯 C11、MIT 许可的文档转换工具链，运行时零第三方依赖。
-当前打包版本 **0.5.0**（`quirewise-dist/dist/0.5.0`，尚未发布为 GitHub Release）；
-源码树在 0.5.0 之后完成了 v0.6 的归并式吸收、v0.7 的 PDG/PDZ 私有包拆分和
-v0.8 的 PDF 范围扩展。源码树由 **16 个包**组成，不再包含 `legacy/`、`vendor/`、
-桥接 shim 或 objcopy。
+当前发布版本 **0.8.0**（Zig 交叉编译）：native CLI 覆盖 Linux x64/arm64/
+armv7/riscv64、Windows x64/arm64、macOS x64；full flavor 55 providers 提供
+Windows x64 的全套产物。源码树由 **16 个包**组成，不再包含 `legacy/`、
+`vendor/`、桥接 shim 或 objcopy。
 
-> 状态：**v0.8 PDF 范围扩展完成（源码树）**。native flavor 14 providers，
-> full flavor 55 providers / 111 format ids / 35 write targets；PDF 支持合并/拆分、
+> 状态：**0.8.0 已发布**。native flavor 14 providers，full flavor
+> 55 providers / 111 format ids / 35 write targets；PDF 支持合并/拆分、
 > PDF/A-1b/2b/3b、CCITT 与 JBIG2（generic 读写 + 符号/文本/refinement/Huffman/halftone 读）位图。
-> 0.5.0 产物仍停留在 v0.8 之前，重新打包需要版本决策，见「发布产物」。
+> 发布说明见 [RELEASE_NOTES_v0.8.0.md](RELEASE_NOTES_v0.8.0.md)。
 
 ## 架构
 
@@ -118,8 +118,8 @@ ctest --test-dir build/core --output-on-failure
 cd ..\Quirewise-dist
 python tools/build_release.py --workspace ..\Quirewise --flavor native
 python tools/build_release.py --workspace ..\Quirewise --flavor full
-python tools/verify_release.py --artifacts dist\0.5.0\win-x64
-python tools/verify_release.py --artifacts dist\0.5.0\win-x64\full
+python tools/verify_release.py --artifacts dist\0.8.0\win-x64
+python tools/verify_release.py --artifacts dist\0.8.0\win-x64\full
 ```
 
 开发期的 55-provider CLI：
@@ -137,12 +137,13 @@ python tools/build_full_dev.py --workspace ..\Quirewise
 | write targets | 35 |
 | conformance | 109/109 cases，5,047 checks（有 PDG）；public 门 105/105 cases |
 | CTest | full **101/101**、native **53/53**（含 PDG/PDZ、PDF 组合、CCITT、JBIG2 专项） |
+| 构建 | Zig 0.16 `zig cc`；native CLI 7 个目标（Linux x64/arm64/armv7/riscv64、Windows x64/arm64、macOS x64） |
 | public CI（无 token） | native + full（54 providers）；full CTest **93/93** |
 | PDF/A | veraPDF 1.30.4：1b/2b/3b 对 DOCX/HTML(CJK)/PPTX/EPUB/扫描样本全部合规 |
 | CCITT | 1200×1600 扫描 PNG→PDF→PNG 逐像素一致 |
 | JBIG2 | 1200×1600 扫描 PDF 15 KB（CCITT 40 KB），mutool 渲染 0 像素差；jbig2-bench/UBC 语料见 ADR-0016 |
-| native 发布验证 | CLI / C SDK / Python wheel / Zig 全绿 |
-| full 发布验证 | CLI / C SDK / Python wheel / Zig 全绿 |
+| native 发布验证 | Zig 0.8.0：CLI / C SDK / Python wheel / Zig 全绿 |
+| full 发布验证 | Zig 0.8.0：CLI / C SDK / Python wheel / Zig 全绿 |
 | 活动树 legacy/vendor | 不存在 |
 
 最终吸收报告：[V0.6_ABSORPTION_COMPLETE.md](docs/reports/V0.6_ABSORPTION_COMPLETE.md)。
@@ -157,29 +158,28 @@ PDG 拆分报告：[V0.7_PDG_SPLIT.md](docs/reports/V0.7_PDG_SPLIT.md)。
 - GitHub **18 个仓库**已推送：17 个 public，`quirewise-pdg` private；PDG/PDZ 代码不公开。
 - 元仓库 `workspace-ci` 在 Linux/macOS 同时跑 native 与 full；无 `WORKSPACE_TOKEN` 时 full 为 54 providers（无 PDG/PDZ），conformance 排除 pdg/pdz；有 token 时跑 55 providers、PDG/PDZ 标签和完整 conformance。
 - 每个包仓库有 `ci.yml`：公开依赖匿名 checkout；有 `WORKSPACE_TOKEN` 时可拉取私有 `quirewise-pdg` 并跑 full。
-- 15 个 public 包与 workspace CI（Linux/macOS，native + full-public）在当前 HEAD 全绿；dist native release 最近一次构建（v0.8 之前）通过。
-- 发布仓库只构建/验证，不自动创建 GitHub Release；上传需 owner 明确批准。
+- 15 个 public 包与 workspace CI（Linux/macOS，native + full-public）在当前 HEAD 全绿。
+- `zig-release` 工作流用 Zig 交叉编译 native CLI（7 个目标），`v*` tag 触发并创建 GitHub Release。
+- full 55-provider 产物需要私有 `quirewise-pdg`，在 Windows x64 上构建并验证。
 
 ## 发布产物
 
-`quirewise-dist/dist/0.5.0/win-x64/` 包含：
+`quirewise-dist/dist/0.8.0/win-x64/` 包含 native 的 CLI、C SDK、Python wheel 和
+Zig 包；`full/` 是同一套 55-provider 产物：
 
 ```text
-cli/       CLI zip
+cli/       CLI zip（Zig 编译）
 c/         C SDK（动态库、静态库、头文件、CMake config、consumer）
 python/    Python wheel（ctypes + 内置 capi DLL）
 zig/       Zig 包
-full/      上述四类 full flavor 产物
+full/      full flavor（55 providers）
 SHA256SUMS, manifest.json, sbom.cdx.json
 ```
 
-当前只在 Windows x64 上产出；Linux/macOS 已进入 CI，但尚未产出正式产物。
-
-> 说明：仓库内 `dist/0.5.0` 产物是 0.5.0 发布基线，构建于 v0.6–v0.8 源码里程碑之前，
-> 因此不含 PDF 合并/拆分、PDF/A、CCITT 与 JBIG2。2026-11-29 已用当前 HEAD 在
-> 临时目录重建并验证 native（14 providers）与 full（55 providers）产物，
-> `verify_release.py` 全绿；正式重新打包与版本号仍需 owner 决策，见
-> [V0.8_RELEASE_REBUILD_2026-11-29.md](docs/reports/V0.8_RELEASE_REBUILD_2026-11-29.md)。
+GitHub Release `v0.8.0` 另含 Zig 交叉编译的 native CLI：
+`linux-x64`、`linux-arm64`、`linux-armv7`、`linux-riscv64`、`win-x64`、
+`win-arm64`、`macos-x64`。跨平台产物为 CLI-only；C SDK / Python wheel /
+Zig 包只产出 Windows x64。
 
 ## 边界与已知限制
 
