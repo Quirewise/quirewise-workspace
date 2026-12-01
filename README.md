@@ -7,7 +7,7 @@ Windows x64 的全套产物。源码树由 **16 个包**组成，不再包含 `l
 `vendor/`、桥接 shim 或 objcopy。
 
 > 状态：**0.8.0 已发布**。native flavor 14 providers，full flavor
-> 63 providers / 151 format ids / 43 write targets；PDF 支持合并/拆分、
+> 63 providers / 153 format ids / 43 write targets；PDF 支持合并/拆分、
 > PDF/A-1b/2b/3b、CCITT 与 JBIG2（generic 读写 + 符号/文本/refinement/Huffman/halftone 读）位图。
 > 发布说明见 [RELEASE_NOTES_v0.8.0.md](RELEASE_NOTES_v0.8.0.md)。
 
