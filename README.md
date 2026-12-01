@@ -2,12 +2,12 @@
 
 Quirewise 是一个纯 C11、MIT 许可的文档转换工具链，运行时零第三方依赖。
 当前发布版本 **0.8.0**（Zig 交叉编译）：native CLI 覆盖 Linux x64/arm64/
-armv7/riscv64、Windows x64/arm64、macOS x64；full flavor 55 providers 提供
+armv7/riscv64、Windows x64/arm64、macOS x64；full flavor 63 providers 提供
 Windows x64 的全套产物。源码树由 **16 个包**组成，不再包含 `legacy/`、
 `vendor/`、桥接 shim 或 objcopy。
 
 > 状态：**0.8.0 已发布**。native flavor 14 providers，full flavor
-> 55 providers / 111 format ids / 35 write targets；PDF 支持合并/拆分、
+> 63 providers / 151 format ids / 43 write targets；PDF 支持合并/拆分、
 > PDF/A-1b/2b/3b、CCITT 与 JBIG2（generic 读写 + 符号/文本/refinement/Huffman/halftone 读）位图。
 > 发布说明见 [RELEASE_NOTES_v0.8.0.md](RELEASE_NOTES_v0.8.0.md)。
 
@@ -55,7 +55,7 @@ CLI 的 `--providers` 直接由 registry 生成，和运行时注册保持一致
 | Native | `pdf` | PDF 读写、加密、R3、字体/CJK |
 | Native | `office` | DOCX/ODT/PPTX/ODP/XLSX/ODS + XLS/CSV/TSV + EML/HWPX |
 | Native | `ebook` | EPUB/FB2/MOBI/AZW3 + MDX/HTMLZ/TXTZ/PMLZ |
-| 扩展 | `image` | 16 种图像读、12 种写 |
+| 扩展 | `image` | 44 种图像读、12 种写（含 16-bit PSD/PSB/SGI/JP2、EXR RLE/ZIP） |
 | 扩展 | `page` | DjVu/UVZ/CAJ/CEB + CBZ/CBR/CB7/CBT |
 | 扩展（私有） | `pdg` | PDG/PDZ reader、路径书、crypto、fixture；仅依赖 page |
 | 扩展 | `archive` | ZIP/TAR/7z/RAR |
@@ -79,12 +79,12 @@ txt, html, md, pdf, docx, odt, pptx, xlsx, ods, odp,
 epub, fb2, mobi, azw3
 ```
 
-### full flavor（55 providers / 111 format ids / 35 write targets）
+### full flavor（63 providers / 151 format ids / 43 write targets）
 
 | 类别 | 能力 |
 |---|---|
 | 文档 | T1 文档格式 + XLS/CSV/TSV + EML/HWPX + MDX/HTMLZ/TXTZ/PMLZ |
-| 图像 | PNG/JPG/BMP/TIFF/GIF/WebP/JP2/PSD/TGA/QOI/PNM/HDR/SGI/PCX/DCM/ICO；12 个写目标 |
+| 图像 | PNG/JPG/BMP/TIFF/GIF/WebP/JP2/PSD/PSB/TGA/QOI/PNM/PAM/HDR/SGI/PCX/DCM/ICO/CUR/DDS/PFM/RAS/WBMP/XBM/XPM/MNG/MIFF/EXR；12 个写目标 |
 | 字幕 | SRT/VTT/LRC/ASS/SSA/SAMI/SUB/SCC/TTML；9 读 9 写 |
 | 数据 | JSON/JSONL/YAML/TOML/VCF/XML/OPML/IPYNB；4 个写目标 |
 | 页面/漫画 | DjVu/UVZ/CAJ/CEB + CBZ/CBR/CB7/CBT |
@@ -132,13 +132,13 @@ python tools/build_full_dev.py --workspace ..\Quirewise
 
 | 项 | 结果 |
 |---|---|
-| full providers | 55 |
-| format ids | 111 |
-| write targets | 35 |
+| full providers | 63 |
+| format ids | 151 |
+| write targets | 43 |
 | conformance | 109/109 cases，5,047 checks（有 PDG）；public 门 105/105 cases |
 | CTest | full **101/101**、native **53/53**（含 PDG/PDZ、PDF 组合、CCITT、JBIG2 专项） |
 | 构建 | Zig 0.16 `zig cc`；native CLI 7 个目标（Linux x64/arm64/armv7/riscv64、Windows x64/arm64、macOS x64） |
-| public CI（无 token） | native + full（54 providers）；full CTest **93/93** |
+| public CI（无 token） | native + full（62 providers）；full CTest **93/93** |
 | PDF/A | veraPDF 1.30.4：1b/2b/3b 对 DOCX/HTML(CJK)/PPTX/EPUB/扫描样本全部合规 |
 | CCITT | 1200×1600 扫描 PNG→PDF→PNG 逐像素一致 |
 | JBIG2 | 1200×1600 扫描 PDF 15 KB（CCITT 40 KB），mutool 渲染 0 像素差；jbig2-bench/UBC 语料见 ADR-0016 |
@@ -156,7 +156,7 @@ PDG 拆分报告：[V0.7_PDG_SPLIT.md](docs/reports/V0.7_PDG_SPLIT.md)。
 ## 仓库与 CI
 
 - GitHub **18 个仓库**已推送：17 个 public，`quirewise-pdg` private；PDG/PDZ 代码不公开。
-- 元仓库 `workspace-ci` 在 Linux/macOS 同时跑 native 与 full；无 `WORKSPACE_TOKEN` 时 full 为 54 providers（无 PDG/PDZ），conformance 排除 pdg/pdz；有 token 时跑 55 providers、PDG/PDZ 标签和完整 conformance。
+- 元仓库 `workspace-ci` 在 Linux/macOS 同时跑 native 与 full；无 `WORKSPACE_TOKEN` 时 full 为 62 providers（无 PDG/PDZ），conformance 排除 pdg/pdz；有 token 时跑 63 providers、PDG/PDZ 标签和完整 conformance。
 - 每个包仓库有 `ci.yml`：公开依赖匿名 checkout；有 `WORKSPACE_TOKEN` 时可拉取私有 `quirewise-pdg` 并跑 full。
 - 15 个 public 包与 workspace CI（Linux/macOS，native + full-public）在当前 HEAD 全绿。
 - `zig-release` 工作流用 Zig 交叉编译 native CLI（7 个目标），`v*` tag 触发并创建 GitHub Release。
@@ -172,7 +172,7 @@ cli/       CLI zip（Zig 编译）
 c/         C SDK（动态库、静态库、头文件、CMake config、consumer）
 python/    Python wheel（ctypes + 内置 capi DLL）
 zig/       Zig 包
-full/      full flavor（55 providers）
+full/      full flavor（63 providers）
 SHA256SUMS, manifest.json, sbom.cdx.json
 ```
 
