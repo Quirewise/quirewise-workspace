@@ -55,7 +55,7 @@ CLI 的 `--providers` 直接由 registry 生成，和运行时注册保持一致
 | Native | `pdf` | PDF 读写、加密、R3、字体/CJK |
 | Native | `office` | DOCX/ODT/PPTX/ODP/XLSX/ODS + XLS/CSV/TSV + EML/HWPX |
 | Native | `ebook` | EPUB/FB2/MOBI/AZW3 + MDX/HTMLZ/TXTZ/PMLZ |
-| 扩展 | `image` | 44 种图像读、12 种写（含 16-bit PSD/PSB/SGI/JP2、EXR RLE/ZIP） |
+| 扩展 | `image` | 44 种图像读、12 种写（含 16-bit PSD/PSB/SGI/JP2、EXR RLE/ZIP/PIZ/PXR24/B44/B44A/DWA） |
 | 扩展 | `page` | DjVu/UVZ/CAJ/CEB + CBZ/CBR/CB7/CBT |
 | 扩展（私有） | `pdg` | PDG/PDZ reader、路径书、crypto、fixture；仅依赖 page |
 | 扩展 | `archive` | ZIP/TAR/7z/RAR |
