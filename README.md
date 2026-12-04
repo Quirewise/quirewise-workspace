@@ -173,7 +173,7 @@ PDG 拆分报告：[V0.7_PDG_SPLIT.md](docs/reports/V0.7_PDG_SPLIT.md)。
 - GitHub **18 个仓库**已推送：17 个 public，`quirewise-pdg` private；PDG/PDZ 代码不公开。
 - 元仓库 `workspace-ci` 在 Linux/macOS 同时跑 native 与 full；无 `WORKSPACE_TOKEN` 时 full 为 62 providers（无 PDG/PDZ），conformance 排除 pdg/pdz；有 token 时跑 63 providers、PDG/PDZ 标签和完整 conformance。
 - 每个包仓库有 `ci.yml`：公开依赖匿名 checkout；有 `WORKSPACE_TOKEN` 时可拉取私有 `quirewise-pdg` 并跑 full。
-- 16 个 public 包与 workspace CI（Linux/macOS，native + full-public）在当前 HEAD 全绿。
+- 15 个 public 包与 workspace CI（Linux/macOS，native + full-public）在当前 HEAD 全绿。
 - `zig-release` 工作流用 Zig 交叉编译 native CLI（7 个目标），`v*` tag 触发并创建 GitHub Release。
 - full 63-provider 产物需要私有 `quirewise-pdg`，在 Windows x64 上构建并验证。
 
