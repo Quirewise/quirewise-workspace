@@ -4975,3 +4975,19 @@ meta_size_zero / mini_size_zero / simple_osm_tile_*  rc=-4
   - HEIC（HEVC 帧内，含去块+SAO）：`example.heic` 的 YUV 与 RGB 与
     libde265/ffmpeg **逐字节**；
   - 构建零告警、ctest 39/39。
+
+第 71 轮（审计与生产化）：
+- 清理调试脚手架：移除 160 处 `getenv(...)` 开关、约 300 处 `fprintf(stderr)`
+  调试输出、`#ifdef QWAV1_TRACE`/`#ifdef QW_DEBUG_RANGE` 调试块、调试计数器
+  字段（`blocks_decoded`/`tx_by_plane`/`max_eob`/`pre_cdef`/`probe_done` 等）
+  以及 `qwhevc_cabac_set_tag`/`qw_cabac_log` 等调试辅助；生产代码不再读环境变量。
+- 去掉调试期断言：`av1_tile.c` 里 4 处 `abort()`（palette canary 等）改为安全
+  返回/跳过；canary 函数与哨兵填充删除。
+- 修正 HEIC 多切片行解码：`num_entry_point_offsets == 0` 时整条 slice 只有一个
+  子流，此前按行重复起始导致第二个 CTB 行解码为垃圾（新增 32x24 样本暴露）。
+  有 entry point 时仍按 WPP 子流逐行解码（128x96 样本，5 个 entry point）。
+- 测试覆盖扩大：格式矩阵新增 8 个 AVIF 用例（4:2:0 matrix 6、CDEF+filter intra、
+  SGR、loop restoration、SVT、rav1e、256x256 渐变）与 2 个 HEIC 用例
+  （单子流 / WPP 多子流），并新增截断输入健壮性检查（AVIF/JXL/HEIC）。
+- 验收：构建零告警（仅剩既有 WebP pedantic 告警）、ctest 39/39、
+  AVIF YUV 39/39 与 RGB 39/39 逐字节、JXL 逐字节、example.heic 逐字节。
