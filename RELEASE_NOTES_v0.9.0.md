@@ -33,7 +33,7 @@
 | native workspace CTest | **70/70** |
 | full workspace CTest | **115/115** |
 | conformance | **323/324 cases, 16,238 checks** (the single failure is the `oracles` case, which needs Python's `expat` module in the local Python build) |
-| CLI end-to-end | AVIF/HEIC/JXL `convert --to png` byte-exact against ffmpeg on the verified samples |
+| CLI end-to-end | full-flavor AVIF/HEIC/JXL `convert --to png` byte-exact against ffmpeg on the verified samples |
 | provider surface | magic detection, extension mapping, registry ownership, labelled read and magic-only convert all covered by `image_provider_surface_test` |
 | release verification | `verify_release.py` green for the native and full Windows x64 payloads |
 
@@ -56,6 +56,8 @@
 
 `quirewise-dist/dist/0.9.0/win-x64/` contains the CLI, C SDK, Python wheel and
 Zig package; `full/` is the 63-provider payload (62 without the private PDG
-package). The GitHub release carries Zig-compiled CLI zips for
+package) and is the payload that includes the image provider and the new
+codecs. The GitHub release carries Zig-compiled **native** CLI zips for
 `linux-x64`, `linux-arm64`, `linux-armv7`, `linux-riscv64`, `win-x64`,
-`win-arm64` and `macos-x64`.
+`win-arm64` and `macos-x64`; native flavor does not link the image provider,
+so AVIF/HEIC/JXL are available in the full Windows x64 payload.
