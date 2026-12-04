@@ -1,6 +1,7 @@
 # v0.9 自研 AVIF / HEIC / JXL 解码器计划
 
-状态：**进行中（第 25 轮）**。本文件记录范围、架构、已完成的部分与后续
+状态：**解码器完成（第 71 轮）；产品面接入与发版见第 72 轮与
+`V0.9_PLAN.md`**。本文件记录范围、架构、已完成的部分与后续
 里程碑，供后续轮次直接接续。
 
 ## 目标
@@ -4991,3 +4992,23 @@ meta_size_zero / mini_size_zero / simple_osm_tile_*  rc=-4
   （单子流 / WPP 多子流），并新增截断输入健壮性检查（AVIF/JXL/HEIC）。
 - 验收：构建零告警（仅剩既有 WebP pedantic 告警）、ctest 39/39、
   AVIF YUV 39/39 与 RGB 39/39 逐字节、JXL 逐字节、example.heic 逐字节。
+
+第 72 轮（产品面接入与回归语料）：
+- provider 注册表接入：`image_provider.c` 增加 `avif`/`heic`/`jxl` 三个
+  format id、`.avif/.heic/.heif/.hif/.jxl` 扩展名、ISO BMFF `ftyp` 品牌
+  （`avif/avis/heic/heix/hevc/hevx`）与 JXL 码流/容器签名，并补 mime
+  （`image/avif`、`image/heic`、`image/jxl`）。此前 `read`/`convert` 在
+  registry 检测阶段就拒绝这三种格式。
+- core：magic 检测成功后把检测到的 format id 作为 provider 的 hint 下传，
+  修复 IR 里 `source.format` 退化为 `"img"`、image block 媒体类型退化为
+  `application/octet-stream` 的问题。
+- 新增 `image_provider_surface_test`：对 5 个 fixture 走「魔数检测 → 扩展名
+  映射 → registry 归属 → 带标签的 read → 无扩展名 magic-only convert png」，
+  并校验 PNG 尺寸。
+- 回归语料：新增 64x48 AVIF（libaom 4:4:4、rav1e 4:2:0，ffmpeg 参考）与
+  生成脚本 `tools/make_codec_fixtures.py`；conformance 增加
+  `avif-plain-01`、`heic-intra-01`、`jxl-lossless-01` 三条端到端用例。
+- 已知边界（详见 `V0.9_PLAN.md`）：AVIF 仅 8-bit，部分编码器 4:2:0 码流
+  解码为全黑；JXL 仅 lossless modular 的简单子集；HEIC 为 8-bit 路径。
+- 验收：image 包 ctest 40/40；full 工作区构建通过；CLI 对
+  AVIF/HEIC/JXL 的 `convert --to png` 与 ffmpeg 参考逐字节一致（已验证样本）。

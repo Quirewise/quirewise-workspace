@@ -1,15 +1,17 @@
 # Quirewise
 
 Quirewise 是一个纯 C11、MIT 许可的文档转换工具链，运行时零第三方依赖。
-当前发布版本 **0.8.0**（Zig 交叉编译）：native CLI 覆盖 Linux x64/arm64/
+当前发布版本 **0.9.0**（Zig 交叉编译）：native CLI 覆盖 Linux x64/arm64/
 armv7/riscv64、Windows x64/arm64、macOS x64；full flavor 63 providers 提供
 Windows x64 的全套产物。源码树由 **16 个包**组成，不再包含 `legacy/`、
 `vendor/`、桥接 shim 或 objcopy。
 
-> 状态：**0.8.0 已发布**。native flavor 14 providers，full flavor
-> 63 providers / 154 format ids / 43 write targets；PDF 支持合并/拆分、
-> PDF/A-1b/2b/3b、CCITT 与 JBIG2（generic 读写 + 符号/文本/refinement/Huffman/halftone 读）位图。
-> 发布说明见 [RELEASE_NOTES_v0.8.0.md](RELEASE_NOTES_v0.8.0.md)。
+> 状态：**0.9.0 已发布**。新增自研 AVIF（AV1 帧内）、HEIC（HEVC 帧内）与
+> JPEG XL（lossless modular 子集）解码器，并接入 provider 面：full flavor
+> 63 providers / 157 format ids / 43 write targets；image provider 62 个读
+> 格式。
+> 计划与边界见 [V0.9_PLAN.md](docs/plan/v0.9/V0.9_PLAN.md)，发布说明见
+> [RELEASE_NOTES_v0.9.0.md](RELEASE_NOTES_v0.9.0.md)。
 
 ## 架构
 
@@ -55,7 +57,7 @@ CLI 的 `--providers` 直接由 registry 生成，和运行时注册保持一致
 | Native | `pdf` | PDF 读写、加密、R3、字体/CJK |
 | Native | `office` | DOCX/ODT/PPTX/ODP/XLSX/ODS + XLS/CSV/TSV + EML/HWPX |
 | Native | `ebook` | EPUB/FB2/MOBI/AZW3 + MDX/HTMLZ/TXTZ/PMLZ |
-| 扩展 | `image` | 44 种图像读、12 种写（含 16-bit PSD/PSB/SGI/JP2、EXR RLE/ZIP/PIZ/PXR24/B44/B44A/DWA） |
+| 扩展 | `image` | 62 种图像读（含 AVIF/HEIC/JXL 自研解码）、20 种写 |
 | 扩展 | `page` | DjVu/UVZ/CAJ/CEB + CBZ/CBR/CB7/CBT |
 | 扩展（私有） | `pdg` | PDG/PDZ reader、路径书、crypto、fixture；仅依赖 page |
 | 扩展 | `archive` | ZIP/TAR/7z/RAR |
@@ -79,12 +81,12 @@ txt, html, md, pdf, docx, odt, pptx, xlsx, ods, odp,
 epub, fb2, mobi, azw3
 ```
 
-### full flavor（63 providers / 151 format ids / 43 write targets）
+### full flavor（63 providers / 157 format ids / 43 write targets）
 
 | 类别 | 能力 |
 |---|---|
 | 文档 | T1 文档格式 + XLS/CSV/TSV + EML/HWPX + MDX/HTMLZ/TXTZ/PMLZ |
-| 图像 | PNG/JPG/BMP/TIFF/GIF/WebP/JP2/PSD/PSB/TGA/QOI/PNM/PAM/HDR/SGI/PCX/DCM/ICO/CUR/DDS/PFM/RAS/WBMP/XBM/XPM/MNG/MIFF/EXR；12 个写目标 |
+| 图像 | PNG/JPG/BMP/TIFF/GIF/WebP/JP2/PSD/PSB/TGA/QOI/PNM/PAM/HDR/SGI/PCX/DCM/ICO/CUR/DDS/PFM/RAS/WBMP/XBM/XPM/MNG/MIFF/EXR/**AVIF/HEIC/JXL**；20 个写目标 |
 | 字幕 | SRT/VTT/LRC/ASS/SSA/SAMI/SUB/SCC/TTML；9 读 9 写 |
 | 数据 | JSON/JSONL/YAML/TOML/VCF/XML/OPML/IPYNB；4 个写目标 |
 | 页面/漫画 | DjVu/UVZ/CAJ/CEB + CBZ/CBR/CB7/CBT |
@@ -102,6 +104,16 @@ T2/T3 是能力覆盖，不等同于 T1 的 repair/认证等级。
 | CCITT | G4 读（完整 2D 模式）/写（H 模式对）、G3 1D 读/写；扫描页 24bpp→~1bpp |
 | JBIG2 | generic region（MQ 模板 0-3/自定义 AT/TPGDON/MMR）写模板 0；读覆盖符号字典/文本/refinement/aggregate/Huffman/halftone 与 random-access，语料见 ADR-0016 |
 
+### 图像编解码专项（v0.9）
+
+| 能力 | 说明 |
+|---|---|
+| AVIF | 纯 C11 AV1 帧内解码（8-bit）：OBU/帧头/tile、方向预测、CFL、palette、filter-intra、变换、去块、CDEF、loop restoration；与 ffmpeg/aomdec 逐字节一致（已验证样本） |
+| HEIC | HEVC 帧内解码（8-bit）：CABAC、帧内预测、变换/量化、去块、SAO；YUV 与 RGB 均与 libde265/ffmpeg 逐字节一致 |
+| JXL | lossless modular 子集：容器 probe、ANS 解码、直方图与通道解码；VarDCT 未实现 |
+| 产品面 | `read`/`convert`/`--providers` 认识三种格式；魔数（`ftyp` 品牌、JXL `FF 0A`）与扩展名（`.avif/.heic/.heif/.hif/.jxl`）均可用 |
+| 已知边界 | AVIF 仅 8-bit，部分 4:2:0 码流仍解码失败（见 [V0.9_PLAN.md](docs/plan/v0.9/V0.9_PLAN.md#4-已知边界必须在文档中保留)）；JXL 未覆盖通用 VarDCT 码流 |
+
 ## 构建
 
 每个包都可以独立构建、测试和安装：
@@ -118,11 +130,11 @@ ctest --test-dir build/core --output-on-failure
 cd ..\Quirewise-dist
 python tools/build_release.py --workspace ..\Quirewise --flavor native
 python tools/build_release.py --workspace ..\Quirewise --flavor full
-python tools/verify_release.py --artifacts dist\0.8.0\win-x64
-python tools/verify_release.py --artifacts dist\0.8.0\win-x64\full
+python tools/verify_release.py --artifacts dist\0.9.0\win-x64
+python tools/verify_release.py --artifacts dist\0.9.0\win-x64\full
 ```
 
-开发期的 55-provider CLI：
+开发期的 62-provider CLI：
 
 ```powershell
 python tools/build_full_dev.py --workspace ..\Quirewise
@@ -132,18 +144,21 @@ python tools/build_full_dev.py --workspace ..\Quirewise
 
 | 项 | 结果 |
 |---|---|
-| full providers | 63 |
-| format ids | 151 |
+| full providers | 63（公开 CI 无 PDG 时 62） |
+| format ids | 157 |
 | write targets | 43 |
-| conformance | 109/109 cases，5,047 checks（有 PDG）；public 门 105/105 cases |
-| CTest | full **101/101**、native **53/53**（含 PDG/PDZ、PDF 组合、CCITT、JBIG2 专项） |
+| image provider | 62 读格式 / 20 写目标 |
+| conformance | 见 [V0.9_RELEASE_2026-12-04.md](docs/reports/V0.9_RELEASE_2026-12-04.md)（唯一豁免为 `oracles` 用例依赖 Python `expat`） |
+| CTest | full **115/115**、native **70/70**、image **40/40** |
 | 构建 | Zig 0.16 `zig cc`；native CLI 7 个目标（Linux x64/arm64/armv7/riscv64、Windows x64/arm64、macOS x64） |
-| public CI（无 token） | native + full（62 providers）；full CTest **93/93** |
+| public CI（无 token） | native + full（62 providers） |
 | PDF/A | veraPDF 1.30.4：1b/2b/3b 对 DOCX/HTML(CJK)/PPTX/EPUB/扫描样本全部合规 |
 | CCITT | 1200×1600 扫描 PNG→PDF→PNG 逐像素一致 |
 | JBIG2 | 1200×1600 扫描 PDF 15 KB（CCITT 40 KB），mutool 渲染 0 像素差；jbig2-bench/UBC 语料见 ADR-0016 |
-| native 发布验证 | Zig 0.8.0：CLI / C SDK / Python wheel / Zig 全绿 |
-| full 发布验证 | Zig 0.8.0：CLI / C SDK / Python wheel / Zig 全绿 |
+| AVIF | 已验证样本（identity/4:4:4/rav1e 4:2:0）与 ffmpeg/aomdec 逐字节一致；部分 4:2:0 码流为已知缺口 |
+| HEIC | 已验证样本 YUV 与 RGB 均与 libde265/ffmpeg 逐字节一致 |
+| JXL | lossless modular 子集与 libjxl/ffmpeg 逐字节一致 |
+| 发布验证 | Zig 0.16：CLI / C SDK / Python wheel / Zig 全绿 |
 | 活动树 legacy/vendor | 不存在 |
 
 最终吸收报告：[V0.6_ABSORPTION_COMPLETE.md](docs/reports/V0.6_ABSORPTION_COMPLETE.md)。
@@ -158,14 +173,14 @@ PDG 拆分报告：[V0.7_PDG_SPLIT.md](docs/reports/V0.7_PDG_SPLIT.md)。
 - GitHub **18 个仓库**已推送：17 个 public，`quirewise-pdg` private；PDG/PDZ 代码不公开。
 - 元仓库 `workspace-ci` 在 Linux/macOS 同时跑 native 与 full；无 `WORKSPACE_TOKEN` 时 full 为 62 providers（无 PDG/PDZ），conformance 排除 pdg/pdz；有 token 时跑 63 providers、PDG/PDZ 标签和完整 conformance。
 - 每个包仓库有 `ci.yml`：公开依赖匿名 checkout；有 `WORKSPACE_TOKEN` 时可拉取私有 `quirewise-pdg` 并跑 full。
-- 15 个 public 包与 workspace CI（Linux/macOS，native + full-public）在当前 HEAD 全绿。
+- 16 个 public 包与 workspace CI（Linux/macOS，native + full-public）在当前 HEAD 全绿。
 - `zig-release` 工作流用 Zig 交叉编译 native CLI（7 个目标），`v*` tag 触发并创建 GitHub Release。
-- full 55-provider 产物需要私有 `quirewise-pdg`，在 Windows x64 上构建并验证。
+- full 63-provider 产物需要私有 `quirewise-pdg`，在 Windows x64 上构建并验证。
 
 ## 发布产物
 
-`quirewise-dist/dist/0.8.0/win-x64/` 包含 native 的 CLI、C SDK、Python wheel 和
-Zig 包；`full/` 是同一套 55-provider 产物：
+`quirewise-dist/dist/0.9.0/win-x64/` 包含 native 的 CLI、C SDK、Python wheel 和
+Zig 包；`full/` 是同一套 63-provider 产物：
 
 ```text
 cli/       CLI zip（Zig 编译）
@@ -176,20 +191,23 @@ full/      full flavor（63 providers）
 SHA256SUMS, manifest.json, sbom.cdx.json
 ```
 
-GitHub Release `v0.8.0` 另含 Zig 交叉编译的 native CLI：
+GitHub Release `v0.9.0` 另含 Zig 交叉编译的 native CLI：
 `linux-x64`、`linux-arm64`、`linux-armv7`、`linux-riscv64`、`win-x64`、
 `win-arm64`、`macos-x64`。跨平台产物为 CLI-only；C SDK / Python wheel /
 Zig 包只产出 Windows x64。
 
-Release 附件命名：跨平台 CLI 为 `quirewise-0.8.0-<platform>.zip`；
+Release 附件命名：跨平台 CLI 为 `quirewise-0.9.0-<platform>.zip`；
 Windows x64 native 套件带 `quirewise-native-*` 前缀，full 套件带
 `quirewise-full-*` 前缀。构建与附件细节见
-[V0.8.0_RELEASE_2026-11-30.md](docs/reports/V0.8.0_RELEASE_2026-11-30.md)。
+[V0.9_RELEASE_2026-12-04.md](docs/reports/V0.9_RELEASE_2026-12-04.md)。
 
 ## 边界与已知限制
 
 - 跨平台产物为 CLI-only；C SDK / Python wheel / Zig 包目前只有 Windows x64。
 - T2/T3 的语料覆盖不等同于 T1 认证；部分格式只读。
+- v0.9 的 AVIF 仅 8-bit，部分 4:2:0 码流仍会解码失败；JXL 仅 lossless
+  modular 的简单子集，VarDCT 未实现；HEIC 为 8-bit 路径。复现与边界见
+  [V0.9_PLAN.md](docs/plan/v0.9/V0.9_PLAN.md#4-已知边界必须在文档中保留)。
 - v0.6 未吸收 v0.3 `document` 的 PDF 合并/PDF-A/JBIG2/CCITT 路径；
   v0.8 以自实现方式补齐合并/拆分、PDF/A、CCITT 与 JBIG2
   （ADR-0014/0015/0016）。历史决策见

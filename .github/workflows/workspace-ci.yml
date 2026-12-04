@@ -2,8 +2,8 @@ name: workspace-ci
 
 # Public CI always builds the native flavor and the full flavor. Without
 # WORKSPACE_TOKEN the private PDG/PDZ package is unavailable, so the full build
-# has 54 providers and conformance excludes pdg/pdz; with the token it runs the
-# 55-provider full gate, PDG/PDZ labels and the complete conformance corpus.
+# has 62 providers and conformance excludes pdg/pdz; with the token it runs the
+# 63-provider full gate, PDG/PDZ labels and the complete conformance corpus.
 
 on:
   push:
@@ -79,7 +79,7 @@ jobs:
             -DCMAKE_BUILD_TYPE=Release \
             -DQUIREWISE_WORKSPACE="$PWD/workspace" \
             -DQUIREWISE_FLAVOR=native \
-            -DQUIREWISE_PRODUCT_VERSION=0.8.0
+            -DQUIREWISE_PRODUCT_VERSION=0.9.0
 
       - name: Build native workspace
         run: cmake --build build-native
@@ -93,7 +93,7 @@ jobs:
             -DCMAKE_BUILD_TYPE=Release \
             -DQUIREWISE_WORKSPACE="$PWD/workspace" \
             -DQUIREWISE_FLAVOR=full \
-            -DQUIREWISE_PRODUCT_VERSION=0.8.0
+            -DQUIREWISE_PRODUCT_VERSION=0.9.0
 
       - name: Build full workspace
         run: cmake --build build-full
@@ -188,7 +188,7 @@ jobs:
             -DCMAKE_BUILD_TYPE=Release \
             -DQUIREWISE_WORKSPACE="$PWD/workspace" \
             -DQUIREWISE_FLAVOR=native \
-            -DQUIREWISE_PRODUCT_VERSION=0.8.0
+            -DQUIREWISE_PRODUCT_VERSION=0.9.0
 
       - name: Build native workspace
         run: cmake --build build-native
@@ -202,7 +202,7 @@ jobs:
             -DCMAKE_BUILD_TYPE=Release \
             -DQUIREWISE_WORKSPACE="$PWD/workspace" \
             -DQUIREWISE_FLAVOR=full \
-            -DQUIREWISE_PRODUCT_VERSION=0.8.0
+            -DQUIREWISE_PRODUCT_VERSION=0.9.0
 
       - name: Build full workspace
         run: cmake --build build-full
