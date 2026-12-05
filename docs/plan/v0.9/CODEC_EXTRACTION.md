@@ -1,0 +1,127 @@
+# 编解码器切片流程（以 JBIG2 为样板）
+
+> 状态：**样板已跑通**（2026-12-05）。JBIG2 从 `quirewise-base` 切出为独立仓库
+> `quirewise-jbig2`，主仓改为以外部包消费。
+> 适用对象：主仓里所有"自包含、可独立演进的单格式解析器/codec"。
+
+## 1. 为什么切
+
+单体仓库的两条天花板：
+
+1. **集成成本**：任何格式想往深里走，都要和其余 30 个格式共享构建、版本与
+   测试节奏；
+2. **单点带宽**：一个仓库的 CI 与发布被最慢的模块拖住。
+
+切开后每个格式可以独立定版本、独立发版、独立被 OEM 取用（只买它需要的
+那几个格式）。
+
+## 2. 判定能不能切
+
+切之前先过这四条，缺一条就别切：
+
+| 条件 | 检查方法 |
+|---|---|
+| 自包含 | `grep '#include' <codec>.c`，只允许标准库 + 同目录私有头 |
+| 依赖少 | 需要别的模块时，依赖必须是"一段可复制的纯算法"（JBIG2 只需要 T.6 的 G4） |
+| 有独立语义 | 有自己的输入/输出与失败语义，不是某个 wire format 的辅助 |
+| 有可验证语料 | 有 fixture + 外部 oracle 或已知哈希，否则切出去无法自证 |
+
+## 3. 六个步骤
+
+### 步骤 1：抽取与改名
+
+1. 建 `<name>/` 目录骨架：`include/quirewise/<name>/`、`src/`、`src/internal/`、
+   `tests/`、`tests/data/`、`tools/`、`docs/`、`cmake/`、`.github/workflows/`。
+2. 把 `<name>.c` 与它的私有 `*_inc.h` 复制过去，**去掉宿主前缀**：
+   `qwbase_jbig2_*` → `qwjbig2_*`，`QUIREWISE_BASE_JBIG2_ABI_VERSION` →
+   `QUIREWISE_JBIG2_ABI_VERSION`。
+3. 跨模块依赖改为私有副本：JBIG2 只需要 `qwbase_ccitt_g4_decode`，于是把
+   `ccitt.c` + `ccitt_tables.inc` 复制到 `src/internal/mmr.c`，改名为
+   `qwjbig2_mmr_*`，头文件只声明实际用到的函数，并删掉用不到的 G3 编解码
+   （约 40% 的代码）。
+4. **顺手补产品化缺口**：JBIG2 原本必须先知道页面尺寸才能解码，切出时新增
+   `qwjbig2_probe()` 与 `qwjbig2_row_bytes()`，并处理 8 字节文件头的
+   sequential / random-access 两种组织。这类小改进正是拆分带来的收益。
+
+### 步骤 2：建立独立语料
+
+1. 把 fixture 复制到 `tests/data/<name>/`。
+2. 写 `tests/data/PROVENANCE.md`：每个文件的来源、许可证、是否第三方素材。
+   **不确定就写"不确定"**，不能编。
+3. 数据目录通过环境变量注入（`QW_JBIG2_DATA_DIR`），这样测试不依赖构建目录
+   的绝对路径，仓库可以从任意位置构建。
+4. 回归测试要能在**不存位图**的情况下自证：JBIG2 用 22 个不同特性的流解码到
+   同一张 399x400 位图，断言 FNV-1a 哈希。
+
+### 步骤 3：独立构建与安装
+
+1. 自己的 `CMakeLists.txt`：`project(QuirewiseXxx VERSION 0.9.0)`，
+   目标名 `Quirewise::Xxx`，`OUTPUT_NAME quirewise_xxx`。
+2. `install()` + `EXPORT QuirewiseXxxTargets` + `QuirewiseXxxConfig.cmake`,
+   让外部用 `find_package(QuirewiseXxx CONFIG REQUIRED)` 消费。
+3. 警告即错误地开发：`-Wall -Wextra -Wpedantic -Wshadow
+   -Wstrict-prototypes -Wmissing-prototypes`。**主仓原本没有开这些开关，
+   jbig2.c 藏着 4 处未使用变量**，切出后才暴露——这本身就是收益。
+
+### 步骤 4：独立 CI
+
+1. `ci.yml`：Linux(gcc+clang) / macOS / Windows(MSVC)，跑 build + ctest。
+2. 额外加一步 **install-and-consume**：把库装到临时前缀，用一个独立 consumer
+   工程 `find_package` + 链接，验证导出配置真的可用。没有这一步，
+   `install(EXPORT)` 坏了不会被发现。
+3. 无依赖的仓库 CI 不需要 checkout token，也不需要克隆其它包——这是切片最大
+   的收益之一。
+
+### 步骤 5：独立发布
+
+1. `zig-release.yml`：用 `zig cc` 交叉编译 CLI 到 7 个目标，`v*` tag 时
+   打包 zip + `SHA256SUMS` 并创建 GitHub Release。
+2. 发布命令与 CI 保持一致，本地先跑一遍验证：
+   ```sh
+   zig cc -target x86_64-linux-musl -O2 -std=c11 -Iinclude -Isrc \
+     src/jbig2.c src/internal/mmr.c tools/jbig2tool.c -o jbig2
+   ```
+3. 发布产物必须**实机验证**：本次解压 win-x64 zip 跑了
+   `info/decode/encode/decode`，回环位图 SHA-256 一致。
+
+### 步骤 6：主仓改为外部消费
+
+| 位置 | 改动 |
+|---|---|
+| 宿主包（`quirewise-base`） | 删除 codec 源文件、公共头、测试与 fixture |
+| 消费方（`quirewise-pdf`） | 改 `#include` 与符号名；`QUIREWISE_<NAME>_SOURCE_DIR` → `add_subdirectory`，否则 `find_package`；`target_link_libraries(... PRIVATE Quirewise::Xxx)`；安装配置加 `find_dependency(QuirewiseXxx CONFIG)` |
+| 测试夹具路径 | 从宿主包 `tests/data` 改指新仓库 `tests/data` |
+| `Quirewise-dist/build/CMakeLists.txt` | `qw_add_package(JBIG2 quirewise-jbig2)`，**必须在消费方之前** |
+| `Quirewise-dist/tools/build_release.py` | `NATIVE_PACKAGES` 加入新包（SBOM 与 manifest 组件列表） |
+| `Quirewise-dist/tools/build_full_dev.py` | `NATIVE` 映射加入新包 |
+| `workspace-ci.yml` | 两个 job 的 `clone_repo` 列表都要加 |
+| 消费方包的 `ci.yml` | `for repo in ...` 与 `-DQUIREWISE_<NAME>_SOURCE_DIR=` 都要加 |
+
+**顺序很重要**：宿主先删、消费方后改，中间仓库一定编不过；正确顺序是
+"抽取 → 独立构建绿 → 消费方接入 → 宿主删除 → 全仓构建绿"。
+
+## 4. 验收清单（本次实测）
+
+| 项 | 结果 |
+|---|---|
+| `quirewise-jbig2` 独立构建 | 0 error / 0 warning |
+| `quirewise-jbig2` ctest | 3/3（单测、健壮性、CLI 端到端） |
+| 交叉编译 | 7/7 目标（linux x64/arm64/armv7/riscv64、win x64/arm64、macOS x64） |
+| 发布包实机验证 | win-x64 zip 通过 decode/encode 回环 |
+| 主仓 full CTest | 117/117 |
+| 主仓 native CTest | 72/72 |
+| `quirewise_pdf_jbig2` | 通过（改用新仓库夹具） |
+| 发布打包 | native 套件重建通过 |
+
+## 5. 已知的后续项
+
+1. **远端仓库尚未创建**：`gh repo create Quirewise/quirewise-jbig2` 与 push
+   属于对外可见动作，按 `docs/plan/v0.7/PUBLICATION.md §4` 需要所有者当次
+   批准。在此之前 `workspace-ci` 的 clone 行会失败，所以本次提交不应推送。
+2. **base 的 ABI 变更**：`quirewise/base/jbig2.h` 与 `qwbase_jbig2_*` 被移除，
+   属于 minor 版本内的破坏性变更，需要在下一个版本的说明里写清迁移路径。
+3. **语料许可证**：`bench-*.jb2` 源自 jbig2-bench / UBC 测试集，公开再分发前
+   应确认上游许可证；这些文件此前已随 `quirewise-base` 公开。
+4. **下一个切片建议顺位**：CCITT（体积小、无争议）→ HEIC（LGPL 缺口）→
+   DjVu（GPL 缺口）。CCITT 切出后，JBIG2 的私有 MMR 副本可以改为对它的
+   依赖，消除两份实现。

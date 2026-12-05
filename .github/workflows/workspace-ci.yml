@@ -57,6 +57,7 @@ jobs:
           }
             clone_repo quirewise-core "workspace/libraries/quirewise-core"
             clone_repo quirewise-base "workspace/libraries/quirewise-base"
+            clone_repo quirewise-jbig2 "workspace/libraries/quirewise-jbig2"
             clone_repo quirewise-txt "workspace/libraries/quirewise-txt"
             clone_repo quirewise-pdf "workspace/libraries/quirewise-pdf"
             clone_repo quirewise-office "workspace/libraries/quirewise-office"
@@ -166,6 +167,7 @@ jobs:
           }
             clone_repo quirewise-core "workspace/libraries/quirewise-core"
             clone_repo quirewise-base "workspace/libraries/quirewise-base"
+            clone_repo quirewise-jbig2 "workspace/libraries/quirewise-jbig2"
             clone_repo quirewise-txt "workspace/libraries/quirewise-txt"
             clone_repo quirewise-pdf "workspace/libraries/quirewise-pdf"
             clone_repo quirewise-office "workspace/libraries/quirewise-office"
