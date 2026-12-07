@@ -1,7 +1,8 @@
 # 编解码器切片流程（以 JBIG2 为样板）
 
-> 状态：**样板已跑通**（2026-12-05）。JBIG2 从 `quirewise-base` 切出为独立仓库
-> `quirewise-jbig2`，主仓改为以外部包消费。
+> 状态：**样板已跑通，并已复制到第二个格式**（2026-12-07）。
+> `quirewise-jbig2`（T.88）与 `quirewise-ccitt`（T.4/T.6）均已从 `quirewise-base`
+> 切出为独立公开仓库，各自发布 0.9.0；主仓改为以外部包消费。
 > 适用对象：主仓里所有"自包含、可独立演进的单格式解析器/codec"。
 
 ## 1. 为什么切
@@ -102,26 +103,52 @@
 
 ## 4. 验收清单（本次实测）
 
-| 项 | 结果 |
-|---|---|
-| `quirewise-jbig2` 独立构建 | 0 error / 0 warning |
-| `quirewise-jbig2` ctest | 3/3（单测、健壮性、CLI 端到端） |
-| 交叉编译 | 7/7 目标（linux x64/arm64/armv7/riscv64、win x64/arm64、macOS x64） |
-| 发布包实机验证 | win-x64 zip 通过 decode/encode 回环 |
-| 主仓 full CTest | 117/117 |
-| 主仓 native CTest | 72/72 |
-| `quirewise_pdf_jbig2` | 通过（改用新仓库夹具） |
-| 发布打包 | native 套件重建通过 |
+| 项 | jbig2 | ccitt |
+|---|---|---|
+| 独立构建 | 0 error / 0 warning | 0 error / 0 warning |
+| 包内 ctest | 3/3 | 3/3 |
+| 交叉编译（Zig） | 7/7 目标 | 7/7 目标 |
+| GitHub 仓库 | public，`main` | public，`main` |
+| CI（linux gcc/clang、macOS、Windows） | 全绿 | 全绿 |
+| GitHub Release v0.9.0 | 7 个平台 zip + SHA256SUMS | 7 个平台 zip + SHA256SUMS |
+| 发布包实机验证 | win-x64 decode/encode 回环 | win-x64 decode/encode 回环，且与参考 PBM 逐字节一致 |
+| 主仓 full CTest | 117/117 | 119/119 |
+| 主仓 native CTest | 72/72 | 74/74 |
+| 主仓 conformance | 323/324（`oracles` 缺 `expat`） | 323/324（同） |
 
-## 5. 已知的后续项
+两次切片合计：主仓少了 2 个内部 codec、多了 2 个公共包和 2 条独立发布流水线。
 
-1. **远端仓库尚未创建**：`gh repo create Quirewise/quirewise-jbig2` 与 push
-   属于对外可见动作，按 `docs/plan/v0.7/PUBLICATION.md §4` 需要所有者当次
-   批准。在此之前 `workspace-ci` 的 clone 行会失败，所以本次提交不应推送。
-2. **base 的 ABI 变更**：`quirewise/base/jbig2.h` 与 `qwbase_jbig2_*` 被移除，
-   属于 minor 版本内的破坏性变更，需要在下一个版本的说明里写清迁移路径。
-3. **语料许可证**：`bench-*.jb2` 源自 jbig2-bench / UBC 测试集，公开再分发前
-   应确认上游许可证；这些文件此前已随 `quirewise-base` 公开。
-4. **下一个切片建议顺位**：CCITT（体积小、无争议）→ HEIC（LGPL 缺口）→
-   DjVu（GPL 缺口）。CCITT 切出后，JBIG2 的私有 MMR 副本可以改为对它的
-   依赖，消除两份实现。
+## 5. 第二次切片新增的经验（CCITT）
+
+第一次（JBIG2）之后补的四条，第二次（CCITT）全部踩到或提前避开，值得写进流程：
+
+1. **CLI 要暴露容器差异，不要替调用方猜。** 传真流既没有尺寸也没有极性：TIFF
+   `MinIsBlack` 与 PDF `/BlackIs1=false` 存的是显示像素的补码。工具一开始直接
+   输出原始位图，与参考 PBM 差 9600 字节；补 `--invert` 后测试同时覆盖
+   「原始极性 = 参考的补码」和「`--invert` 后与参考逐字节一致」。
+2. **CI 工作流从旧仓库复制时必须逐字检查负载部分。** 从 jbig2 复制的 `ci.yml`
+   里，`install-and-consume` 那段仍包含 `quirewise/jbig2/jbig2.h` 与
+   `qwjbig2_*`，Linux 两个 job 因此失败（macOS/Windows 不跑该步骤，掩盖了问题）。
+   复制后 grep 一遍旧仓库名。
+3. **`zig cc -o <name>` 会精确使用你给的名字。** 第一次发布的两个仓库，Windows
+   zip 里是裸的 `jbig2` / `ccitt`，没有 `.exe`，Windows 无法直接执行。修法：
+   matrix 增加 `ext`（Linux/macOS 为 `""`，Windows 为 `".exe"`），构建与拷贝都用
+   `<tool>${ext}`。**发布后必须解压实机跑一次**，只 zip 存在不算验证。
+4. **tag 要打在全绿的提交上。** CCITT 第一次打在 `ci` 尚未修复的提交上，虽然
+   代码相同、产物也正确，但发布提交是红的。做法：先在 `main` 上 dispatch 一次
+   `zig-release` 验证 7 个目标（`release` job 不是 tag 会自动 skip），再删除旧
+   release/tag、在新提交上重打。代价约 8 分钟，换来 tag 与绿 CI 一致。
+
+## 6. 已知的后续项
+
+1. **base 的 ABI 变更**：`quirewise/base/jbig2.h`、`quirewise/base/ccitt.h` 与
+   `qwbase_jbig2_*` / `qwbase_ccitt_*` 已移除，属于 0.9.0 发布之后的破坏性变更，
+   下一个版本的说明里要写迁移路径。
+2. **JBIG2 的 MMR 是 vendored 子集，不是依赖。** 刻意保持零依赖：`src/internal/mmr.*`
+   是 `quirewise-ccitt 0.9.0` 的 G4 子集快照，头文件里钉了来源与版本。若 CCITT 的
+   G4 代码变更，需要手工同步。没有做成构建依赖，是为了不破坏「单格式 SDK 零依赖」
+   这个卖点。
+3. **第三个切片建议**：HEIC（LGPL 缺口）→ DjVu（GPL 缺口）→ EXR DWA。
+   这两类的商业价值高于 CCITT/JBIG2，因为现有实现要么 GPL 要么体积巨大。
+4. **发布自动化还差一步**：目前 `v*` tag 由人工创建；可以换成在 `main` 全绿后
+   自动打 tag，但需要先定义「发布提交」的判定标准。

@@ -1,11 +1,11 @@
 # 发布与公开范围
 
-> 状态：**18 个仓库 public，`quirewise-pdg` 保持 private**。PDG/PDZ 代码不公开。
+> 状态：**19 个仓库 public，`quirewise-pdg` 保持 private**。PDG/PDZ 代码不公开。
 > 上传/公开必须由项目所有者明确批准；本文件不是上传授权。
 
 ## 1. GitHub 仓库
 
-当前有 **19 个仓库**：18 个 public，`quirewise-pdg` private。
+当前有 **20 个仓库**：19 个 public，`quirewise-pdg` private。
 
 ```text
 quirewise-workspace   # 元仓库：docs、tools、CI
@@ -27,6 +27,7 @@ quirewise-cli
 quirewise-conformance
 quirewise-dist
 quirewise-jbig2         # 独立 codec 仓库（2026-12 切片样板）
+quirewise-ccitt         # 独立 codec 仓库
 ```
 
 owner 在上传前确认：当前登录账号对 `Quirewise` organization 有 admin 权限，
