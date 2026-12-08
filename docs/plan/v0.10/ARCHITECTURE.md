@@ -71,7 +71,7 @@ media、office、page 六处）。
   archive/ebook/image/page/pdf/vector/media 直接调用 `qwdeflate_*` / `qwlzma_*`。
   full 131/131、native 86/86、conformance 323/324。
 
-### Phase 3（进行中）：统一公共返回约定
+### Phase 3（完成）：统一公共返回约定
 
 - 所有可失败公共函数返回 `QwStatus`（`types/status.h`），取消 1/0 约定与
   各包私有状态枚举（deflate 的 `QwDeflateInflateStatus`、jp2 的私有状态等
@@ -84,16 +84,22 @@ media、office、page 六处）。
   `jp2` 删除了重复的 `qwjp2_decode_status` 入口并用 `quirewise-types` 替换了
   包内私有状态枚举。`ccitt`/`jbig2`/`lzma` 采用“原实现保留为 static
   `*_impl`（1/0），公共入口映射到 `QwStatus`”的分层方式，避免破坏递归调用、
-  过滤器链与位级 helper 的布尔契约。剩下 `core`、`pdf`、`image` 与文本类
-  包的产品级入口统一。full 131/131、native 86/86、conformance 323/324。
+  过滤器链与位级 helper 的布尔契约。`core` 的 55 个状态函数、各 provider 的注册入口、`pdf` 的 merge/split
+  以及 dist 的 `qwc_*` C ABI 都已改为 `QwStatus`；布尔查询保持 `int`。full 131/131、native 86/86、conformance 323/324。
 
-### Phase 4：image 路径收敛
+### Phase 4（进行中）：image 路径收敛
 
 - 给 `quirewise-jpeg` 补齐 progressive 解码与编码器（以 image 现有实现为
   参考），再用它替换 image 内部的 `jpeg_decoder.c` 与 `jp2_codec.c` shim。
 - 删除 image 的重复实现与 shim，使 `quirewise-jpeg`/`quirewise-jp2` 成为
   唯一实现。
 - 验收：image 的 49 项测试、JP2 profile matrix（含 RESOURCE_LIMIT 用例）全绿。
+
+  进度（2026-12-08）：JPEG **编码器**已从 image 迁入 `quirewise-jpeg`
+  （`qwjpeg_encode_rgb8`，ABI 2），image 只保留一个状态映射适配器，本地
+  `jpeg_encode.c` 删除。JPEG **渐进式解码器**仍在 image 内，下一步迁入
+  `quirewise-jpeg` 后删除 image 的 `jpeg_decoder.c`/`jpeg_parser.c`。JP2 已
+  由 `quirewise-jp2` 提供唯一解码实现，image 侧只剩类型适配。
 
 ## 4. 记录
 
