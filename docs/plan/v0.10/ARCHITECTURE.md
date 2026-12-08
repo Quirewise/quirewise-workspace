@@ -95,11 +95,14 @@ media、office、page 六处）。
   唯一实现。
 - 验收：image 的 49 项测试、JP2 profile matrix（含 RESOURCE_LIMIT 用例）全绿。
 
-  进度（2026-12-08）：JPEG **编码器**已从 image 迁入 `quirewise-jpeg`
-  （`qwjpeg_encode_rgb8`，ABI 2），image 只保留一个状态映射适配器，本地
-  `jpeg_encode.c` 删除。JPEG **渐进式解码器**仍在 image 内，下一步迁入
-  `quirewise-jpeg` 后删除 image 的 `jpeg_decoder.c`/`jpeg_parser.c`。JP2 已
-  由 `quirewise-jp2` 提供唯一解码实现，image 侧只剩类型适配。
+  进度（2026-12-08）：JPEG **编解码都已在 `quirewise-jpeg`**（ABI 2）。
+  编码：`qwjpeg_encode_rgb8`；解码：`qwjpeg_decode_image`（baseline +
+  progressive、1..4 分量、restart、三角形色度上采样）、`qwjpeg_probe`、
+  `qwjpeg_parse_dimensions`，`qwjpeg_decode_rgb8` 作为 RGB24 便捷包装。
+  image 的 `jpeg_decoder.c`/`jpeg_parser.c`/`jpeg_encode.c` 全部删除，DICOM、
+  JNG、TIFF 与页面解码都调用包入口；PDG 也改用包入口。JP2 由
+  `quirewise-jp2` 提供唯一解码实现，image 侧只剩 `QwJp2Image ↔ QwPageImage`
+  的类型适配层。
 
 ## 4. 记录
 
