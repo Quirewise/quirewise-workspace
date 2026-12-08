@@ -79,11 +79,13 @@ media、office、page 六处）。
 - 缓冲区统一为 `QwRuntimeBuffer`/显式 out 参数；`free` 统一命名。
 - 验收：所有包测试改写后全绿；conformance 不变差。
 
-  进度（2026-12-08）：`deflate`、`jpeg`、`png`、`bzip2`、`jp2` 已改为
-  `QwStatus`，其中 jp2 删除了重复的 `qwjp2_decode_status` 入口并用
-  `quirewise-types` 替换了包内私有状态枚举。`ccitt`、`jbig2`、`lzma` 的迁移
-  在测试中发现语义回退（编码/解码的布尔返回被内部逻辑复用），已回退到原
-  接口，待重新设计后再迁移。full 131/131、native 86/86、conformance 323/324。
+  进度（2026-12-08）：**全部 8 个编解码包已完成**。`deflate`、`jpeg`、`png`、
+  `bzip2`、`jp2`、`ccitt`、`jbig2`、`lzma` 的公共入口都返回 `QwStatus`。
+  `jp2` 删除了重复的 `qwjp2_decode_status` 入口并用 `quirewise-types` 替换了
+  包内私有状态枚举。`ccitt`/`jbig2`/`lzma` 采用“原实现保留为 static
+  `*_impl`（1/0），公共入口映射到 `QwStatus`”的分层方式，避免破坏递归调用、
+  过滤器链与位级 helper 的布尔契约。剩下 `core`、`pdf`、`image` 与文本类
+  包的产品级入口统一。full 131/131、native 86/86、conformance 323/324。
 
 ### Phase 4：image 路径收敛
 
