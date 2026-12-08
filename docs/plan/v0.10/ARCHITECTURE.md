@@ -71,13 +71,19 @@ media、office、page 六处）。
   archive/ebook/image/page/pdf/vector/media 直接调用 `qwdeflate_*` / `qwlzma_*`。
   full 131/131、native 86/86、conformance 323/324。
 
-### Phase 3：统一公共返回约定
+### Phase 3（进行中）：统一公共返回约定
 
 - 所有可失败公共函数返回 `QwStatus`（`types/status.h`），取消 1/0 约定与
   各包私有状态枚举（deflate 的 `QwDeflateInflateStatus`、jp2 的私有状态等
   迁入或映射到 `QwStatus`）。
 - 缓冲区统一为 `QwRuntimeBuffer`/显式 out 参数；`free` 统一命名。
 - 验收：所有包测试改写后全绿；conformance 不变差。
+
+  进度（2026-12-08）：`deflate`、`jpeg`、`png`、`bzip2`、`jp2` 已改为
+  `QwStatus`，其中 jp2 删除了重复的 `qwjp2_decode_status` 入口并用
+  `quirewise-types` 替换了包内私有状态枚举。`ccitt`、`jbig2`、`lzma` 的迁移
+  在测试中发现语义回退（编码/解码的布尔返回被内部逻辑复用），已回退到原
+  接口，待重新设计后再迁移。full 131/131、native 86/86、conformance 323/324。
 
 ### Phase 4：image 路径收敛
 
