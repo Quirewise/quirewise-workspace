@@ -87,7 +87,7 @@ media、office、page 六处）。
   过滤器链与位级 helper 的布尔契约。`core` 的 55 个状态函数、各 provider 的注册入口、`pdf` 的 merge/split
   以及 dist 的 `qwc_*` C ABI 都已改为 `QwStatus`；布尔查询保持 `int`。full 131/131、native 86/86、conformance 323/324。
 
-### Phase 4（进行中）：image 路径收敛
+### Phase 4（完成）：image 路径收敛
 
 - 给 `quirewise-jpeg` 补齐 progressive 解码与编码器（以 image 现有实现为
   参考），再用它替换 image 内部的 `jpeg_decoder.c` 与 `jp2_codec.c` shim。
