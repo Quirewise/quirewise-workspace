@@ -13,8 +13,13 @@
 | `quirewise/base/ccitt.h`，`qwbase_ccitt_*` | `quirewise/ccitt/ccitt.h`，`qwccitt_*` | `quirewise-ccitt` |
 | `quirewise/base/jpeg.h`，`qwbase_jpeg_*` | `quirewise/jpeg/jpeg.h`，`qwjpeg_*` | `quirewise-jpeg` |
 | `quirewise/base/bzip2.h`，`qwbase_bzip2_*` | `quirewise/bzip2/bzip2.h`，`qwbzip2_*` | `quirewise-bzip2` |
+| `quirewise/base/png.h`、`png_decode.h`，`qwbase_png_*` | `quirewise/png/png.h`，`qwpng_*` | `quirewise-png` |
 
-`quirewise-base` 不再导出上述四个头文件，也不再定义对应符号。
+`quirewise-base` 不再导出上述五个头文件，也不再定义对应符号。
+
+DEFLATE 的实现移到了 `quirewise-deflate`（`qwdeflate_*`），但 `quirewise-base`
+仍保留 `qwbase_compression_*` 这一组历史入口，作为薄兼容层转发到新包，因此
+0.9.0 的这部分 ABI 没有破坏。
 
 ## 2. CMake 迁移
 
@@ -66,6 +71,5 @@ target_link_libraries(app PRIVATE
 
 ## 5. 不迁移的部分
 
-`quirewise-base` 仍保留：DEFLATE/PNG/XZ/7z/LZMA/gzip/zlib、校验和、crypto、
-charset、JP2。其中 PNG 计划在下一步切出（依赖独立的 deflate 包），届时会补充
-本节。
+`quirewise-base` 仍保留：XZ/7z/LZMA 解码、crypto、charset、JP2，以及上面提到的
+DEFLATE 兼容层。PNG 与 DEFLATE 的实现都已移出。

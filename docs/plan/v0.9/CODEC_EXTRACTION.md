@@ -126,7 +126,19 @@
 | 发布包实机验证 | win-x64 解码与参考 PPM 逐字节一致 | win-x64 解压与参考负载一致 |
 | 主仓 full / native CTest | 123/123；78/78 | （同一次构建） |
 
-四次切片合计：主仓少了 4 个内部 codec、多了 4 个公共包和 4 条独立发布流水线。
+随后又切出 **`quirewise-deflate`**（RFC 1951/1950/1952）与 **`quirewise-png`**：
+
+| 项 | deflate | png |
+|---|---|---|
+| 独立构建 / 包内 ctest | 0 warning；3/3 | 0 warning；4/4（含依赖 7/7） |
+| 交叉编译（Zig 0.17.1） | 7/7 | 7/7（Deflate 源码一并静态编入） |
+| CI 与 Release | 全绿，8 个附件 | 全绿，8 个附件（CI 先克隆 deflate） |
+| 发布包实机验证 | win-x64 gzip 解码与参考负载一致 | win-x64 解码与 ImageMagick PPM 逐字节一致 |
+| 互操作性 | Python zlib 双向接受 | Python zlib 接受我们的 IDAT |
+
+六次切片合计：主仓少了 6 个内部 codec 实现、多了 6 个公共包和 6 条独立发布流水线。
+`quirewise-base` 保留了一组 `qwbase_compression_*` 薄兼容层转发到 `quirewise-deflate`，
+因此 0.9.0 已发布的 DEFLATE ABI 没有被破坏。
 
 ## 5. 第二次切片新增的经验（CCITT）
 

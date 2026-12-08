@@ -3,7 +3,7 @@
 Quirewise 是一个纯 C11、MIT 许可的文档转换工具链，运行时零第三方依赖。
 当前发布版本 **0.9.0**（Zig 交叉编译）：native CLI 覆盖 Linux x64/arm64/
 armv7/riscv64、Windows x64/arm64、macOS x64；full flavor 63 providers 提供
-Windows x64 的全套产物。源码树由 **20 个包**组成，不再包含 `legacy/`、
+Windows x64 的全套产物。源码树由 **22 个包**组成，不再包含 `legacy/`、
 `vendor/`、桥接 shim 或 objcopy。
 
 > 状态：**0.9.0 已发布**。新增自研 AVIF（AV1 帧内）、HEIC（HEVC 帧内）与
@@ -47,7 +47,7 @@ CLI 的 `--providers` 直接由 registry 生成，和运行时注册保持一致
 
 ## 包结构
 
-20 个包，均为独立 git 仓库：
+22 个包，均为独立 git 仓库：
 
 | 层 | 包 | 职责 |
 |---|---|---|
@@ -71,6 +71,8 @@ CLI 的 `--providers` 直接由 registry 生成，和运行时注册保持一致
 | 编解码器 | `ccitt` | 独立仓库：ITU-T T.4/T.6 读写、CLI、交叉发布 |
 | 编解码器 | `jpeg` | 独立仓库：基线 JPEG 解码、CLI、交叉发布 |
 | 编解码器 | `bzip2` | 独立仓库：bzip2 解压、CLI、交叉发布 |
+| 编解码器 | `deflate` | 独立仓库：RFC 1951/1950/1952、CLI、交叉发布 |
+| 编解码器 | `png` | 独立仓库：PNG 编解码（依赖 deflate）、CLI、交叉发布 |
 
 v0.3 的 text、spreadsheet、ebook-extras、office-extras、audio、subtitle、
 comic 已分别并入 txt、office、ebook、media、page；通用 crypto 并入 base，
@@ -174,10 +176,10 @@ PDG 拆分报告：[V0.7_PDG_SPLIT.md](docs/reports/V0.7_PDG_SPLIT.md)。
 
 ## 仓库与 CI
 
-- GitHub **22 个仓库**已推送：21 个 public，`quirewise-pdg` private；PDG/PDZ 代码不公开。
+- GitHub **24 个仓库**已推送：23 个 public，`quirewise-pdg` private；PDG/PDZ 代码不公开。
 - 元仓库 `workspace-ci` 在 Linux/macOS 同时跑 native 与 full；无 `WORKSPACE_TOKEN` 时 full 为 62 providers（无 PDG/PDZ），conformance 排除 pdg/pdz；有 token 时跑 63 providers、PDG/PDZ 标签和完整 conformance。
 - 每个包仓库有 `ci.yml`：公开依赖匿名 checkout；有 `WORKSPACE_TOKEN` 时可拉取私有 `quirewise-pdg` 并跑 full。
-- 19 个 public 包与 workspace CI（Linux/macOS，native + full-public）在当前 HEAD 全绿。
+- 21 个 public 包与 workspace CI（Linux/macOS，native + full-public）在当前 HEAD 全绿。
 - `zig-release` 工作流用 Zig 交叉编译 native CLI（7 个目标），`v*` tag 触发并创建 GitHub Release。
 - full 63-provider 产物需要私有 `quirewise-pdg`，在 Windows x64 上构建并验证。
 
