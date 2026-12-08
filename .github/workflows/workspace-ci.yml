@@ -60,6 +60,7 @@ jobs:
             echo "warning: cannot clone $repo; public CI will skip it" >&2
             return 0
           }
+            clone_repo quirewise-types "workspace/libraries/quirewise-types"
             clone_repo quirewise-core "workspace/libraries/quirewise-core"
             clone_repo quirewise-base "workspace/libraries/quirewise-base"
             clone_repo quirewise-jbig2 "workspace/libraries/quirewise-jbig2"
@@ -182,6 +183,7 @@ jobs:
             echo "warning: cannot clone $repo; public CI will skip it" >&2
             return 0
           }
+            clone_repo quirewise-types "workspace/libraries/quirewise-types"
             clone_repo quirewise-core "workspace/libraries/quirewise-core"
             clone_repo quirewise-base "workspace/libraries/quirewise-base"
             clone_repo quirewise-jbig2 "workspace/libraries/quirewise-jbig2"
