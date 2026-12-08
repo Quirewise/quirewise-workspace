@@ -1,6 +1,6 @@
 # 目标架构：严格 DAG 与共享类型
 
-> 状态：Phase 1 已完成（2026-12-08）。本文件是重构的基准，后续阶段按此推进。
+> 状态：Phase 1、Phase 2 已完成（2026-12-08）。本文件是重构的基准，后续阶段按此推进。
 > 原则：**远视主义；不图简单；不做兼容层；不做临时方案；始终保持有向无环图。**
 
 ## 1. 依赖图
@@ -58,7 +58,7 @@ media、office、page 六处）。
 - 验证：full 133/133、native 88/88、conformance 323/324（16,238 checks，
   唯一失败仍为 `oracles` 缺 `expat`）。
 
-### Phase 2：解散 base
+### Phase 2（完成）：解散 base
 
 - 抽出 `quirewise-crypto`（MD5/RIPEMD-128/SHA-2/AES/Blowfish/TEA/PDG）。
 - 抽出 `quirewise-charset`。
@@ -66,6 +66,10 @@ media、office、page 六处）。
   直接调用 `qwdeflate_*` / `qwlzma_*`。
 - 删除 `quirewise-base` 仓库，所有消费者改为直接依赖 `types` + 所需包。
 - 验收：全仓构建、包内测试、conformance 全绿；仓库数 +2、-1。
+- 结果：`quirewise-base` 已从工作区删除并在 GitHub 归档；`quirewise-crypto`、
+  `quirewise-charset` 成为独立包；bridge 与 `compression.h` 全部删除，
+  archive/ebook/image/page/pdf/vector/media 直接调用 `qwdeflate_*` / `qwlzma_*`。
+  full 131/131、native 86/86、conformance 323/324。
 
 ### Phase 3：统一公共返回约定
 
