@@ -136,7 +136,16 @@
 | 发布包实机验证 | win-x64 gzip 解码与参考负载一致 | win-x64 解码与 ImageMagick PPM 逐字节一致 |
 | 互操作性 | Python zlib 双向接受 | Python zlib 接受我们的 IDAT |
 
-六次切片合计：主仓少了 6 个内部 codec 实现、多了 6 个公共包和 6 条独立发布流水线。
+最后切出 **`quirewise-jp2`** 与 **`quirewise-lzma`**：
+
+| 项 | jp2 | lzma |
+|---|---|---|
+| 独立构建 / 包内 ctest | 0 warning（3 个标记解析器带 scoped `-Wno-type-limits`）；10/10 | 0 warning；4/4 |
+| 交叉编译（Zig 0.17.1） | 7/7 | 7/7（Deflate 源码编入） |
+| CI 与 Release | 全绿，8 个附件 | 全绿，8 个附件 |
+| 发布包实机验证 | win-x64 解码与 OpenJPEG 参考 PGM 逐字节一致 | win-x64 解 XZ 与参考负载一致 |
+
+八次切片合计：主仓少了 8 个内部 codec 实现、多了 8 个公共包和 8 条独立发布流水线。
 `quirewise-base` 保留了一组 `qwbase_compression_*` 薄兼容层转发到 `quirewise-deflate`，
 因此 0.9.0 已发布的 DEFLATE ABI 没有被破坏。
 

@@ -14,12 +14,14 @@
 | `quirewise/base/jpeg.h`，`qwbase_jpeg_*` | `quirewise/jpeg/jpeg.h`，`qwjpeg_*` | `quirewise-jpeg` |
 | `quirewise/base/bzip2.h`，`qwbase_bzip2_*` | `quirewise/bzip2/bzip2.h`，`qwbzip2_*` | `quirewise-bzip2` |
 | `quirewise/base/png.h`、`png_decode.h`，`qwbase_png_*` | `quirewise/png/png.h`，`qwpng_*` | `quirewise-png` |
+| `quirewise/base/jp2.h`，`qwbase_jp2_*` | `quirewise/jp2/jp2.h`，`qwjp2_*`（页面视图换成 `QwJp2Image`） | `quirewise-jp2` |
 
 `quirewise-base` 不再导出上述五个头文件，也不再定义对应符号。
 
-DEFLATE 的实现移到了 `quirewise-deflate`（`qwdeflate_*`），但 `quirewise-base`
-仍保留 `qwbase_compression_*` 这一组历史入口，作为薄兼容层转发到新包，因此
-0.9.0 的这部分 ABI 没有破坏。
+DEFLATE 与 XZ/7z/LZMA 的实现分别移到了 `quirewise-deflate`（`qwdeflate_*`）与
+`quirewise-lzma`（`qwlzma_*`），但 `quirewise-base` 仍保留
+`qwbase_compression_*` 这一组历史入口，作为薄兼容层转发到新包，因此 0.9.0 的
+这部分 ABI 没有破坏。JP2 的迁移需要同时把 `QwBasePageImage` 换成 `QwJp2Image`。
 
 ## 2. CMake 迁移
 
@@ -71,5 +73,5 @@ target_link_libraries(app PRIVATE
 
 ## 5. 不迁移的部分
 
-`quirewise-base` 仍保留：XZ/7z/LZMA 解码、crypto、charset、JP2，以及上面提到的
-DEFLATE 兼容层。PNG 与 DEFLATE 的实现都已移出。
+`quirewise-base` 现在只剩：crypto、charset，以及两组兼容层（DEFLATE 与 LZMA）。
+PNG、DEFLATE、JP2、XZ/7z/LZMA 的实现都已移出。
