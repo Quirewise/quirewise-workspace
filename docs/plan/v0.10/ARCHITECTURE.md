@@ -1,0 +1,90 @@
+# 目标架构：严格 DAG 与共享类型
+
+> 状态：Phase 1 已完成（2026-12-08）。本文件是重构的基准，后续阶段按此推进。
+> 原则：**远视主义；不图简单；不做兼容层；不做临时方案；始终保持有向无环图。**
+
+## 1. 依赖图
+
+```
+quirewise-types            ← 所有仓库直接依赖；自身零依赖
+    │   status.h (QwStatus, QwError)
+    │   format.h (QwFormatId, 转换选项/报告)
+    │   page.h   (QwPageImage, QwPageDocument)
+    │   runtime.h(QwRuntimeBuffer)
+    │
+    ├── quirewise-core          IR、IO、注册表、verbs
+    ├── quirewise-deflate       RFC 1951/1950/1952
+    │     ├── quirewise-lzma    XZ / 7z / LZMA
+    │     └── quirewise-png     PNG
+    ├── quirewise-crypto        （Phase 2：从 base 切出）
+    ├── quirewise-charset       （Phase 2：从 base 切出）
+    ├── quirewise-jbig2
+    ├── quirewise-ccitt
+    ├── quirewise-jpeg
+    ├── quirewise-bzip2
+    ├── quirewise-jp2
+    └── 消费者：txt / pdf / office / ebook / image / page / pdg /
+        archive / data / vector / media / xps / cli / conformance
+```
+
+规则：
+
+1. 共享类型只在 `quirewise-types` 定义一次；任何包不得再定义同名类型。
+2. 每个包显式声明它直接使用/链接的包；允许传递依赖，但禁止环。
+3. 不提供兼容层。旧名字、旧前缀、旧桥一律删除，调用方迁移。
+4. 破坏性变更可以接受；版本号按语义化版本推进。
+
+## 2. 命名收敛（已完成）
+
+| 旧 | 新 |
+|---|---|
+| `QwBaseStatus` | `QwStatus`（完整错误分类） |
+| `QwBaseFormatId` | `QwFormatId` |
+| `QwBasePageImage` 等 | `QwPageImage`、`QwPageAcquireFn`、`QwPageReleaseFn` |
+| `QwBaseDocument` | `QwPageDocument` |
+| `QwBaseRuntime*` / `qwbase_runtime_*` | `QwRuntime*` / `qw_runtime_*` |
+| `quirewise/base/{status,format,page_contract,runtime}.h` | `quirewise/types/{status,format,page,runtime}.h` |
+
+各包内部重复的 `QwPageDocument` typedef 已全部删除（image、archive、data、
+media、office、page 六处）。
+
+## 3. 阶段
+
+### Phase 1（完成）：共享类型
+
+- 新建 `quirewise-types`，零依赖，含状态/格式/页面契约/运行时。
+- `quirewise-core` 与 `quirewise-base` 改为依赖它；core 的错误分类实现移入。
+- 全仓 370 个文件完成 include 与符号迁移；全仓构建绿。
+- 验证：full 133/133、native 88/88、conformance 323/324（16,238 checks，
+  唯一失败仍为 `oracles` 缺 `expat`）。
+
+### Phase 2：解散 base
+
+- 抽出 `quirewise-crypto`（MD5/RIPEMD-128/SHA-2/AES/Blowfish/TEA/PDG）。
+- 抽出 `quirewise-charset`。
+- 删除 `deflate_bridge.c` / `lzma_bridge.c` 与 `compression.h`；archive 等
+  直接调用 `qwdeflate_*` / `qwlzma_*`。
+- 删除 `quirewise-base` 仓库，所有消费者改为直接依赖 `types` + 所需包。
+- 验收：全仓构建、包内测试、conformance 全绿；仓库数 +2、-1。
+
+### Phase 3：统一公共返回约定
+
+- 所有可失败公共函数返回 `QwStatus`（`types/status.h`），取消 1/0 约定与
+  各包私有状态枚举（deflate 的 `QwDeflateInflateStatus`、jp2 的私有状态等
+  迁入或映射到 `QwStatus`）。
+- 缓冲区统一为 `QwRuntimeBuffer`/显式 out 参数；`free` 统一命名。
+- 验收：所有包测试改写后全绿；conformance 不变差。
+
+### Phase 4：image 路径收敛
+
+- 给 `quirewise-jpeg` 补齐 progressive 解码与编码器（以 image 现有实现为
+  参考），再用它替换 image 内部的 `jpeg_decoder.c` 与 `jp2_codec.c` shim。
+- 删除 image 的重复实现与 shim，使 `quirewise-jpeg`/`quirewise-jp2` 成为
+  唯一实现。
+- 验收：image 的 49 项测试、JP2 profile matrix（含 RESOURCE_LIMIT 用例）全绿。
+
+## 4. 记录
+
+- 每阶段结束时更新本文档的状态行与 README 的仓库/包计数。
+- 重构产生的迁移说明写入 `docs/plan/v0.10/MIGRATION.md`，不写进已发布版本的
+  发布说明。
