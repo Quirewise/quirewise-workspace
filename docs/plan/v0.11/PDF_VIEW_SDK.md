@@ -1,0 +1,141 @@
+# PDF 应用层需求分析（R1–R17）
+
+> 输入：PDF 应用层给出的 17 项库需求（R1–R17），全部标为“库”。
+> 结论先行：**这是一份“可嵌入 PDF 渲染 SDK”的接口规格，不是现有转换器的扩展清单。**
+> 其中 10 项能在现有解析/提取层上以接口和契约工作完成；7 项（R2/R3/R13/R14/R16，
+> 以及 R4 的字体描述部分）要求我们新建 PDF 渲染内核。二者的工程量相差一个数量级。
+
+## 1. 需求本质
+
+R1–R17 组合起来等价于 PDFium / MuPDF 的对外 API：
+
+| 组 | 需求 | 本质 |
+|---|---|---|
+| 页面与句柄 | R1、R8、R9 | 文档/页面句柄生命周期、线程契约、预算 |
+| 像素输出 | R2、R16 | 页面栅格化（含 alpha） |
+| 矢量输出 | R3 | 内容流解释器 → 显示列表（路径、填充、描边、文字、图像、裁剪） |
+| 资源访问 | R4 | 原始 blob（PNG/JPEG）+ 字体描述 |
+| 文本层 | R5 | 字符级 quad、line_id |
+| 文档结构 | R6、R17 | outline、link、named dest、页标签、viewer prefs、viewport+TRUNCATED |
+| 安全 | R7 | LOCKED / WRONG_PASSWORD / unlock 三态 |
+| 交付与契约 | R10、R11、R12、R15 | 预编译矩阵、二进制传输、错误码表、语料+golden |
+| 渲染增强 | R13、R14 | 表单/注释外观流、透明组/soft mask/blend |
+
+R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要求我们**先给出矢量显示列表**，
+位图只是兜底。这直接决定工作量：没有内容流解释器，R3 无从谈起。
+
+## 2. 现状对照（以当前代码为准）
+
+| 需求 | 现状 | 证据/缺口 |
+|---|---|---|
+| R1 页面句柄/page_info | **部分** | IR 已有 `QwFixedPage{index,width,height,rotation}`；但没有句柄对象、没有惰性加载、page_info 字段不全（MediaBox/CropBox/rotate/用户单位） |
+| R2 RGBA8 区域位图 | **缺失** | 没有页面栅格化器。现有“图像”只是把 PDF 内嵌图片解出并转成 PNG（`pdf_text.c` 的 `run->image_data = png`），不是页面渲染 |
+| R3 矢量显示列表 | **缺失** | 没有内容流解释器：不解析 `q/Q/cm/re/m/l/c/f/S/W/n/Do/BI` 等绘制算子。`pdf_compose.c` 只做对象级 merge/split |
+| R4 blob + 字体描述 | **部分** | `QwImage.data` 有内嵌字节，但统一重编码为 PNG；没有按页/按资源的 blob 句柄 API；字体有解析与子集化（`pdf_font.c`/`pdf_cff*.c`/`pdf_glyph.c`），但没有对外的字体描述结构 |
+| R5 文本层（line_id/quad） | **部分** | `QwRun{text, bbox, style, confidence}`，bbox 是行级近似；**没有字符 quad，没有 line_id** |
+| R6 outline/link/元数据 | **部分** | 元数据（title/author/subject…）已有映射；outline/link/named dest/页标签/viewer prefs 均未解析（`/Annots` 检索为空） |
+| R7 加密三态 | **部分** | 解密已实现（`pdf_crypt.c`：V5/R5/R6、AES/RC4、用户/所有者口令），provider 会把 `options->password` 传下去；但对外只有 `QW_STATUS_ERR_SECURITY` 一种错误，没有 LOCKED/WRONG_PASSWORD/unlock 状态机 |
+| R8 线程与生命周期 | **部分** | 已有契约：arena 非线程安全、文档构建后只读可多线程读；但没有句柄级创建/销毁/引用计数契约 |
+| R9 handle 级预算 | **部分** | `QwLimits{max_bytes,max_pages,max_blocks,max_depth,max_inflate_ratio,max_memory}` 是文档级；没有 per-handle 预算 |
+| R10 预编译矩阵 | **部分** | 发布只有 win-x64（native/full，含 C SDK/wheel/Zig）；没有 iOS/macOS/Linux/Android/arm64 的预编译 SDK |
+| R11 二进制传输 | **基本具备** | C API 直接给指针/长度，天然二进制；新接口必须坚持这一点，禁止走 JSON/base64 |
+| R12 错误码映射 | **具备基础** | `QwStatus` + `QwError{code,message,location,remediation}` 已是统一分类；缺一份面向应用层的映射表（库码 → 应用动作） |
+| R13 表单/注释渲染 | **缺失** | 只承诺“有 /AP 外观流就渲染”，但我们连注释解析都没有；merge 明确丢弃 AcroForm/annotations |
+| R14 透明组/soft mask/blend | **缺失** | 无 PDF 合成模型；图像解码里的 alpha/blend 与页面合成无关 |
+| R15 语料+golden | **部分** | 323/324 conformance、16,238 checks、外部 oracle；但**没有渲染 golden**（像素基线） |
+| R16 低 DPI 缩略图 | **缺失** | 依赖 R2 |
+| R17 viewport 限定 + TRUNCATED | **缺失** | 依赖内容流解释器与栅格化（视口裁剪、超预算截断语义） |
+
+## 3. 两个截然不同的工作包
+
+### 包 A：句柄与契约层（M0–M2 可交付）
+
+目标：不改变渲染能力，先把“应用层能拿到的稳定接口”做出来。
+
+- 新包 `quirewise-pdf-view`（或 `quirewise-pdf-api`）：
+  - `QwPdfDoc` / `QwPdfPage` 句柄：create/open/lock/unlock/close，引用计数，错误状态机。
+  - `page_info`：MediaBox/CropBox/rotate/width/height/user_unit。
+  - 文本层：run + `line_id` + 字符 quad（从现有 glyph 位置推导；CFF/TrueType 宽度已有）。
+  - outline/link/named dest/页标签/viewer prefs 解析（`/Outlines`、`/Annots`、`/Names`、`/PageLabels`、`/ViewerPreferences`）。
+  - 资源 blob：按页枚举 XObject/Image，返回原始字节（PNG/JPEG 不再强制转码）。
+  - 字体描述：`QwFontInfo{name, subtype, embedded, glyph_count, bbox, ascent/descent}`。
+  - 句柄级预算：在 `QwPdfDoc` 上挂 `QwLimits`，所有分配走 handle 预算。
+  - 错误码映射表：`QwStatus`/`QwError.code` → 应用层动作（重试/提示/拒绝）。
+- 依赖方向：`types ← core ← pdf(解析) ← pdf-view`。需要先把 `quirewise-pdf` 的
+  parser 内部接口（对象访问、页面树、内容流读取）抽成内部头，供 view 使用；
+  这一步顺便把 220 KB 的 `pdf_text.c` 边界划清。
+- R15 的 golden 基线：先为**提取型输出**（文本、rect、图像 hash）建 golden，
+  渲染 golden 等包 B。
+
+### 包 B：渲染内核（M1–M3，主要工作量）
+
+目标：R2/R3/R13/R14/R16/R17。
+
+建议再拆两个包，保持 DAG：
+
+- `quirewise-pdf-render`：内容流 → 显示列表。
+  - 图形状态（CTM、颜色空间、线宽/线帽/线接、裁剪、alpha、blend）。
+  - 路径构造与填充/描边（含奇偶/非零、虚线）。
+  - 文字：字形定位（现有字体/轮廓是基础）、Type3、嵌入字体。
+  - XObject（Form/Image）、Shading、Pattern、Function、ExtGState。
+  - 注释外观流（R13 的 v1 承诺）。
+  - 输出 `QwPdfDisplayList`（版本化结构，op 数组 + 资源表）。
+- `quirewise-raster`：显示列表 → RGBA8。
+  - 抗锯齿扫描转换、裁剪、图像采样。
+  - 合成：alpha、blend、soft mask、transparency group（R14）。
+  - 区域渲染（viewport + TRUNCATED，R17）。
+  - 低 DPI 缩略图是同一路径的参数（R16）。
+- 依赖：`types ← core ← pdf-parse ← pdf-render ← raster`。
+- 字体轮廓渲染可以复用现有 `pdf_glyph.c`/`pdf_cff_glyph.c`，这是我们已经领先
+  “只做提取”的转换器的地方。
+
+## 4. 与现有原则的冲突点（必须现在定）
+
+1. **M0 里 R2 是 P0**。R2 需要栅格化器，而栅格化器又依赖内容流解释器。
+   如果 M0 必须交付 RGBA 页面，M0 就不可能只是“接口层”——要么 M0 接受
+   “仅图片页可渲染”的受限实现，要么把 R2 挪到 M1。**这是第一个需要应用层确认的点。**
+2. **R3 是主路径，但显示列表的“稳定格式”是长期 ABI**。一旦外部应用按 op 数组
+   消费，后续加 op 必须只增不改；必须在 `pdf-render` 里定义版本化 op 枚举与
+   兼容规则（只追加、不复用编号、未知 op 跳过）。
+3. **线程契约**：建议“文档只读、句柄非线程安全、每线程一个句柄”，与现有
+   arena 契约一致；显示列表与位图结果不可变，可跨线程只读。
+4. **二进制传输**：新 API 全部 C 指针 + 长度，禁止任何 JSON/base64 中转；
+   若应用层需要跨进程，由应用层自己序列化。
+5. **预编译矩阵**：建议先做 win-x64（M0，静态库 + 头文件 + pkg-config/CMake
+   config），M1 加 linux-x64/macOS，M2 加 arm64；不做 iOS/Android 直到有真实需求。
+
+## 5. 建议的里程碑（按应用层 M0–M4 对齐）
+
+| 里程碑 | 内容 | 交付物 |
+|---|---|---|
+| M0 | 包 A 骨架：句柄、page_info、错误映射、预算、线程契约、win-x64 预编译、二进制传输 | `quirewise-pdf-view` + 预编译包；R2 若坚持 P0，只能“图片页直出” |
+| M1 | 显示列表 v1（路径/填充/描边/文字/图像/裁剪）、blob+字体描述、outline/link、渲染 golden 起步 | `quirewise-pdf-render`；R3/R4/R6/R15 |
+| M2 | 文本层字符 quad/line_id、加密三态、viewport+TRUNCATED 语义、页标签/viewer prefs | R5/R7/R17 |
+| M3 | 表单/注释外观流、透明组/soft mask/blend、缩略图 | R13/R14/R16 |
+| M4 | 全平台预编译矩阵 + 稳定性/ABI 冻结 | R10 |
+
+## 6. 粗估
+
+以一名熟悉代码的工程师计：
+
+- 包 A（句柄/契约/结构解析/预编译）：**6–8 周**。
+- 内容流解释器（显示列表 v1）：**10–14 周**。
+- 栅格化 + 合成（RGBA/AA/alpha/blend/soft mask）：**8–12 周**。
+- 渲染 golden 语料与回归：**3–4 周**（持续）。
+- R13/R14/R16：**6–8 周**。
+
+合计约 **7–10 个月**；其中 M0 可在 4–6 周内给应用层一个可对接的骨架
+（但位图能力受限）。
+
+## 7. 我的建议
+
+1. **先做包 A**，它不依赖渲染内核，能立刻让应用层开始对接句柄、page_info、
+   文本层、outline/link、加密状态与错误映射；同时把 `quirewise-pdf` 的
+   parser 边界抽干净（对后续包 B 也是必需的）。
+2. **包 B 先做“单页最小渲染器”原型**：矩形 + 文本 + 一张图像，验证显示列表
+   结构与栅格化管线，再决定 R3 的 op 集合与性能目标。不要一上来就追 R14。
+3. **R2 的里程碑归属请应用层确认**：M0 只做“图片页直出”，还是把 RGBA 整体
+   推到 M1？这决定 M0 的承诺边界。
+4. **R15 的 golden 必须从 M1 开始就建**，否则 R14 的“像不像 Adobe”没有判据。
+5. **不要把这些能力塞进现有 IR**。IR 是“语义文档”，显示列表是“绘制指令”，
+   两者混在一起会同时毁掉转换器与查看器的边界。
