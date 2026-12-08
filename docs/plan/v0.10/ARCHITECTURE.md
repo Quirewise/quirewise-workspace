@@ -1,6 +1,6 @@
 # 目标架构：严格 DAG 与共享类型
 
-> 状态：Phase 1、Phase 2 已完成（2026-12-08）。本文件是重构的基准，后续阶段按此推进。
+> 状态：Phase 1-4 全部完成（2026-12-08）。全仓 132/132 测试、native 87/87、conformance 323/324 绿。
 > 原则：**远视主义；不图简单；不做兼容层；不做临时方案；始终保持有向无环图。**
 
 ## 1. 依赖图
@@ -109,3 +109,17 @@ media、office、page 六处）。
 - 每阶段结束时更新本文档的状态行与 README 的仓库/包计数。
 - 重构产生的迁移说明写入 `docs/plan/v0.10/MIGRATION.md`，不写进已发布版本的
   发布说明。
+
+## 5. 收口（2026-12-08）
+
+四个阶段全部完成，位于严格 DAG 上的 28 个仓库都直接依赖 quirewise-types：
+
+| 阶段 | 结果 |
+|---|---|
+| Phase 1 | quirewise-types 承载状态/格式/页面契约/运行时类型，零依赖 |
+| Phase 2 | quirewise-base 解散为 quirewise-crypto、quirewise-charset；deflate/lzma 兼容桥删除 |
+| Phase 3 | 编解码、core、各 provider、PDF 组合入口、C ABI 统一返回 QwStatus；布尔查询保持 int |
+| Phase 4 | JPEG 编解码与 JP2 解码各只有一个实现；image 不再有本地实现或类型搬运；QwPageImage 成为共享页面契约 |
+
+为零兼容层做的收尾：删除了 office 中从未实现的转换 API 声明、image 中重复的 JP2 单测，
+并把最后两个包（PDG、XPS）显式链接到 Quirewise::Types。
