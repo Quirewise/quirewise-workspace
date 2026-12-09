@@ -200,7 +200,8 @@ R15 的渲染像素基线仍等 R2。
   文本宽度与图像按当前 scope 解析；
 - 阴影：`sh` 产出 `SHADING_AXIAL`（轴向 type 2 + 指数函数），携带端点、
   端色、指数、extend 与 CTM；径向（type 3）产出 `SHADING_RADIAL`（两个圆）；
-  FunctionType 3（stitching，线性子函数）展开为多段色带，经 `stops/ramps`
+  FunctionType 3（stitching，线性子函数）与 FunctionType 0（采样，8/16 位）
+  展开为多段色带，经 `stops/ramps`
   表暴露；其它着色/函数类型暂不产出 op。
 - 平铺图案：`scn` 记录 `QwPdfRenderPattern`（bbox/步距/Matrix），图案内容在图案
   空间解释为 op 区间，FILL/STROKE 的 `pattern_index` 指向图案表；消费者重复
