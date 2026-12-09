@@ -44,7 +44,8 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 | R12 错误码映射 | **具备基础** | `QwStatus` + `QwError{code,message,location,remediation}` 已是统一分类；缺一份面向应用层的映射表（库码 → 应用动作） |
 | R13 表单/注释渲染 | **缺失** | 只承诺“有 /AP 外观流就渲染”，但我们连注释解析都没有；merge 明确丢弃 AcroForm/annotations |
 | R14 透明组/soft mask/blend | **缺失** | 无 PDF 合成模型；图像解码里的 alpha/blend 与页面合成无关 |
-| R15 语料+golden | **部分** | 323/324 conformance、16,238 checks、外部 oracle；但**没有渲染 golden**（像素基线） |
+| R15 语料+golden | **部分（渲染 + 像素 v1）** | 323/324 conformance、16,238 checks、外部 oracle；但渲染 golden 已有（19 夹具）；光栅器新增结构性像素 golden（4 夹具：
+尺寸/非背景数/包围盒/平均色，带跨平台容差）。 |
 | R16 低 DPI 缩略图 | **缺失** | 依赖 R2 |
 | R17 viewport 限定 + TRUNCATED | **缺失** | 依赖内容流解释器与栅格化（视口裁剪、超预算截断语义） |
 
@@ -233,4 +234,8 @@ R15 的渲染像素基线仍等 R2。
 
 已接入：统一 CMake（PDFRASTER）、C API `qwc_pdf_raster_page`、Python
 `PdfDocument.rasterize()`、release 打包与 CI 克隆列表；工作区 full/native
-测试各自通过。下一步：像素 golden（R15）与图像/文本绘制。
+测试各自通过。
+
+像素 golden（R15 v1）：`pdfrasterdump` + `pdf_raster_golden.py`，对
+fill-rect / clip-fill / bezier-circle / shading-axial 固化结构摘要。
+下一步：光栅器的图像绘制，以及文本（依赖字形栅格化）。
