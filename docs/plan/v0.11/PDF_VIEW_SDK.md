@@ -237,5 +237,5 @@ R15 的渲染像素基线仍等 R2。
 测试各自通过。
 
 像素 golden（R15 v1）：`pdfrasterdump` + `pdf_raster_golden.py`，对
-fill-rect / clip-fill / bezier-circle / shading-axial 固化结构摘要。
-下一步：光栅器的图像绘制，以及文本（依赖字形栅格化）。
+fill-rect / clip-fill / bezier-circle / shading-axial / image-raw 固化结构摘要。
+光栅器已支持 8 位原始样本图像（XObject + 内联）；编码 JPEG/JP2 与文本仍跳过。
