@@ -196,7 +196,9 @@ R15 的渲染像素基线仍等 R2。
   IMAGE 在 Do 出现处按内容顺序发出（单位正方形 +
   当时 CTM），载荷保持原始 media type（jpeg/jp2/ccitt/jbig2）；
   Form XObject 递归展开（/Matrix 并入 CTM、状态保存/恢复、深度 16）；
-  表单自带 /Resources 已接入：文本宽度与图像按当前 form scope 解析。
+  表单自带 /Resources 已接入：文本宽度与图像按当前 form scope 解析；
+- 注释：`qw_pdf_view_page_annotations` 暴露 /Annots 与外观流，渲染在页面
+  内容之后把 /BBox 映射到 /Rect（状态字典取 /AS 或首项）。
 - QwPdfViewRun 现在携带图像占位载荷（ABI 3），渲染包不再二次提取；
 - 图像 op 的原始载荷提取（page_images）与字体字宽推进是下一步；
 - 测试使用 ill-rect.pdf、ezier-circle.pdf、clip-fill.pdf 与加密夹具
