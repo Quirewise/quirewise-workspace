@@ -199,7 +199,8 @@ R15 的渲染像素基线仍等 R2。
   资源作用域链已建立：页面 → 表单 → 嵌套表单，注释外观亦有自己的作用域，
   文本宽度与图像按当前 scope 解析；
 - 阴影：`sh` 产出 `SHADING_AXIAL`（轴向 type 2 + 指数函数），携带端点、
-  端色、指数、extend 与 CTM；其它着色类型暂不产出 op。
+  端色、指数、extend 与 CTM；径向（type 3）产出 `SHADING_RADIAL`（两个圆）；
+  其它着色/函数类型暂不产出 op。
 - 注释：`qw_pdf_view_page_annotations` 暴露 /Annots 与外观流，渲染在页面
   内容之后把 /BBox 映射到 /Rect（状态字典取 /AS 或首项）。
 - QwPdfViewRun 现在携带图像占位载荷（ABI 3），渲染包不再二次提取；
