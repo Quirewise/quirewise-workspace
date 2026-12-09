@@ -183,9 +183,10 @@ elease.yml / zig-release.yml 的克隆列表仍包含 quirewise-base 且缺新�
   RECT / FILL / STROKE / CLIP / END_PATH / SAVE / RESTORE / SET_TRANSFORM /
   SET_FILL_COLOR / SET_STROKE_COLOR / SET_LINE_WIDTH；每条 op 带 kind、size
   与当时 CTM；
-- 显示列表 v2 追加 TEXT（字符串表：UTF-8、字体、字号、颜色、基线原点）与
-  IMAGE（图像表：载荷、media type、尺寸、放置矩形）；文本/图像目前排在路径 op
-  之后（v2 已知限制，等 BT/ET 解释器）；
+- 显示列表 v3：BT/ET 解释器（Tf/Td/TD/Tm/T*/TL/Tj/TJ/'）在内容顺序中发出
+  TEXT op 并记录 Tm 矩阵；字面量/十六进制字符串解码（Latin-1 → UTF-8），
+  advance 暂用半 em 近似；IMAGE 仍来自 run 快照、排在路径/文本之后。
 - QwPdfViewRun 现在携带图像占位载荷（ABI 3），渲染包不再二次提取；
+- 图像 op 的原始载荷提取（page_images）与字体字宽推进是下一步；
 - 测试使用 ill-rect.pdf、ezier-circle.pdf、clip-fill.pdf 与加密夹具
   （锁定文档拒绝渲染）。
