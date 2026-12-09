@@ -241,3 +241,4 @@ fill-rect / clip-fill / bezier-circle / shading-axial / image-raw 固化结构�
 光栅器已支持 8 位原始样本、JPEG（DCT）与 JPEG 2000（JPX）图像（XObject +
 内联），以及轴向/径向渐变、Gouraud 网格与描边；文本仍跳过。
 同时修正渲染器颜色算子的填充/描边大小写颠倒（lowercase=fill）。
+光栅器支持视口矩形（R17）与预算截断标记（R16 缩略图路径）。
