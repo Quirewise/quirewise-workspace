@@ -204,9 +204,9 @@ R15 的渲染像素基线仍等 R2。
   FunctionType 3（stitching，线性子函数）与 FunctionType 0（采样，8/16 位）
   展开为多段色带，经 `stops/ramps`
   表暴露；其它着色/函数类型暂不产出 op。
-- 网格阴影：type 4/5（自由形式 / 格点 Gouraud）与 type 6（Coons，采样细分）
-  解析为顶点/三角形，渲染产出
-  `MESH_GOURAUD`（kind 40）；type 7 暂不产出。
+- 网格阴影：type 4/5/6/7（Gouraud / 格点 / Coons / 张量补丁）均解析为顶点/
+  三角形，渲染产出
+  `MESH_GOURAUD`（kind 40）。
 - 内联图像：view 扫描 `BI/ID/EI` 给出载荷与偏移，解释器在 `BI` 处产出 `IMAGE`
   （单位正方形 + CTM）；支持无过滤与 DCTDecode。
 - 平铺图案：`scn` 记录 `QwPdfRenderPattern`（bbox/步距/Matrix），图案内容在图案
