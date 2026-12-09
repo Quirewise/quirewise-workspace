@@ -185,7 +185,9 @@ elease.yml / zig-release.yml 的克隆列表仍包含 quirewise-base 且缺新�
   与当时 CTM；
 - 显示列表 v3：BT/ET 解释器（Tf/Td/TD/Tm/T*/TL/Tj/TJ/'）在内容顺序中发出
   TEXT op 并记录 Tm 矩阵；字面量/十六进制字符串解码（Latin-1 → UTF-8），
-  advance 暂用半 em 近似；IMAGE 仍来自 run 快照、排在路径/文本之后。
+  advance 暂用半 em 近似；IMAGE 在 Do 出现处按内容顺序发出（单位正方形 +
+  当时 CTM），载荷保持原始 media type（jpeg/jp2/ccitt/jbig2）；
+  Form XObject 暂不展开。
 - QwPdfViewRun 现在携带图像占位载荷（ABI 3），渲染包不再二次提取；
 - 图像 op 的原始载荷提取（page_images）与字体字宽推进是下一步；
 - 测试使用 ill-rect.pdf、ezier-circle.pdf、clip-fill.pdf 与加密夹具
