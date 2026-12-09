@@ -203,6 +203,8 @@ R15 的渲染像素基线仍等 R2。
   FunctionType 3（stitching，线性子函数）与 FunctionType 0（采样，8/16 位）
   展开为多段色带，经 `stops/ramps`
   表暴露；其它着色/函数类型暂不产出 op。
+- 内联图像：view 扫描 `BI/ID/EI` 给出载荷与偏移，解释器在 `BI` 处产出 `IMAGE`
+  （单位正方形 + CTM）；支持无过滤与 DCTDecode。
 - 平铺图案：`scn` 记录 `QwPdfRenderPattern`（bbox/步距/Matrix），图案内容在图案
   空间解释为 op 区间，FILL/STROKE 的 `pattern_index` 指向图案表；消费者重复
   该区间并裁剪到路径。PatternType 1 的 PaintType 1/2 均支持；未着色图案把
