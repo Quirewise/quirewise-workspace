@@ -245,3 +245,9 @@ fill-rect / clip-fill / bezier-circle / shading-axial / image-raw 固化结构�
 R14 部分：`gs` 的 /ca、/CA 进入显示列表（SET_FILL_ALPHA/SET_STROKE_ALPHA）
 并在光栅器做常量 alpha 混合；/BM 的可分离与非可分离混合模式均已应用；
 soft mask（/SMask）仍未实现。
+
+**发布闭环（R2 交付）**：native 与 full win-x64 预编译包经 `verify_release.py`
+全量验证通过：CLI、C SDK（含 `quirewise-raster` 示例实际调用
+`qw_pdf_raster_page`）、Python wheel（`PdfDocument.rasterize()`）、Zig 包。
+过程中修复两处打包缺陷：`quirewise-pdf` 的依赖库未 PUBLIC（纯 PDF 消费者
+链接缺 Crypto/Deflate/Charset/图像编解码）与 Python 绑定缺少 `c_ubyte` 导入。
