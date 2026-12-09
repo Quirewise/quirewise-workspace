@@ -155,8 +155,13 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 | M1 包 B | 未开始 | 显示列表 v1、blob/字体描述、outline/link、渲染 golden。 |
 | M2/M3 | 未开始 | 字符 quad/line_id、页标签/viewer prefs、注释外观流、透明组。 |
 
-验证（2026-12-09）：全仓 133/133、native 88/88、conformance 323/324（仅 oracles 缺 expat），
-pdf / pdf-view / workspace CI 全绿。
+验证（2026-12-09）：全仓 134/134、native 89/89、conformance 323/324（仅 oracles 缺 expat），
+pdf / pdf-view / workspace / dist CI 全绿；win-x64 native 与 full 两套预编译产物的
+erify_release.py 均通过（C consumer 真编译真运行、wheel 安装后 smoke、zig build test）。
+
+**M0 到此收口**。下一阶段 M1：按 §7.2 的建议先做“单页最小渲染器原型”——
+quirewise-pdf-render 的显示列表 v1（路径/填充/描边/文字/图像/裁剪）与版本化 op
+格式；R2 的归属仍需应用层确认。
 
 ## 9. 打包修复（2026-12-09）
 
