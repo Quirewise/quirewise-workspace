@@ -139,3 +139,15 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 4. **R15 的 golden 必须从 M1 开始就建**，否则 R14 的“像不像 Adobe”没有判据。
 5. **不要把这些能力塞进现有 IR**。IR 是“语义文档”，显示列表是“绘制指令”，
    两者混在一起会同时毁掉转换器与查看器的边界。
+
+## 8. 执行进度
+
+| 里程碑 | 状态 | 说明 |
+|---|---|---|
+| M0 包 A 骨架 | **进行中** | quirewise-pdf-view 已建：句柄 open/close、page_count、page_info（MediaBox/CropBox/Rotate/UserUnit、旋转后尺寸）、加密三态与就地 unlock；quirewise-pdf 安装内部解析契约并新增 qw_pdf_open_ex（锁定时只读几何、跳过内容流）。 |
+| M0 其余 | 待做 | R12 错误码映射表、R9 句柄级预算落地、R8 线程契约文档、R10 win-x64 预编译、C API/绑定暴露。 |
+| M1 包 B | 未开始 | 显示列表 v1、blob/字体描述、outline/link、渲染 golden。 |
+| M2/M3 | 未开始 | 字符 quad/line_id、页标签/viewer prefs、注释外观流、透明组。 |
+
+验证（2026-12-09）：全仓 133/133、native 88/88、conformance 323/324（仅 oracles 缺 expat），
+pdf / pdf-view / workspace CI 全绿。
