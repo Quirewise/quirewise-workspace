@@ -189,7 +189,8 @@ elease.yml / zig-release.yml 的克隆列表仍包含 quirewise-base 且缺新�
   /W+DW），无法解析时回退半 em；TJ 的数字项按 -n/1000*size 移动文本矩阵；
   IMAGE 在 Do 出现处按内容顺序发出（单位正方形 +
   当时 CTM），载荷保持原始 media type（jpeg/jp2/ccitt/jbig2）；
-  Form XObject 暂不展开。
+  Form XObject 递归展开（/Matrix 并入 CTM、状态保存/恢复、深度 16）；
+  表单自带 /Resources 尚未接入。
 - QwPdfViewRun 现在携带图像占位载荷（ABI 3），渲染包不再二次提取；
 - 图像 op 的原始载荷提取（page_images）与字体字宽推进是下一步；
 - 测试使用 ill-rect.pdf、ezier-circle.pdf、clip-fill.pdf 与加密夹具
