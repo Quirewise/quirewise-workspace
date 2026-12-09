@@ -231,4 +231,6 @@ R15 的渲染像素基线仍等 R2。
 - 文本/图像/描边/径向/网格暂不绘制，`ops_skipped` 如实计数；
 - 夹具测试：fill-rect / clip-fill / bezier-circle / shading-axial / 预算 / 加密。
 
-下一步：接入工作区统一构建与 C API/wheel 交付，再补像素 golden（R15）。
+已接入：统一 CMake（PDFRASTER）、C API `qwc_pdf_raster_page`、Python
+`PdfDocument.rasterize()`、release 打包与 CI 克隆列表；工作区 full/native
+测试各自通过。下一步：像素 golden（R15）与图像/文本绘制。
