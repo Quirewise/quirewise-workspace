@@ -178,6 +178,12 @@ elease.yml / zig-release.yml 的克隆列表仍包含 quirewise-base 且缺新�
 
 ## 10. M1 起步（2026-12-09）
 
+显示列表已建立提取型 golden 基线：`pdfrenderdump` 输出规范化摘要，
+`tests/pdf_render_golden.py` 与 `tests/golden/*.txt` 逐夹具对比（7 个可渲染
+夹具；加密夹具仍由单测覆盖）。golden 是**本实现的回归基线**，不是外部 oracle；
+R15 的渲染像素基线仍等 R2。
+
+
 - 新包 quirewise-pdf-render，依赖 quirewise-pdf-view 借出的解码内容流；
 - 显示列表 v1 op：MOVE_TO / LINE_TO / CURVE_TO（v、y 归一化）/ CLOSE_PATH /
   RECT / FILL / STROKE / CLIP / END_PATH / SAVE / RESTORE / SET_TRANSFORM /
