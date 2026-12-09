@@ -239,4 +239,5 @@ R15 的渲染像素基线仍等 R2。
 像素 golden（R15 v1）：`pdfrasterdump` + `pdf_raster_golden.py`，对
 fill-rect / clip-fill / bezier-circle / shading-axial / image-raw 固化结构摘要。
 光栅器已支持 8 位原始样本、JPEG（DCT）与 JPEG 2000（JPX）图像（XObject +
-内联），以及轴向/径向渐变和 Gouraud 网格；文本仍跳过。
+内联），以及轴向/径向渐变、Gouraud 网格与描边；文本仍跳过。
+同时修正渲染器颜色算子的填充/描边大小写颠倒（lowercase=fill）。
