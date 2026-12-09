@@ -34,7 +34,7 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 | R4 blob + 字体描述 | **部分** | `QwImage.data` 有内嵌字节，但统一重编码为 PNG；没有按页/按资源的 blob 句柄 API；字体有解析与子集化（`pdf_font.c`/`pdf_cff*.c`/`pdf_glyph.c`），但没有对外的字体描述结构 |
 | R5 文本层（line_id/quad） | **部分** | `QwRun{text, bbox, style, confidence}`，bbox 是行级近似；**没有字符 quad，没有 line_id** |
 | R6 outline/link/元数据 | **完成（v1）** | 元数据（title/author/subject…）已有映射；outline/link/named dest 已解析（qw_pdf_view_outline / page_links）；
-页标签/viewer prefs 仍未做。 |
+页标签（/PageLabels）与 viewer prefs 已解析。 |
 | R7 加密三态 | **部分** | 解密已实现（`pdf_crypt.c`：V5/R5/R6、AES/RC4、用户/所有者口令），provider 会把 `options->password` 传下去；但对外只有 `QW_STATUS_ERR_SECURITY` 一种错误，没有 LOCKED/WRONG_PASSWORD/unlock 状态机 |
 | R8 线程与生命周期 | **部分** | 已有契约：arena 非线程安全、文档构建后只读可多线程读；但没有句柄级创建/销毁/引用计数契约 |
 | R9 handle 级预算 | **部分** | `QwLimits{max_bytes,max_pages,max_blocks,max_depth,max_inflate_ratio,max_memory}` 是文档级；没有 per-handle 预算 |
