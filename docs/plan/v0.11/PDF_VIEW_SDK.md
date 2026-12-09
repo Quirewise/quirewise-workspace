@@ -29,7 +29,8 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 | 需求 | 现状 | 证据/缺口 |
 |---|---|---|
 | R1 页面句柄/page_info | **部分** | IR 已有 `QwFixedPage{index,width,height,rotation}`；但没有句柄对象、没有惰性加载、page_info 字段不全（MediaBox/CropBox/rotate/用户单位） |
-| R2 RGBA8 区域位图 | **缺失** | 没有页面栅格化器。现有“图像”只是把 PDF 内嵌图片解出并转成 PNG（`pdf_text.c` 的 `run->image_data = png`），不是页面渲染 |
+| R2 RGBA8 区域位图 | **部分（v1）** | 没有页面栅格化器。现有“图像”只是把 PDF 内嵌图片解出并转成 PNG（`pdf_text.c` 的 `run->image_data = png`），`quirewise-pdf-raster` v1：路径填充、矩形裁剪、轴向渐变、CropBox 缩放与像素预算；
+文本/图像/描边/径向/网格暂跳过（计数）。 |
 | R3 矢量显示列表 | **缺失** | 没有内容流解释器：不解析 `q/Q/cm/re/m/l/c/f/S/W/n/Do/BI` 等绘制算子。`pdf_compose.c` 只做对象级 merge/split |
 | R4 blob + 字体描述 | **部分** | `QwImage.data` 有内嵌字节，但统一重编码为 PNG；没有按页/按资源的 blob 句柄 API；字体有解析与子集化（`pdf_font.c`/`pdf_cff*.c`/`pdf_glyph.c`），但没有对外的字体描述结构 |
 | R5 文本层（line_id/quad） | **部分** | `QwRun{text, bbox, style, confidence}`，bbox 是行级近似；**没有字符 quad，没有 line_id** |
@@ -219,3 +220,15 @@ R15 的渲染像素基线仍等 R2。
 - 图像 op 的原始载荷提取（page_images）与字体字宽推进是下一步；
 - 测试使用 ill-rect.pdf、ezier-circle.pdf、clip-fill.pdf 与加密夹具
   （锁定文档拒绝渲染）。
+
+## 11. R2 起步（2026-12-09）
+
+新包 `quirewise-pdf-raster`（0.1.0，ABI 1）建立显示列表 → RGBA8 的消费者：
+
+- 路径填充（非零/奇偶）、曲线自适应折线化、矩形裁剪掩码；
+- 图形状态 `q/Q`、填充色、线宽；轴向渐变（含 stops）；
+- `CropBox` 为页面范围，`options.scale` 缩放，`max_pixels` 预算；
+- 文本/图像/描边/径向/网格暂不绘制，`ops_skipped` 如实计数；
+- 夹具测试：fill-rect / clip-fill / bezier-circle / shading-axial / 预算 / 加密。
+
+下一步：接入工作区统一构建与 C API/wheel 交付，再补像素 golden（R15）。
