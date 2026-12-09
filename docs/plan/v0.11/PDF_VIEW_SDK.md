@@ -201,6 +201,9 @@ R15 的渲染像素基线仍等 R2。
 - 阴影：`sh` 产出 `SHADING_AXIAL`（轴向 type 2 + 指数函数），携带端点、
   端色、指数、extend 与 CTM；径向（type 3）产出 `SHADING_RADIAL`（两个圆）；
   其它着色/函数类型暂不产出 op。
+- 平铺图案：`scn` 记录 `QwPdfRenderPattern`（bbox/步距/Matrix），图案内容在图案
+  空间解释为 op 区间，FILL/STROKE 的 `pattern_index` 指向图案表；消费者重复
+  该区间并裁剪到路径。v1 只支持 PatternType 1 + PaintType 1。
 - 注释：`qw_pdf_view_page_annotations` 暴露 /Annots 与外观流，渲染在页面
   内容之后把 /BBox 映射到 /Rect（状态字典取 /AS 或首项）。
 - QwPdfViewRun 现在携带图像占位载荷（ABI 3），渲染包不再二次提取；
