@@ -243,4 +243,5 @@ fill-rect / clip-fill / bezier-circle / shading-axial / image-raw 固化结构�
 同时修正渲染器颜色算子的填充/描边大小写颠倒（lowercase=fill）。
 光栅器支持视口矩形（R17）与预算截断标记（R16 缩略图路径）。
 R14 部分：`gs` 的 /ca、/CA 进入显示列表（SET_FILL_ALPHA/SET_STROKE_ALPHA）
-并在光栅器做常量 alpha 混合；/BM 记录、soft mask 未实现。
+并在光栅器做常量 alpha 混合；/BM 的可分离与非可分离混合模式均已应用；
+soft mask（/SMask）仍未实现。
