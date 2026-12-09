@@ -146,9 +146,11 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 |---|---|---|
 | M0 包 A 骨架 | **基本完成** | quirewise-pdf-view：句柄 open/close、page_count、page_info（MediaBox/CropBox/Rotate/UserUnit、旋转后尺寸）、加密三态与就地 unlock；quirewise-pdf 安装内部解析契约并新增 qw_pdf_open_ex（锁定时只读几何、跳过内容流）。 |
 | R5 文本层（M0 部分） | **完成（v1）** | qw_pdf_view_page_text：run + bbox + font/size/color + 启发式 line_id；字符 quad 仍未做。 |
-| R4 图像 blob（M0 部分） | **完成** | qw_pdf_view_page_images：按页枚举 Image XObject；DCT/JPX/CCITT/JBIG2 保持编码（先解通用过滤器），无编码器时给解码后的原始样本 + 位深/分量数。字体描述仍待做。 |
+| R4 资源访问 | **完成（M0 范围）** | qw_pdf_view_page_images：枚举 Image XObject，编解码载荷保持原样（先解通用过滤器），无编码器时给原始样本 + 位深/分量数；qw_pdf_view_page_fonts：BaseFont/Subtype/内嵌标志/glyph 数/FontBBox/Ascent/Descent。 |
 | R12 错误映射 | **完成** | qw_pdf_view_status_action / qw_pdf_view_error_action：retry / prompt password / repair / reject / fail。 |
-| M0 其余 | 待做 | R9 句柄级预算落地、R8 线程契约文档、R10 win-x64 预编译、C API/绑定暴露、字体描述。 |
+| R9 句柄预算 | **完成** | max_bytes 拒绝超限输入；max_memory 约束未归还的快照字节，创建计费、释放归还。 |
+| R8 线程契约 | **完成（文档）** | 文档只读、句柄非线程安全、快照创建后可跨线程只读；写入 README。 |
+| M0 其余 | 待做 | R10 win-x64 预编译、C API/绑定暴露。 |
 | M1 包 B | 未开始 | 显示列表 v1、blob/字体描述、outline/link、渲染 golden。 |
 | M2/M3 | 未开始 | 字符 quad/line_id、页标签/viewer prefs、注释外观流、透明组。 |
 
