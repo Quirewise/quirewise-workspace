@@ -152,7 +152,7 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 | R8 线程契约 | **完成（文档）** | 文档只读、句柄非线程安全、快照创建后可跨线程只读；写入 README。 |
 | R10 预编译矩阵（win-x64） | **完成** | C SDK（头文件 + 静态库 + CMake config + pkg-config）、CLI、Python wheel、Zig 包；erify_release.py 实际编译并运行 C consumer、安装 wheel 跑 smoke、zig build test。 |
 | 绑定暴露 | **完成（Python/C）** | C API 增 qwc_pdf_*（API revision 2），Python 增 open_pdf()/PdfDocument（page_info/page_text/unlock/context manager）；Zig 头文件同步，Zig 包装待用。 |
-| M1 包 B | 未开始 | 显示列表 v1、blob/字体描述、outline/link、渲染 golden。 |
+| M1 包 B | **进行中** | quirewise-pdf-render v1：内容流 → 版本化显示列表（路径/填充/描边/裁剪/图形状态/颜色/CTM）；op 只追加、编号不复用、未知 op 按 size 跳过。文本/图像/着色/注释是后续追加项。 |
 | M2/M3 | 未开始 | 字符 quad/line_id、页标签/viewer prefs、注释外观流、透明组。 |
 
 验证（2026-12-09）：全仓 134/134、native 89/89、conformance 323/324（仅 oracles 缺 expat），
@@ -175,3 +175,13 @@ quirewise-pdf-render 的显示列表 v1（路径/填充/描边/文字/图像/裁
 elease.yml / zig-release.yml 的克隆列表仍包含 quirewise-base 且缺新包。
 
 验证结果：native 与 full 两个 flavor 的 erify_release.py 均通过（C SDK consumer 真编译真运行、wheel 安装后 smoke、Zig 测试）。
+
+## 10. M1 起步（2026-12-09）
+
+- 新包 quirewise-pdf-render，依赖 quirewise-pdf-view 借出的解码内容流；
+- 显示列表 v1 op：MOVE_TO / LINE_TO / CURVE_TO（v、y 归一化）/ CLOSE_PATH /
+  RECT / FILL / STROKE / CLIP / END_PATH / SAVE / RESTORE / SET_TRANSFORM /
+  SET_FILL_COLOR / SET_STROKE_COLOR / SET_LINE_WIDTH；每条 op 带 kind、size
+  与当时 CTM；
+- 测试使用 ill-rect.pdf、ezier-circle.pdf、clip-fill.pdf 与加密夹具
+  （锁定文档拒绝渲染）。
