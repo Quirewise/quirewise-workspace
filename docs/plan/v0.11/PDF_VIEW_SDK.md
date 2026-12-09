@@ -150,9 +150,23 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 | R12 错误映射 | **完成** | qw_pdf_view_status_action / qw_pdf_view_error_action：retry / prompt password / repair / reject / fail。 |
 | R9 句柄预算 | **完成** | max_bytes 拒绝超限输入；max_memory 约束未归还的快照字节，创建计费、释放归还。 |
 | R8 线程契约 | **完成（文档）** | 文档只读、句柄非线程安全、快照创建后可跨线程只读；写入 README。 |
-| M0 其余 | 待做 | R10 win-x64 预编译、C API/绑定暴露。 |
+| R10 预编译矩阵（win-x64） | **完成** | C SDK（头文件 + 静态库 + CMake config + pkg-config）、CLI、Python wheel、Zig 包；erify_release.py 实际编译并运行 C consumer、安装 wheel 跑 smoke、zig build test。 |
+| 绑定暴露 | **完成（Python/C）** | C API 增 qwc_pdf_*（API revision 2），Python 增 open_pdf()/PdfDocument（page_info/page_text/unlock/context manager）；Zig 头文件同步，Zig 包装待用。 |
 | M1 包 B | 未开始 | 显示列表 v1、blob/字体描述、outline/link、渲染 golden。 |
 | M2/M3 | 未开始 | 字符 quad/line_id、页标签/viewer prefs、注释外观流、透明组。 |
 
 验证（2026-12-09）：全仓 133/133、native 88/88、conformance 323/324（仅 oracles 缺 expat），
 pdf / pdf-view / workspace CI 全绿。
+
+## 9. 打包修复（2026-12-09）
+
+预编译验证暴露了一批**只在“安装后消费”路径上**才会出现的缺陷，已修复：
+
+- QuirewiseCoreConfig 未 ind_dependency(QuirewiseTypes)；
+- QuirewiseTxtConfig 缺 Charset，QuirewisePdfConfig 缺 Deflate/Crypto，QuirewiseEbookConfig 缺 Deflate/Crypto/Charset；
+- C SDK 的 consumer 示例仍引用已归档的 QuirewiseBase；
+- uild_release.py 的 pkg-config 行未包含 types/pdf-view；
+- 
+elease.yml / zig-release.yml 的克隆列表仍包含 quirewise-base 且缺新包。
+
+验证结果：native 与 full 两个 flavor 的 erify_release.py 均通过（C SDK consumer 真编译真运行、wheel 安装后 smoke、Zig 测试）。
