@@ -308,6 +308,11 @@ render 0.31.0 在应用 gs 的作用域解析 /SMask，form/annotation 内的软
 原始样本。新增 image-icc 夹具（线性 gamma 1.0，sRGB 基色）：
 输入 (128,64,32) → 输出 (188,137,99)；另补 form-image 夹具验证子作用域
 图像。像素 golden 31 个、render golden 24 个。
+第 62 轮：透明组（R14）——view 0.34.0 暴露 form /Group（I/K，ABI 29），
+render 0.32.0 发 GROUP_BEGIN/END（ABI 21/list 19），raster 0.29.0 用
+离屏 RGBA 缓冲实现隔离组（透明起始）与非隔离组（复制背景），结束
+source-over 合成；/K 敲除暂未实现。新增隔离/普通组夹具，两者合成
+结果不同；像素 golden 33 个、render golden 26 个。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
 第 51 轮：图像 /SMask——view 0.28.0 解码 8 位掩码，render 0.26.0 随图像
