@@ -280,6 +280,9 @@ truncated；Python `PdfDocument.rasterize()` 同步暴露 viewport/截断；
 缓存），输出不变；新增重复文本夹具。
 第 53 轮：raster 0.21.0 文本掩码按字形包围盒限定——复用整页掩码缓冲，
 只清零/扫描/混合包围盒行；A4 页面 400 字形约 17 ms（暖缓存），golden 不变。
+第 54 轮：图像色彩空间——view 0.29.0 将 /Indexed（字符串/流调色板、
+1/2/4/8 位索引、Gray/RGB/CMYK 基色）展开为 RGB，/ICCBased 按 /N 取分量数；
+raster 0.22.0 增加 indexed/CMYK 夹具与 golden（24 个像素夹具）。
 第 51 轮：图像 /SMask——view 0.28.0 解码 8 位掩码，render 0.26.0 随图像
 条目携带掩码，raster 0.19.0 在采样时按掩码缩放覆盖；像素 golden 20 个。
 第 46 轮：raster 0.15.0 把掩码纳入 q/Q 图形状态（引用计数恢复），
