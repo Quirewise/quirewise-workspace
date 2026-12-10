@@ -255,6 +255,9 @@ soft mask（/SMask）仍未实现。
   raster 0.11.0。像素 golden 扩到 15 个夹具（含 `text-truetype`、`cff-text`）。
 第 43 轮：字宽改取 PDF `/Widths`/Type0 `/W`+`/DW`（view 0.23.0 ABI 20，
 `qw_pdf_view_font_advance()`），TrueType 回退 hmtx、CFF 回退 0.5 em。
+第 44 轮：Type0/Identity-H 文本——显示列表 TEXT 保留原始字节
+（render 0.24.0 ABI 16/list 14），view 0.24.0 提供 is_type0 与 CID→GID，
+raster 0.13.0 按 CIDToGIDMap 取字形并以 /W、/DW 步进；像素 golden 16 个。
 
 **发布闭环（R2 交付）**：native 与 full win-x64 预编译包经 `verify_release.py`
 全量验证通过：CLI、C SDK（含 `quirewise-raster` 示例实际调用
