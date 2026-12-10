@@ -336,6 +336,11 @@ qw_status_action()/qw_status_action_name()，逐码映射为 8 类应用动作�
 隔离透明组、亮度软掩码），测试断言 viewport 与整页对应区域逐像素一致、
 缩略图保持 16:10、allow_truncated 按预算截断（80×25）；像素 golden 37 个、
 render golden 30 个。
+第 69 轮：R13 注释子类型——新增 Text/FreeText/Highlight/Ink 外观夹具；
+修复 form/annotation 未发 SAVE/RESTORE 导致裁剪与 alpha 泄漏（后续注释
+被前一个注释裁剪）的问题，render 0.34.0 在每个外观前后发 SAVE/RESTORE；
+raster 0.35.0 断言图标黄色、Multiply 高亮、字形像素与墨迹线条；
+像素 golden 38 个、render golden 30 个（含 SAVE/RESTORE）。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
 第 51 轮：图像 /SMask——view 0.28.0 解码 8 位掩码，render 0.26.0 随图像
