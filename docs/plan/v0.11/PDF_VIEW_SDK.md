@@ -340,6 +340,10 @@ render golden 30 个。
 修复 form/annotation 未发 SAVE/RESTORE 导致裁剪与 alpha 泄漏（后续注释
 被前一个注释裁剪）的问题，render 0.34.0 在每个外观前后发 SAVE/RESTORE；
 raster 0.35.0 断言图标黄色、Multiply 高亮、字形像素与墨迹线条；
+第 70 轮：发布层暴露——C API 增加 qwc_pdf_thumbnail（QWC_API_VERSION 3）
+与 qwc_status_action/_name；Python 增加 PdfDocument.thumbnail() 与
+quirewise.status_action()；C 消费者示例与发布校验脚本加入 thumbnail 断言。
+（阈值见 raster 0.35.0 断言）
 像素 golden 38 个、render golden 30 个（含 SAVE/RESTORE）。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
