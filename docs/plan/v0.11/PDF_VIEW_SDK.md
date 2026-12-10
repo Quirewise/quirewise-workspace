@@ -303,6 +303,11 @@ form 内嵌字体文本可正确出字；view 0.31.1 修复 Type0 CFF 的 CID→
 render 0.31.0 在应用 gs 的作用域解析 /SMask，form/annotation 内的软掩码
 生效；raster 0.27.0 新增 form-softmask 夹具（亮度 0.5 → 50% 混合），
 像素 golden 29 个、render golden 23 个。
+第 61 轮：ICC 色彩变换——view 0.33.0 对 /ICCBased RGB 图像解析矩阵/TRC
+曲线（curv），经 D50 适配矩阵转 sRGB 并做 sRGB 编码；不合规 profile 回退
+原始样本。新增 image-icc 夹具（线性 gamma 1.0，sRGB 基色）：
+输入 (128,64,32) → 输出 (188,137,99)；另补 form-image 夹具验证子作用域
+图像。像素 golden 31 个、render golden 24 个。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
 第 51 轮：图像 /SMask——view 0.28.0 解码 8 位掩码，render 0.26.0 随图像
