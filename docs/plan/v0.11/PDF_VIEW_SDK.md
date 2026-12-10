@@ -344,6 +344,10 @@ raster 0.35.0 断言图标黄色、Multiply 高亮、字形像素与墨迹线条
 与 qwc_status_action/_name；Python 增加 PdfDocument.thumbnail() 与
 quirewise.status_action()；C 消费者示例与发布校验脚本加入 thumbnail 断言。
 （阈值见 raster 0.35.0 断言）
+第 71 轮：完整发布校验——构建 full flavor 发布物（CLI/C SDK/Python wheel/
+Zig），verify_release 使用 Python 3.13 全部通过：CLI 63 providers、C SDK
+raster+thumbnail、Python wheel（rasterize/thumbnail/status_action 冒烟）、
+Zig build test；msys Python 的 venv ensurepip 不可用，需用 py -3.13 执行校验。
 像素 golden 38 个、render golden 30 个（含 SAVE/RESTORE）。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
