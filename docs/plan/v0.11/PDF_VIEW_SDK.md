@@ -267,6 +267,9 @@ raster 0.16.0 在 cmap 查询前先做编码映射；像素 golden 18 个。
 第 48 轮：CFF 字形名映射——pdf 0.9.6 提供 Unicode→字形名与
 code→字形名（/Differences 优先），view 0.27.0 暴露 glyph name，
 raster 0.17.0 的 CFF 文本改按该名查 charset。
+第 49 轮：Type0 + CFF——pdf 0.9.7 增加 CFF charset 的 CID→GID，
+raster 0.18.0 的 Type0 分支对 CFF 字体按两字节 CID 取扁平化 charstring
+并填充；像素 golden 19 个。
 第 46 轮：raster 0.15.0 把掩码纳入 q/Q 图形状态（引用计数恢复），
 混合覆盖累积进 alpha 通道，Alpha mask 可用；夹具验证 Q 后不再受掩码影响。
 
