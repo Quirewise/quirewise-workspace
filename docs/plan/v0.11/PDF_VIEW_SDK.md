@@ -253,6 +253,8 @@ soft mask（/SMask）仍未实现。
 - 第 42 轮：CFF 文本——ASCII 码 → 字形名 → CFF charset GID → 扁平化
   charstring → 按 FontMatrix 填充；pdf 的 CFF 轮廓契约进入内部头（0.9.4），
   raster 0.11.0。像素 golden 扩到 15 个夹具（含 `text-truetype`、`cff-text`）。
+第 43 轮：字宽改取 PDF `/Widths`/Type0 `/W`+`/DW`（view 0.23.0 ABI 20，
+`qw_pdf_view_font_advance()`），TrueType 回退 hmtx、CFF 回退 0.5 em。
 
 **发布闭环（R2 交付）**：native 与 full win-x64 预编译包经 `verify_release.py`
 全量验证通过：CLI、C SDK（含 `quirewise-raster` 示例实际调用
