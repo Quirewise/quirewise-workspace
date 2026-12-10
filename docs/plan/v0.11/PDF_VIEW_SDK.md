@@ -261,6 +261,8 @@ raster 0.13.0 按 CIDToGIDMap 取字形并以 /W、/DW 步进；像素 golden 16
 第 45 轮：soft mask——view 0.25.0 取 /SMask 表单内容与资源作用域，
 render 0.25.0 产出 SOFT_MASK_BEGIN/END，raster 0.14.0 把掩码区间渲染到
 独立缓冲并按亮度/alpha 缩放后续覆盖；像素 golden 17 个。
+第 46 轮：raster 0.15.0 把掩码纳入 q/Q 图形状态（引用计数恢复），
+混合覆盖累积进 alpha 通道，Alpha mask 可用；夹具验证 Q 后不再受掩码影响。
 
 **发布闭环（R2 交付）**：native 与 full win-x64 预编译包经 `verify_release.py`
 全量验证通过：CLI、C SDK（含 `quirewise-raster` 示例实际调用
