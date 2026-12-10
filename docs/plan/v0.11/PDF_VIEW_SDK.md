@@ -295,6 +295,10 @@ form 内嵌字体文本可正确出字；view 0.31.1 修复 Type0 CFF 的 CID→
 第 58 轮：注释外观——render 0.29.0 对 form/annotation 按 /BBox 发 RECT+CLIP，
 外观流不再越界；新增注释外观夹具（红框 + 内嵌字体文本），raster 0.25.0
 加测试与 golden（27 个像素夹具）；render golden 22 个随 CLIP 更新。
+第 59 轮：文本渲染模式 Tr——render 0.30.0 在 TEXT 条目携带 mode 与
+描边色/线宽（ABI 20/list 18），raster 0.26.0 实现填充、描边、填充+描边、
+裁剪文本（逐字形并集掩码后与当前裁剪求交）；新增 text-modes 夹具，
+像素 golden 28 个。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
 第 51 轮：图像 /SMask——view 0.28.0 解码 8 位掩码，render 0.26.0 随图像
