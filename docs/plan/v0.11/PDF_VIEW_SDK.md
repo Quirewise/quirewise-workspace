@@ -275,6 +275,9 @@ raster 0.18.0 的 Type0 分支对 CFF 字体按两字节 CID 取扁平化 charst
 truncated；Python `PdfDocument.rasterize()` 同步暴露 viewport/截断；
 `verify_release.py` 在 native 与 full 预编译包中实际断言 viewport=10×10
 与 max_pixels 截断，C SDK 的 raster 示例同步通过。
+第 52 轮：性能——raster 0.20.0 按页面缓存已解码字体程序（最多 8 个，溢出
+复用槽位），400 次文本 run 的 TrueType 页面从约 540 ms 降到约 20 ms（暖
+缓存），输出不变；新增重复文本夹具。
 第 51 轮：图像 /SMask——view 0.28.0 解码 8 位掩码，render 0.26.0 随图像
 条目携带掩码，raster 0.19.0 在采样时按掩码缩放覆盖；像素 golden 20 个。
 第 46 轮：raster 0.15.0 把掩码纳入 q/Q 图形状态（引用计数恢复），
