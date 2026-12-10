@@ -313,6 +313,10 @@ render 0.32.0 发 GROUP_BEGIN/END（ABI 21/list 19），raster 0.29.0 用
 离屏 RGBA 缓冲实现隔离组（透明起始）与非隔离组（复制背景），结束
 source-over 合成；/K 敲除暂未实现。新增隔离/普通组夹具，两者合成
 结果不同；像素 golden 33 个、render golden 26 个。
+第 63 轮：/K 敲除——raster 0.30.0 在敲除组中把每个顶层绘制操作（填充、
+描边、图像、文本）画到清空图层，再与组背景合成，后画元素覆盖先画元素；
+新增 form-group-knockout 夹具（红色元素被后画蓝色擦除，avg 0,0,229 对比
+普通组 25,0,229）。像素 golden 34 个、render golden 27 个。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
 第 51 轮：图像 /SMask——view 0.28.0 解码 8 位掩码，render 0.26.0 随图像
