@@ -275,6 +275,8 @@ raster 0.18.0 的 Type0 分支对 CFF 字体按两字节 CID 取扁平化 charst
 truncated；Python `PdfDocument.rasterize()` 同步暴露 viewport/截断；
 `verify_release.py` 在 native 与 full 预编译包中实际断言 viewport=10×10
 与 max_pixels 截断，C SDK 的 raster 示例同步通过。
+第 51 轮：图像 /SMask——view 0.28.0 解码 8 位掩码，render 0.26.0 随图像
+条目携带掩码，raster 0.19.0 在采样时按掩码缩放覆盖；像素 golden 20 个。
 第 46 轮：raster 0.15.0 把掩码纳入 q/Q 图形状态（引用计数恢复），
 混合覆盖累积进 alpha 通道，Alpha mask 可用；夹具验证 Q 后不再受掩码影响。
 
