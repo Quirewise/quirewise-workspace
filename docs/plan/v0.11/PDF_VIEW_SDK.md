@@ -348,6 +348,10 @@ quirewise.status_action()；C 消费者示例与发布校验脚本加入 thumbna
 Zig），verify_release 使用 Python 3.13 全部通过：CLI 63 providers、C SDK
 raster+thumbnail、Python wheel（rasterize/thumbnail/status_action 冒烟）、
 Zig build test；msys Python 的 venv ensurepip 不可用，需用 py -3.13 执行校验。
+第 72 轮：旋转页面——render 0.35.0 将 /Rotate 90/180/270 烘焙进初始 CTM，
+raster 0.36.0 按旋转后的范围计算设备尺寸（viewport 同步旋转）；
+新增 rotate-content 与 annot-rotate0/90 夹具，断言左上黑块旋转到右上、
+注释 /Matrix 在旋转页上保持位置。像素 golden 41 个、render golden 33 个。
 像素 golden 38 个、render golden 30 个（含 SAVE/RESTORE）。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
