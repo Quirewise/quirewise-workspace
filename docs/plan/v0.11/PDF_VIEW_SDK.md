@@ -284,6 +284,10 @@ truncated；Python `PdfDocument.rasterize()` 同步暴露 viewport/截断；
 1/2/4/8 位索引、Gray/RGB/CMYK 基色）展开为 RGB，/ICCBased 按 /N 取分量数；
 raster 0.22.0 增加 indexed/CMYK 夹具与 golden（24 个像素夹具）。
 第 55 轮：Type3 字体——view 0.30.0 暴露 CharProc 内容流与 FontMatrix，
+第 56 轮：文本自包含——view 0.31.0 提供按作用域解析的字体程序与
+文本 run（字形 GID + 步进），render 0.28.0 在显示列表中携带字体表与
+字形表（ABI 19/list 17），使 form/annotation 内的文本不再依赖页面资源；
+raster 切换消费字形表在下一轮完成。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
 第 51 轮：图像 /SMask——view 0.28.0 解码 8 位掩码，render 0.26.0 随图像
