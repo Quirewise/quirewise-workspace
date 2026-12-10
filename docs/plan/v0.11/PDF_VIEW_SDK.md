@@ -299,6 +299,10 @@ form 内嵌字体文本可正确出字；view 0.31.1 修复 Type0 CFF 的 CID→
 描边色/线宽（ABI 20/list 18），raster 0.26.0 实现填充、描边、填充+描边、
 裁剪文本（逐字形并集掩码后与当前裁剪求交）；新增 text-modes 夹具，
 像素 golden 28 个。
+第 60 轮：子作用域软掩码——view 0.32.0 新增 soft_mask_in_scope（ABI 28），
+render 0.31.0 在应用 gs 的作用域解析 /SMask，form/annotation 内的软掩码
+生效；raster 0.27.0 新增 form-softmask 夹具（亮度 0.5 → 50% 混合），
+像素 golden 29 个、render golden 23 个。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
 第 51 轮：图像 /SMask——view 0.28.0 解码 8 位掩码，render 0.26.0 随图像
