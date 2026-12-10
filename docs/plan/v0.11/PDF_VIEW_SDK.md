@@ -326,6 +326,9 @@ alpha 时输出 RGBA32（不再白底合成），types 0.1.1 追加 QW_PAGE_IMAG
 raster 0.32.0 采样第 4 通道作为覆盖。新增 image-jpx-alpha 夹具（不透明红、
 半透明红、不透明黑、半透明黑四象限），jp2 包新增 alpha 单测；
 像素 golden 36 个、render golden 29 个。
+第 66 轮：R16 缩略图——raster 0.33.0 新增 qw_pdf_raster_thumbnail
+（最大边约束、不放大、沿用背景/视口/预算，ABI 3），单测覆盖 10x10 与
+大尺寸不放大两种情况。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
 第 51 轮：图像 /SMask——view 0.28.0 解码 8 位掩码，render 0.26.0 随图像
