@@ -246,6 +246,14 @@ R14 部分：`gs` 的 /ca、/CA 进入显示列表（SET_FILL_ALPHA/SET_STROKE_A
 并在光栅器做常量 alpha 混合；/BM 的可分离与非可分离混合模式均已应用；
 soft mask（/SMask）仍未实现。
 
+文本绘制（R2/R6 图像化路径）：
+- 第 41 轮：光栅器 `TEXT` 用 `qw_pdf_view_font_program()` 取字体程序，
+  `qw_pdf_glyph_gid_for_code()` 做 cmap 映射，`qw_pdf_glyph_outline()` 取
+  TrueType 轮廓，二次曲线扁平化后按文本矩阵/CTM 填充（hmtx 步进）；
+- 第 42 轮：CFF 文本——ASCII 码 → 字形名 → CFF charset GID → 扁平化
+  charstring → 按 FontMatrix 填充；pdf 的 CFF 轮廓契约进入内部头（0.9.4），
+  raster 0.11.0。像素 golden 扩到 15 个夹具（含 `text-truetype`、`cff-text`）。
+
 **发布闭环（R2 交付）**：native 与 full win-x64 预编译包经 `verify_release.py`
 全量验证通过：CLI、C SDK（含 `quirewise-raster` 示例实际调用
 `qw_pdf_raster_page`）、Python wheel（`PdfDocument.rasterize()`）、Zig 包。
