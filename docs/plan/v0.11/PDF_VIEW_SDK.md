@@ -292,6 +292,9 @@ raster 切换消费字形表在下一轮完成。
 Unicode、advance、CFF 名称等页面级查询，文本代码净减约 460 行），
 form 内嵌字体文本可正确出字；view 0.31.1 修复 Type0 CFF 的 CID→GID。
 像素 golden 26 个。
+第 58 轮：注释外观——render 0.29.0 对 form/annotation 按 /BBox 发 RECT+CLIP，
+外观流不再越界；新增注释外观夹具（红框 + 内嵌字体文本），raster 0.25.0
+加测试与 golden（27 个像素夹具）；render golden 22 个随 CLIP 更新。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
 第 51 轮：图像 /SMask——view 0.28.0 解码 8 位掩码，render 0.26.0 随图像
