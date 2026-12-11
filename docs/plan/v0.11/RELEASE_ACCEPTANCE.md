@@ -129,3 +129,29 @@ python tools/build_release.py --workspace ../Quirewise --flavor native \
 
 **边界**：本机是 Windows 宿主，只做**构建与产物结构校验**；运行冒烟需要
 aarch64 环境（后续可用 ubuntu + qemu-user 或 arm64 runner 补运行时验证）。
+
+## 11. linux-arm64 CI（2026-12-11，第 116 轮收尾）
+
+`release.yml` 新增 `linux-arm64` job（`ubuntu-24.04-arm` 原生 arm64 runner）：
+
+- 构建 native flavor（CLI、C SDK、wheel、Zig 包）；
+- CLI 冒烟（`--version`、txt→PDF）；
+- `verify_release` 全量校验（CLI / C SDK / wheel / Zig）。
+
+运行 `48871215109`（`flavor=native`）：
+
+```
+windows     completed success
+linux       completed success
+linux-arm64 completed success
+macos       completed success
+```
+
+过程中修复两个真实问题：
+
+1. `platform_tag()` 未归一化 Linux 架构（aarch64 → linux-aarch64，产物与冒烟
+   路径不一致）→ 统一走 `_normalize_arch`；
+2. `wheel_platform()` 对非 x64 平台回退成 `linux_x86_64`，导致 arm64 上
+   pip 拒绝安装 → 映射为 `manylinux_2_28_aarch64`（armv7/riscv64 同步）。
+
+至此 arm64 从“仅交叉构建可验证”升级为**原生构建 + 运行冒烟 + 全量校验**。
