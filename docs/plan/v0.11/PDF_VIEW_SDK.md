@@ -421,7 +421,13 @@ build.__file__。最终 release-build 在 GitHub Actions 上从构建到
 verify_release 全流程成功。
 第 93 轮：发布工作流 flavor 输入——release-build 增加 both/native/full
 选择，可用 native-only 快速验证（脚本侧仍保持完整构建能力）。
-JPX 4 通道 CMYK 需要解码第 4 个分量并新增页面类型，本轮未动。像素 golden 55 个、
+JPX 4 通道 CMYK 需要解码第 4 个分量并新增页面类型，本轮未动。
+第 94 轮：JPX 4 通道 CMYK 调研——本机 opj_compress 可用，用
+-i raw -F 64,64,4,8,u 可生成真正的 4 分量 JP2；解码侧在分量校验
+（used_components/all_components、MCT 的 alpha 索引）处返回
+QW_STATUS_ERR_UNSUPPORTED，放宽后仍有其它校验拒绝，未能一次落地。
+实验改动已回退，jp2/pdf_image 测试保持通过。下一步需完整梳理
+4 分量 + MCT 的解码路径后再修改。像素 golden 55 个、
 render golden 47 个。
 第 85 轮：ICCBased 灰度 TRC——view 0.40.0 解析 kTRC（恒等/gamma/采样表），
 PCS 亮度经 sRGB 编码；新增 image-icc-gray 夹具：0→黑、128→187、255→白。
