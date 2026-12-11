@@ -363,6 +363,11 @@ run（AB/CD）与每字符 quad run（非退化 bbox），并验证视觉行 lin
 同时叠加 JP2 alpha 与软掩码；新增 image-jpx-alpha-smask 夹具，
 断言不透明/半透明 × 掩码/无掩码四象限。像素 golden 43 个、
 render golden 35 个。已知限制：/Decode 与翻转仍只在提取侧生效。
+第 76 轮：渲染侧 /Decode 与翻转——view 解析 Decode 数组（ABI 30），
+render 在 IMAGE 条目携带 Decode 与 flip_x/flip_y（ABI 22/list 20），
+raster 采样时应用逐通道映射与镜像；新增 image-decode-flip 夹具
+（红/蓝两像素 + 反转 Decode + 负宽度 CTM），断言左右互换且颜色反转。
+像素 golden 44 个、render golden 36 个。
 像素 golden 38 个、render golden 30 个（含 SAVE/RESTORE）。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
