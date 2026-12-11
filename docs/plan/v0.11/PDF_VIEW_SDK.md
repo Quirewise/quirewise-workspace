@@ -113,6 +113,11 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 > 第 119 轮：健壮性——view 新增确定性变异 fuzz 冒烟（3 个种子 × 80 次，
 > 截断 + 位翻转），驱动 open/page_info/page_text/char_quads/images/
 > annotations；全部返回且可释放，无崩溃。
+>
+> 第 122 轮：修复 fuzz 发现的堆损坏——变异使 `/Height` 膨胀为 10，
+> payload 仅 8 字节，ICC 原地转换越界写。现在 ICC 转换要求
+> `pixels*components <= payload_size`，未编码图像样本量不符时跳过；
+> 新增单字节回归夹具 `image-icc-size-mismatch.pdf`。
 
 ## 3. 两个截然不同的工作包
 

@@ -1,4 +1,4 @@
-# 健壮性记录（2026-12-11，第 119–121 轮）
+# 健壮性记录（2026-12-11，第 119–122 轮）
 
 ## 1. 已落地：pdf-view 变异 fuzz 冒烟
 
@@ -8,7 +8,7 @@
 - 驱动 open / page_info / page_text / char_quads / images / annotations；
 - 240 个输入全部返回且可释放，无崩溃。
 
-## 2. 未修复：ICCBased 图像字典的单字节变异导致堆损坏
+## 2. 已修复：ICCBased 图像字典的单字节变异导致堆损坏
 
 第 120 轮发现，第 121 轮最小化为**单字节差异**：
 
@@ -45,15 +45,33 @@ ICCBased 处理），而非通用字典解析或 PDF 结构解析。
 已验证的边界：崩溃发生在 ICC 转换函数入口标记之前，说明更可能出在
 **profile 对象解析 / 组件数读取 / 缓冲区大小记账**，而不是 mAB/mBA 曲线插值。
 
-## 4. 下一轮动作（最高优先级）
+## 4. 根因与修复（第 122 轮）
 
-1. 在 ICCBased 分支加断言：`/N` 读取、profile 流解码长度、`width*height*components`
-   与 payload 长度三者一致性；
-2. 用 gdb/DrMinGW 或分段 `fprintf` 定位具体越界写；
-3. 修复后补回归测试，并重新提交 raster fuzz 冒烟接入 CI。
+分段标记定位到崩溃发生在 `qw_pdf_view_page_images` 内：
+
+```
+PAGE_IMAGES entry page=0
+IMG_ENTRY name=Im1
+IMG_PAYLOAD size=8
+ICCBASED w=2 h=10 bits=8 encoded=0 payload=8
+ICCBASED cmyk decode=0 size=277
+```
+
+多出的 `0` 让 `/Height` 解析为 **10**，于是 `width*height*components = 80`，
+而解码后的 payload 只有 8 字节；CMYK ICC 转换按 20 个像素原地写入 3 字节/像素，
+直接越过 `malloc(payload_size)` 的 8 字节缓冲区 → 堆损坏。
+
+修复（`quirewise-pdf-view` 0.58.0）：
+
+1. ICC 转换前要求 `pixels * components <= payload_size`，不满足则不转换；
+2. 函数末尾对**未编码**图像做统一校验：样本量与 payload 不符时跳过该图像
+   （返回 0），不再把不一致的数据交给渲染层。
+
+回归测试：`tests/data/pdf/image-icc-size-mismatch.pdf`（单字节差异），
+断言 `page_images` 返回 OK 且图像被跳过（`count == 0`）。
 
 ## 5. 结论
 
-pdf-view 的解析面 fuzz 已覆盖并通过；**ICCBased 图像字典的单字节变异仍可
-触发可复现的堆损坏**，修复前不把 raster fuzz 纳入 CI。复现文件已归档为
-最小单字节差异版本。
+- pdf-view 解析面 fuzz：240 个变异输入无崩溃；
+- 渲染前的图像提取路径的堆损坏已修复并有单字节回归夹具；
+- raster fuzz 冒烟可在后续重新接入 CI。
