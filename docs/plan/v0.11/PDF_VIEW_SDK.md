@@ -396,6 +396,9 @@ CMYK 255 → 黑。像素 golden 50 个、render golden 42 个。
 第 84 轮：旋转文本 quad——pdf 提取记录基线原点与 text-space 线性部分，
 view 0.39.0 的 QwPdfViewCharQuad 增加四角（基线方向 + 上方向，ABI 33）；
 text-rotated 夹具断言 A/B 基线竖直、无水平位移。
+第 85 轮：ICCBased 灰度 TRC——view 0.40.0 解析 kTRC（恒等/gamma/采样表），
+PCS 亮度经 sRGB 编码；新增 image-icc-gray 夹具：0→黑、128→187、255→白。
+像素 golden 51 个、render golden 43 个。
 像素 golden 38 个、render golden 30 个（含 SAVE/RESTORE）。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
