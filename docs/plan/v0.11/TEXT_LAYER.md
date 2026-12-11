@@ -103,8 +103,9 @@ cmake --build <build> --target quirewise_text_layer_example
 ./quirewise_text_layer_example tests/data/pdf/text-lines.pdf
 ```
 
-示例打印每页的 run（`line_id`、文本、基线），并断言 bbox 有序、`line_id`
-非递减；CTest 中注册为 `quirewise_text_layer_example`。
+示例打印每页的 run（`line_id`、文本、基线）与字符 quad 数量，并断言
+bbox 有序、`line_id` 非递减、quad 角点有限且非空；CTest 中注册为
+`quirewise_text_layer_example`。
 
 ### Python（`quirewise` wheel）
 
