@@ -442,7 +442,10 @@ jp2_codec.c 的 qwjp2_probe 检查；但探针内部 memcmp=0、签名匹配，
 render golden 48 个。
 第 98 轮：旋转行内排序——view 0.47.0 在每个 line_id 内按基线方向投影
 对文本 run 做稳定排序（图像占位 run 保持原槽位）；新增 text-rotated-order
-夹具：内容流先 CD(y=40) 后 AB(y=10)，文本层输出 AB、CD。像素 golden 55 个、
+夹具：内容流先 CD(y=40) 后 AB(y=10)，文本层输出 AB、CD。
+第 99 轮：文本层文档固化——新增 docs/plan/v0.11/TEXT_LAYER.md，明确
+run/char quad 结构、行分组与行内排序不变量、旋转示例、回退规则与限制；
+发布工作流增加夜间 schedule（native 构建 + 校验，full 跳过）。像素 golden 55 个、
 render golden 47 个。
 第 85 轮：ICCBased 灰度 TRC——view 0.40.0 解析 kTRC（恒等/gamma/采样表），
 PCS 亮度经 sRGB 编码；新增 image-icc-gray 夹具：0→黑、128→187、255→白。
