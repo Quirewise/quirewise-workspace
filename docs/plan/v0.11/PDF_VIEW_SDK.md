@@ -409,7 +409,10 @@ A2B0 输出按 L=o0×100、a/b=o×255−128 转 Lab→XYZ→sRGB；XYZ PCS 路�
 第 90 轮：CalGray——view 0.44.0 解析 /WhitePoint 与 /Gamma，灰度值作为
 CIE 亮度 Y，X/Z 按白点色度推导，再归一到 D50 并编码为 sRGB；新增
 image-calgray 夹具：gamma 0.5 使 128 提升到约 219。像素 golden 54 个、
-render golden 46 个。
+第 91 轮：ICC mft1（LUT8）——view 0.45.0 支持 A2B0 的 8 位 CLUT 版本，
+沿用 4 维插值与 Lab/XYZ PCS 分支；新增 image-icc-mft1 夹具：白色角转白、
+其余转黑。像素 golden 55 个、
+render golden 47 个。
 第 85 轮：ICCBased 灰度 TRC——view 0.40.0 解析 kTRC（恒等/gamma/采样表），
 PCS 亮度经 sRGB 编码；新增 image-icc-gray 夹具：0→黑、128→187、255→白。
 像素 golden 51 个、render golden 43 个。
