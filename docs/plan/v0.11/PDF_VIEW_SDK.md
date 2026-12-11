@@ -379,6 +379,9 @@ visible（ABI 32，按 /OCProperties /D /OFF），render 0.39.0 跳过不可见
 第 79 轮：R5 字符 quad 公开 API——view 0.35.0 新增
 qw_pdf_view_page_char_quads（bbox + line_id，ABI 32）；text-lines
 测试断言 4 个 quad、左右顺序、行 id 分离与非退化 bbox。
+第 80 轮：OCG 在软掩码组与图案内——验证隐藏 BDC 内容在两种子内容中同样
+被抑制；新增 ocg-softmask（掩码全白 → 红色全覆盖）与 ocg-pattern
+（瓦片仅红色底）夹具。像素 golden 48 个、render golden 40 个。
 像素 golden 38 个、render golden 30 个（含 SAVE/RESTORE）。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
