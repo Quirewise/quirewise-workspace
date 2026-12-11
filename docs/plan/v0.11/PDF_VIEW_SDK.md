@@ -382,6 +382,10 @@ qw_pdf_view_page_char_quads（bbox + line_id，ABI 32）；text-lines
 第 80 轮：OCG 在软掩码组与图案内——验证隐藏 BDC 内容在两种子内容中同样
 被抑制；新增 ocg-softmask（掩码全白 → 红色全覆盖）与 ocg-pattern
 （瓦片仅红色底）夹具。像素 golden 48 个、render golden 40 个。
+第 81 轮：Lab 颜色空间——view 0.36.0 解析 [/Lab 白点 范围]，按
+Lab→XYZ→sRGB 转换（白点归一到 D50，中性色保持中性）；新增 image-lab
+夹具：L=50 → 119 灰、L=100 → 白。像素 golden 49 个、render golden 41 个。
+render dump 同步去掉图像 payload hash（同一字节在不同构建下 hash 不一致，导致 full 构建 golden 误报）；保留 size/尺寸/decode/flip 作为身份。
 像素 golden 38 个、render golden 30 个（含 SAVE/RESTORE）。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
