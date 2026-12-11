@@ -58,6 +58,10 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 > 第 103 轮：R10 扩展——release 工作流新增 linux-x64 job（Zig 交叉编译 +
 > CLI 冒烟 + verify_release），并修复 POSIX 共享库符号导出（QWC_API
 > visibility）、zip 可执行位与校验解压权限；windows/linux 两个 job 均通过。
+>
+> 第 104 轮：R10 再扩展——macos-arm64 job（构建 + CLI 冒烟 + 校验）；
+> 修复 macOS 静态库合并（改用 xcrun libtool -static）。windows、
+> linux、macos 三个 job 同时通过。
 
 ## 3. 两个截然不同的工作包
 
