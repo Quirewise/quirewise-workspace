@@ -344,6 +344,10 @@ raster 0.35.0 断言图标黄色、Multiply 高亮、字形像素与墨迹线条
 与 qwc_status_action/_name；Python 增加 PdfDocument.thumbnail() 与
 quirewise.status_action()；C 消费者示例与发布校验脚本加入 thumbnail 断言。
 （阈值见 raster 0.35.0 断言）
+第 74 轮：发布脚本自动选择 Python——新增 tools/release_python.py，
+Windows 优先探测 py -3.13（build/venv/ensurepip 可用），
+build_release.py 与 verify_release.py 自动 re-exec；默认 python 调用
+即可完成 wheel 构建与全量校验（msys Python venv 问题不再阻塞）。
 第 71 轮：完整发布校验——构建 full flavor 发布物（CLI/C SDK/Python wheel/
 Zig），verify_release 使用 Python 3.13 全部通过：CLI 63 providers、C SDK
 raster+thumbnail、Python wheel（rasterize/thumbnail/status_action 冒烟）、
