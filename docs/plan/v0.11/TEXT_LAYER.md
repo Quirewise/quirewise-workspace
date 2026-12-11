@@ -122,8 +122,14 @@ with quirewise.open_pdf("tests/data/pdf/text-lines.pdf") as pdf:
 `page_text()` 返回与 C 结构同名的字段（`bbox`、`text`、`line_id`、
 `font_size`、`origin_x/y` 等），二进制占位图不进入该列表。
 
-## 已知问题（第 111 轮记录）
+## 已修复问题（第 111 轮记录，第 112 轮修复）
 
 在 `text-lines.pdf` 上按“先 `page_text`、后 `page_char_quads`”的顺序调用，
 示例进程出现 `0xC0000005` 访问冲突；仅调用 `page_text` 则正常。需下一轮
 用最小复现隔离（怀疑两次快照共享预算记账或 char-quad 过滤路径）。
+
+**根因**：`pdf_text.c` 的 `font_cache` 把 `QwPdfFont`（含资源名）分配在
+调用方的 arena 里，而 `qw_pdf_view_page_text` 每次用临时 arena 并在返回前
+销毁它，缓存却留在 document 上。第二次提取沿缓存链读取已释放内存，
+触发 `0xC0000005`。修复：`qw_pdf_clear_font_cache()` 在销毁临时 arena
+前清空缓存；新增“连续两次 page_text + quads after text”回归测试。

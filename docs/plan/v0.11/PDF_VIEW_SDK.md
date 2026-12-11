@@ -77,6 +77,11 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 > 拒绝，因此不是探针或色变换缺陷。同时补上公开头文件声明但从未定义
 > 的 `qwjp2_decode_status()`（此前调用者会链接失败），并在 alpha 测试
 > 中覆盖成功/截断/NULL 三种输入。
+>
+> 第 112 轮：修复 `page_char_quads` 崩溃——根因是 pdf 提取器的
+> `font_cache` 指向临时 arena 中的字体对象，arena 销毁后再次提取即
+> 使用已释放内存。新增 `qw_pdf_clear_font_cache()`，view 在销毁快照
+> arena 前清空缓存；补“两次 page_text + quads after text”回归测试。
 
 ## 3. 两个截然不同的工作包
 
