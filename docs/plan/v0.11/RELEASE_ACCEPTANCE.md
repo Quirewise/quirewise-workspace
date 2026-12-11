@@ -1,4 +1,4 @@
-# 发布验收（0.9.0，2026-12-11）
+# 发布验收（0.9.0 / 0.10.0，2026-12-11）
 
 本文件记录 100+ 轮开发后的完整发布闸门：产物构建、校验、清单与已知限制。
 
@@ -72,3 +72,12 @@ python tools/verify_release.py --artifacts dist/0.9.0/win-x64/full
 # 三平台（CI）
 gh workflow run release.yml -R Quirewise/quirewise-dist -f flavor=both
 ```
+
+## 8. 0.10.0 版本推进（2026-12-11）
+
+- `VERSION` 0.9.0 → 0.10.0；产物、wheel、manifest 全部同步；
+- 修复两处随版本推进暴露的问题：
+  1. `cli_smoke.py` 硬编码 `0.9.0` → 改为接受任意语义版本；
+  2. wheel 版本来自 `pyproject.toml` 而非 `VERSION` → 构建时从 `VERSION` 重写；
+- 打包前清理该 flavor 输出目录，避免旧版本 wheel/zip 残留；
+- Windows native/full 重新构建并 `verify_release` 通过；SHA256SUMS 校验 `ok=True`。
