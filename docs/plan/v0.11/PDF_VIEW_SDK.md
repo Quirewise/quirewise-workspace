@@ -430,7 +430,12 @@ QW_STATUS_ERR_UNSUPPORTED，放宽后仍有其它校验拒绝，未能一次落�
 第 95 轮：继续打通 jp2 层——用 opj_compress 生成 4 分量、mct=0、colr=CMYK
 （enum 12）的 JP2；补充 CMYK 颜色盒识别与 4 分量校验后，错误从
 UNSUPPORTED 前移到 FORMAT（tile-part 校验），说明颜色/分量层已通过，
-剩余阻塞在 tile-part/包解析。实验改动已回退，避免未验证解码路径进入主干。像素 golden 55 个、
+剩余阻塞在 tile-part/包解析。实验改动已回退，避免未验证解码路径进入主干。
+第 96 轮：继续定位——在 jp2 全部 FORMAT 返回点插桩后，错误来自
+jp2_codec.c 的 qwjp2_probe 检查；但探针内部 memcmp=0、签名匹配，
+仍被判定失败，属于尚未解释的行为（可能与链接/旧符号或构建缓存有关）。
+该问题连续 4 轮（93-96）未解决，决定：JPX 4 通道 CMYK 正式列为已知限制，
+不在本轮继续消耗；后续若重启，先用干净构建目录与最小复现程序验证探针。像素 golden 55 个、
 render golden 47 个。
 第 85 轮：ICCBased 灰度 TRC——view 0.40.0 解析 kTRC（恒等/gamma/采样表），
 PCS 亮度经 sRGB 编码；新增 image-icc-gray 夹具：0→黑、128→187、255→白。
