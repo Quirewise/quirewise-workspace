@@ -359,6 +359,10 @@ raster 0.36.0 按旋转后的范围计算设备尺寸（viewport 同步旋转）
 第 73 轮：R5 文本层——新增 text-lines 夹具：view 测试断言两条合并文本
 run（AB/CD）与每字符 quad run（非退化 bbox），并验证视觉行 line_id
 分离；raster/render 增加对应 golden。像素 golden 42 个、render golden 34 个。
+第 75 轮：JP2 alpha 与 /SMask 组合——渲染路径（view 解码 + raster 采样）
+同时叠加 JP2 alpha 与软掩码；新增 image-jpx-alpha-smask 夹具，
+断言不透明/半透明 × 掩码/无掩码四象限。像素 golden 43 个、
+render golden 35 个。已知限制：/Decode 与翻转仍只在提取侧生效。
 像素 golden 38 个、render golden 30 个（含 SAVE/RESTORE）。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
