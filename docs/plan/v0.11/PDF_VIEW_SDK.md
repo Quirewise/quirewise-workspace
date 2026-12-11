@@ -352,6 +352,9 @@ Zig build test；msys Python 的 venv ensurepip 不可用，需用 py -3.13 执�
 raster 0.36.0 按旋转后的范围计算设备尺寸（viewport 同步旋转）；
 新增 rotate-content 与 annot-rotate0/90 夹具，断言左上黑块旋转到右上、
 注释 /Matrix 在旋转页上保持位置。像素 golden 41 个、render golden 33 个。
+第 73 轮：R5 文本层——新增 text-lines 夹具：view 测试断言两条合并文本
+run（AB/CD）与每字符 quad run（非退化 bbox），并验证视觉行 line_id
+分离；raster/render 增加对应 golden。像素 golden 42 个、render golden 34 个。
 像素 golden 38 个、render golden 30 个（含 SAVE/RESTORE）。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
