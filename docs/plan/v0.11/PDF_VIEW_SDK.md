@@ -97,6 +97,18 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 > 与 mAB 对称；新增 `image-icc-mba-acurve` 夹具（CMYK 0/255 角互换）。
 > ICC 路径至此覆盖 mft2/mft1/mAB/mBA 的 A/M/B 曲线与 RGB/CMYK 矩阵。
 > 像素 golden 61 个、render golden 53 个。
+>
+> 第 116 轮：linux-arm64——本地 Zig `aarch64-linux-gnu` 交叉构建并校验
+> ELF/AArch64 头；随后新增 `linux-arm64` CI job（ubuntu-24.04-arm 原生），
+> 构建 + 冒烟 + verify_release 通过。修复 platform_tag 架构归一化与 wheel
+> 平台 arm64 映射（manylinux_2_28_aarch64），四平台矩阵完整。
+>
+> 第 117 轮：版本推进 0.11.0——本地 native/full 构建与 verify_release 通过，
+> 四平台 CI 全部成功；验收文档第 12 节记录。
+>
+> 第 118 轮：JP2 CMYK 回归闭环——手写最小 codestream（SIZ 4 分量无 alpha
+> + COD/QCD/SOT），`qwjp2_decode` 与 `qwjp2_decode_status` 均返回
+> `UNSUPPORTED`，作为夹具锁定该错误码。
 
 ## 3. 两个截然不同的工作包
 
