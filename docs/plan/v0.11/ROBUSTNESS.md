@@ -1,4 +1,4 @@
-# 健壮性记录（2026-12-11，第 119–120 轮）
+# 健壮性记录（2026-12-11，第 119–121 轮）
 
 ## 1. 已落地：pdf-view 变异 fuzz 冒烟
 
@@ -8,39 +8,52 @@
 - 驱动 open / page_info / page_text / char_quads / images / annotations；
 - 240 个输入全部返回且可释放，无崩溃。
 
-## 2. 发现：pdf-raster 变异输入触发堆损坏
+## 2. 未修复：ICCBased 图像字典的单字节变异导致堆损坏
 
-第 120 轮尝试把变异冒烟扩到 `qw_pdf_raster_page` 时，确定性输入触发
-`0xC0000374`（heap corruption），可稳定复现：
+第 120 轮发现，第 121 轮最小化为**单字节差异**：
+
+| 文件 | 差异 |
+|---|---|
+| `repro/pdf-view-heap-corruption.bin` | 相对 `image-icc-mab.pdf` 仅 offset **390**：空格 → `'0'` |
+
+该位置在图像字典中：
 
 ```
-repro/pdf-view-heap-corruption.bin   (1023 字节)
+/Width 2 /Height 1'0' /ColorSpace [/ICCBased 6 0 R]
 ```
 
-复现命令（任一即可）：
+即 `/Height 1` 与 `/ColorSpace` 之间多出一个裸数字 token `0`。
 
-```bash
-# 渲染路径（view 提取 image → 崩溃）
-build/quirewise-pdf-render/pdfrenderdump docs/plan/v0.11/repro/pdf-view-heap-corruption.bin
+复现：
 
-# 光栅路径
-build/quirewise-pdf-raster/pdfrasterdump docs/plan/v0.11/repro/pdf-view-heap-corruption.bin
+```powershell
+.tmp\build-pdfrender\pdfrenderdump.exe docs\plan\v0.11\repro\pdf-view-heap-corruption.bin
+# rc = 0xC0000374 (heap corruption)
 ```
 
-两者均以 `0xC0000374` 退出；崩溃发生在 ICC 转换入口标记之前（已用临时
-`fprintf` 验证），因此怀疑：
+## 3. 隔离结论
 
-1. `qw_pdf_view_page_images` 对**损坏的 /Length 或 stream 数据**做解码/复制时越界；
-2. 或 ICC profile 解码缓冲的尺寸记账与实际写入不一致。
+| 操作 | 结果 |
+|---|---|
+| CLI `read --metadata`（仅解析） | OK，不崩溃 |
+| 同结构 `/CalGray` 图像字典做同样的 “空格→0” 变异 | **不崩溃** |
+| `/ICCBased` 图像字典做同样变异 | **稳定崩溃** |
 
-## 3. 下一轮动作
+因此问题定位到 **ICCBased 图像提取分支**（`qw_pdf_view_image_from_stream` 的
+ICCBased 处理），而非通用字典解析或 PDF 结构解析。
 
-1. 用最小化工具（按字节/按段落删除）把 1023 字节缩到最小复现；
-2. 在 `pdf_view.c` 的 `image_from_stream` 与 ICC 转换处加断言/边界检查；
-3. 修复后把 raster fuzz 冒烟（本轮已写、已回退）重新提交；
-4. 若根因在 pdf 层（stream 解码），在 `quirewise-pdf` 补回归。
+已验证的边界：崩溃发生在 ICC 转换函数入口标记之前，说明更可能出在
+**profile 对象解析 / 组件数读取 / 缓冲区大小记账**，而不是 mAB/mBA 曲线插值。
 
-## 4. 结论
+## 4. 下一轮动作（最高优先级）
 
-pdf-view 的解析面 fuzz 已覆盖并通过；**渲染前的图像提取路径仍有一个
-可复现的堆损坏**，在修复前不把 raster fuzz 纳入 CI。
+1. 在 ICCBased 分支加断言：`/N` 读取、profile 流解码长度、`width*height*components`
+   与 payload 长度三者一致性；
+2. 用 gdb/DrMinGW 或分段 `fprintf` 定位具体越界写；
+3. 修复后补回归测试，并重新提交 raster fuzz 冒烟接入 CI。
+
+## 5. 结论
+
+pdf-view 的解析面 fuzz 已覆盖并通过；**ICCBased 图像字典的单字节变异仍可
+触发可复现的堆损坏**，修复前不把 raster fuzz 纳入 CI。复现文件已归档为
+最小单字节差异版本。
