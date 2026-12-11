@@ -102,3 +102,30 @@ macos    completed success
 
 三个 job 均完成构建 → CLI 冒烟 → `verify_release` → 产物上传；Windows native/full
 版本号、wheel 名、Zig 包名全部为 0.10.0。
+
+## 10. linux-arm64 交叉构建校验（2026-12-11，第 116 轮）
+
+```bash
+# 切换 Zig target 时必须使用干净的 build 目录（CMake 缓存会锁住上一次的
+# 编译器/目标三元组），先删除 .dist-build/native。
+python tools/build_release.py --workspace ../Quirewise --flavor native \
+  --zig-target aarch64-linux-gnu --platform linux-arm64 \
+  --skip-tests --skip-python --skip-zig
+```
+
+产物：
+
+| 文件 | 大小 |
+|---|---|
+| `cli/quirewise-0.10.0-linux-arm64.zip` | 4.4 MB |
+| `c/quirewise-c-sdk-0.10.0-linux-arm64.zip` | 16.1 MB |
+| `manifest.json` / `sbom.cdx.json` / `SHA256SUMS` | — |
+
+校验（读 ELF 头）：
+
+- CLI：`\x7fELF`、class 2（64 位）、`e_machine = 0xB7`（AArch64）；
+- C SDK：21 个库（静态 + `libquirewise_capi.so`）；
+- SHA256SUMS 与文件一致。
+
+**边界**：本机是 Windows 宿主，只做**构建与产物结构校验**；运行冒烟需要
+aarch64 环境（后续可用 ubuntu + qemu-user 或 arm64 runner 补运行时验证）。
