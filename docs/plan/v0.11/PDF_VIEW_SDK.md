@@ -399,6 +399,9 @@ text-rotated 夹具断言 A/B 基线竖直、无水平位移。
 第 85 轮：ICCBased 灰度 TRC——view 0.40.0 解析 kTRC（恒等/gamma/采样表），
 PCS 亮度经 sRGB 编码；新增 image-icc-gray 夹具：0→黑、128→187、255→白。
 像素 golden 51 个、render golden 43 个。
+第 86 轮：CalRGB——view 0.41.0 解析 /WhitePoint /Gamma /Matrix，线性化后
+经矩阵映射到 XYZ、白点归一到 D50、编码为 sRGB；新增 image-calrgb 夹具：
+红保持饱和、中灰 128 → 188。像素 golden 52 个、render golden 44 个。
 像素 golden 38 个、render golden 30 个（含 SAVE/RESTORE）。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
