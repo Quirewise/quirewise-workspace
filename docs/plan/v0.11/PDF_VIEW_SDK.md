@@ -376,6 +376,9 @@ render 0.38.0 在 BDC/EMC 中抑制默认关闭组的内容输出；新增 ocg-h
 visible（ABI 32，按 /OCProperties /D /OFF），render 0.39.0 跳过不可见
 对象；新增 ocg-objects 夹具（隐藏图像 XObject 不绘制，可见图像正常）。
 像素 golden 46 个、render golden 38 个。
+第 79 轮：R5 字符 quad 公开 API——view 0.35.0 新增
+qw_pdf_view_page_char_quads（bbox + line_id，ABI 32）；text-lines
+测试断言 4 个 quad、左右顺序、行 id 分离与非退化 bbox。
 像素 golden 38 个、render golden 30 个（含 SAVE/RESTORE）。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
