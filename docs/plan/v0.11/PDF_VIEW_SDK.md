@@ -92,6 +92,11 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 > M 曲线、可选 3×3 矩阵、B 曲线），矩阵在 M 之后、B 之前应用；新增
 > `image-icc-rgb-mab` 夹具验证矩阵旋转。像素 golden 60 个、render
 > golden 52 个。
+>
+> 第 115 轮：mBA A 曲线——lut8Type 的 8 位输入表在 CLUT 之前应用，
+> 与 mAB 对称；新增 `image-icc-mba-acurve` 夹具（CMYK 0/255 角互换）。
+> ICC 路径至此覆盖 mft2/mft1/mAB/mBA 的 A/M/B 曲线与 RGB/CMYK 矩阵。
+> 像素 golden 61 个、render golden 53 个。
 
 ## 3. 两个截然不同的工作包
 
