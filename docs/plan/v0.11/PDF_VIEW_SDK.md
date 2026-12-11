@@ -406,7 +406,10 @@ text-rotated 夹具断言 A/B 基线竖直、无水平位移。
 第 89 轮：ICCBased Lab PCS——view 0.43.0 检查 profile PCS 签名 Lab，
 A2B0 输出按 L=o0×100、a/b=o×255−128 转 Lab→XYZ→sRGB；XYZ PCS 路径不变。
 新增 image-icc-lab 夹具：CMYK 0 转白、CMYK 255 转黑。像素 golden 53 个、
-render golden 45 个。
+第 90 轮：CalGray——view 0.44.0 解析 /WhitePoint 与 /Gamma，灰度值作为
+CIE 亮度 Y，X/Z 按白点色度推导，再归一到 D50 并编码为 sRGB；新增
+image-calgray 夹具：gamma 0.5 使 128 提升到约 219。像素 golden 54 个、
+render golden 46 个。
 第 85 轮：ICCBased 灰度 TRC——view 0.40.0 解析 kTRC（恒等/gamma/采样表），
 PCS 亮度经 sRGB 编码；新增 image-icc-gray 夹具：0→黑、128→187、255→白。
 像素 golden 51 个、render golden 43 个。
