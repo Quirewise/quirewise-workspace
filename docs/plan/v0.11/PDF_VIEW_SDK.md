@@ -426,8 +426,11 @@ JPX 4 通道 CMYK 需要解码第 4 个分量并新增页面类型，本轮未�
 -i raw -F 64,64,4,8,u 可生成真正的 4 分量 JP2；解码侧在分量校验
 （used_components/all_components、MCT 的 alpha 索引）处返回
 QW_STATUS_ERR_UNSUPPORTED，放宽后仍有其它校验拒绝，未能一次落地。
-实验改动已回退，jp2/pdf_image 测试保持通过。下一步需完整梳理
-4 分量 + MCT 的解码路径后再修改。像素 golden 55 个、
+实验改动已回退，jp2/pdf_image 测试保持通过。下一步需完整梳理 4 分量 + MCT 的解码路径后再修改。
+第 95 轮：继续打通 jp2 层——用 opj_compress 生成 4 分量、mct=0、colr=CMYK
+（enum 12）的 JP2；补充 CMYK 颜色盒识别与 4 分量校验后，错误从
+UNSUPPORTED 前移到 FORMAT（tile-part 校验），说明颜色/分量层已通过，
+剩余阻塞在 tile-part/包解析。实验改动已回退，避免未验证解码路径进入主干。像素 golden 55 个、
 render golden 47 个。
 第 85 轮：ICCBased 灰度 TRC——view 0.40.0 解析 kTRC（恒等/gamma/采样表），
 PCS 亮度经 sRGB 编码；新增 image-icc-gray 夹具：0→黑、128→187、255→白。
