@@ -82,6 +82,11 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 > `font_cache` 指向临时 arena 中的字体对象，arena 销毁后再次提取即
 > 使用已释放内存。新增 `qw_pdf_clear_font_cache()`，view 在销毁快照
 > arena 前清空缓存；补“两次 page_text + quads after text”回归测试。
+>
+> 第 113 轮：JPX 4 分量无 alpha（CMYK 形态）在组件模型处以
+> `QW_STATUS_ERR_UNSUPPORTED` 明确拒绝（此前是 INVALID_ARGUMENT）；
+> 文本层示例补回 `page_char_quads` 断言（角点有限、bbox 有序、非空），
+> 即第 112 轮修复后的端到端验证。
 
 ## 3. 两个截然不同的工作包
 
