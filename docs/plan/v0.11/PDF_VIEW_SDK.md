@@ -87,6 +87,11 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 > `QW_STATUS_ERR_UNSUPPORTED` 明确拒绝（此前是 INVALID_ARGUMENT）；
 > 文本层示例补回 `page_char_quads` 断言（角点有限、bbox 有序、非空），
 > 即第 112 轮修复后的端到端验证。
+>
+> 第 114 轮：ICC RGB mAB——3 输入 lut16Type 完整管线（A 曲线、3D CLUT、
+> M 曲线、可选 3×3 矩阵、B 曲线），矩阵在 M 之后、B 之前应用；新增
+> `image-icc-rgb-mab` 夹具验证矩阵旋转。像素 golden 60 个、render
+> golden 52 个。
 
 ## 3. 两个截然不同的工作包
 
