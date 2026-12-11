@@ -390,6 +390,9 @@ render dump 同步去掉图像 payload hash（同一字节在不同构建下 has
 2 点网格、输入/输出表、16 角 CLUT 插值），CMYK→PCS XYZ→sRGB；
 无 A2B0 时保留原 CMYK 公式。新增 image-icc-cmyk 夹具：CMYK 0 → 白、
 CMYK 255 → 黑。像素 golden 50 个、render golden 42 个。
+第 83 轮：字符 quad 的 source code——view 0.38.0 按 UTF-8 序列与字体宽度
+拆分文本 run，填充 QwPdfViewCharQuad.code；text-lines 断言 A/B/C/D。
+光栅化文本段落仍作为 code=0 的回退。
 像素 golden 38 个、render golden 30 个（含 SAVE/RESTORE）。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
