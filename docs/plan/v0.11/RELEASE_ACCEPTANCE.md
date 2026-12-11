@@ -81,3 +81,24 @@ gh workflow run release.yml -R Quirewise/quirewise-dist -f flavor=both
   2. wheel 版本来自 `pyproject.toml` 而非 `VERSION` → 构建时从 `VERSION` 重写；
 - 打包前清理该 flavor 输出目录，避免旧版本 wheel/zip 残留；
 - Windows native/full 重新构建并 `verify_release` 通过；SHA256SUMS 校验 `ok=True`。
+
+## 9. 0.10.0 三平台 CI 验收（2026-12-11）
+
+运行 `48816287231`（`flavor=both`）：
+
+```
+windows  completed success
+linux    completed success
+macos    completed success
+```
+
+产物命名核对（来自 job 日志）：
+
+| 平台 | 产物（节选） |
+|---|---|
+| win-x64 | `cli/quirewise-0.10.0-win-x64.zip`、`python/quirewise-0.10.0-py3-none-win_amd64.whl`、`zig/quirewise-zig-0.10.0-win-x64.zip`、`c/quirewise-c-sdk-0.10.0-win-x64.zip` |
+| linux-x64 | `Quirewise 0.10.0 (linux-x64, native, zig x86_64-linux-gnu)` |
+| macos-arm64 | `quirewise-0.10.0-py3-none-macosx_11_0_arm64.whl` 等 |
+
+三个 job 均完成构建 → CLI 冒烟 → `verify_release` → 产物上传；Windows native/full
+版本号、wheel 名、Zig 包名全部为 0.10.0。
