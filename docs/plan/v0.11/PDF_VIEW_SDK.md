@@ -403,6 +403,10 @@ text-rotated 夹具断言 A/B 基线竖直、无水平位移。
 第 88 轮：旋转行分组落地——view 0.42.0 依据 text-space 矩阵（回退 bbox
 长宽）判定文本方向：竖排按 x 中心、横排按 y 中心聚类；text-rotated-lines
 夹具的两条平行旋转行获得不同 line_id，原有横排行分组保持不变。
+第 89 轮：ICCBased Lab PCS——view 0.43.0 检查 profile PCS 签名 Lab，
+A2B0 输出按 L=o0×100、a/b=o×255−128 转 Lab→XYZ→sRGB；XYZ PCS 路径不变。
+新增 image-icc-lab 夹具：CMYK 0 转白、CMYK 255 转黑。像素 golden 53 个、
+render golden 45 个。
 第 85 轮：ICCBased 灰度 TRC——view 0.40.0 解析 kTRC（恒等/gamma/采样表），
 PCS 亮度经 sRGB 编码；新增 image-icc-gray 夹具：0→黑、128→187、255→白。
 像素 golden 51 个、render golden 43 个。
