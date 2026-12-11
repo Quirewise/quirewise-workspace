@@ -439,7 +439,10 @@ jp2_codec.c 的 qwjp2_probe 检查；但探针内部 memcmp=0、签名匹配，
 第 97 轮：ICC mAB（lut16Type）——view 0.46.0 解析 A2B0 的 mAB 结构
 （B 曲线 + CLUT），Lab/XYZ PCS 分支复用；A/M 曲线或矩阵仍回退。
 新增 image-icc-mab 夹具：白角转白、其余转黑。像素 golden 56 个、
-render golden 48 个。像素 golden 55 个、
+render golden 48 个。
+第 98 轮：旋转行内排序——view 0.47.0 在每个 line_id 内按基线方向投影
+对文本 run 做稳定排序（图像占位 run 保持原槽位）；新增 text-rotated-order
+夹具：内容流先 CD(y=40) 后 AB(y=10)，文本层输出 AB、CD。像素 golden 55 个、
 render golden 47 个。
 第 85 轮：ICCBased 灰度 TRC——view 0.40.0 解析 kTRC（恒等/gamma/采样表），
 PCS 亮度经 sRGB 编码；新增 image-icc-gray 夹具：0→黑、128→187、255→白。
