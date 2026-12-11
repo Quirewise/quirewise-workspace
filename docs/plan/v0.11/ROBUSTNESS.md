@@ -74,4 +74,6 @@ ICCBASED cmyk decode=0 size=277
 
 - pdf-view 解析面 fuzz：240 个变异输入无崩溃；
 - 渲染前的图像提取路径的堆损坏已修复并有单字节回归夹具；
-- raster fuzz 冒烟可在后续重新接入 CI。
+- raster fuzz 冒烟已重新接入 CI（第 123 轮）：3 个夹具 × 60 次变异，
+  全部通过；`alpha-fill` 22/38、`bezier-circle` 33/27、
+  `image-icc-mab` 35/25（opened/rejected）。

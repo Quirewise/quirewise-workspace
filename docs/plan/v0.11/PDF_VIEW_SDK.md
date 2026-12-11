@@ -118,6 +118,9 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 > payload 仅 8 字节，ICC 原地转换越界写。现在 ICC 转换要求
 > `pixels*components <= payload_size`，未编码图像样本量不符时跳过；
 > 新增单字节回归夹具 `image-icc-size-mismatch.pdf`。
+>
+> 第 123 轮：raster fuzz 冒烟重新接入 CI（3 夹具 × 60 次变异，全部通过），
+> 解析 → 图像提取 → 光栅化的稳定性闸门补齐。
 
 ## 3. 两个截然不同的工作包
 
