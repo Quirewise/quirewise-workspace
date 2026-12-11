@@ -386,6 +386,10 @@ qw_pdf_view_page_char_quads（bbox + line_id，ABI 32）；text-lines
 Lab→XYZ→sRGB 转换（白点归一到 D50，中性色保持中性）；新增 image-lab
 夹具：L=50 → 119 灰、L=100 → 白。像素 golden 49 个、render golden 41 个。
 render dump 同步去掉图像 payload hash（同一字节在不同构建下 hash 不一致，导致 full 构建 golden 误报）；保留 size/尺寸/decode/flip 作为身份。
+第 82 轮：ICCBased CMYK——view 0.37.0 解析 A2B0 mft2（4 输入通道、
+2 点网格、输入/输出表、16 角 CLUT 插值），CMYK→PCS XYZ→sRGB；
+无 A2B0 时保留原 CMYK 公式。新增 image-icc-cmyk 夹具：CMYK 0 → 白、
+CMYK 255 → 黑。像素 golden 50 个、render golden 42 个。
 像素 golden 38 个、render golden 30 个（含 SAVE/RESTORE）。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
