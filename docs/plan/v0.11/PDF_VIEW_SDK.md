@@ -415,7 +415,10 @@ image-calgray 夹具：gamma 0.5 使 128 提升到约 219。像素 golden 54 个
 第 92 轮：发布流水线修复——release-build 在 Windows/Zig cc 下因 69 个
 -D 夹具宏触发“command line too long”；改为生成 pdf_image_fixture_macros.h
 （运行时拼接夹具路径），编译命令只保留 QW_PDF_FIXTURE_DIR。
-已重新触发 release-build 验证。像素 golden 55 个、
+release-build 期间又发现 py -3.13 的 uild 模块不可用：wheel 构建改用
+当前（re-exec 后）解释器的 sys.executable，并把能力探测收紧为检查
+build.__file__。最终 release-build 在 GitHub Actions 上从构建到
+verify_release 全流程成功。像素 golden 55 个、
 render golden 47 个。
 第 85 轮：ICCBased 灰度 TRC——view 0.40.0 解析 kTRC（恒等/gamma/采样表），
 PCS 亮度经 sRGB 编码；新增 image-icc-gray 夹具：0→黑、128→187、255→白。
