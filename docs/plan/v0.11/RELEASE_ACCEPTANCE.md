@@ -155,3 +155,47 @@ macos       completed success
    pip 拒绝安装 → 映射为 `manylinux_2_28_aarch64`（armv7/riscv64 同步）。
 
 至此 arm64 从“仅交叉构建可验证”升级为**原生构建 + 运行冒烟 + 全量校验**。
+
+## 12. 0.11.0 发布验收（2026-12-11，第 117 轮）
+
+`VERSION` 0.9.0 → 0.10.0 → **0.11.0**。本轮汇总以下变更：
+
+- ICC：mAB A 曲线/可选 B 曲线、CLUT 精度偏移修复、mBA B/M/A 曲线、
+  RGB mAB（A/CLUT/M/矩阵/B）、RGB/CMYK 矩阵；
+- JPX：4 分量无 alpha 明确返回 `UNSUPPORTED`；`qwjp2_decode_status` 补实现；
+- 文本层：`char_quads` use-after-free 修复（font cache），示例覆盖 runs+quads；
+- 平台：linux-arm64 原生 CI（构建 + 冒烟 + verify_release），四平台矩阵完整。
+
+### 本地（Windows）
+
+| 步骤 | 结果 |
+|---|---|
+| `build_release.py --flavor native` | rc=0（含 CTest） |
+| `build_release.py --flavor full` | rc=0（含 CTest） |
+| `verify_release.py dist/0.11.0/win-x64` | **verification passed** |
+| `verify_release.py dist/0.11.0/win-x64/full` | **verification passed** |
+
+产物：CLI 3.5/5.8 MB、C SDK 12.9/17.7 MB、wheel 3.5/5.8 MB、Zig 9.6/10.9 MB；
+`SHA256SUMS` 与 manifest 同步为 0.11.0。
+
+### 四平台 CI
+
+运行 `48877336742`（`flavor=both`）：
+
+```
+windows     completed success
+linux       completed success
+linux-arm64 completed success
+macos       completed success
+```
+
+日志确认版本一致性：
+
+- `quirewise 0.11.0 (core 0.5.0, ir schema 1.0)`（arm64 CLI 冒烟）；
+- `quirewise-0.11.0-py3-none-manylinux_2_28_aarch64.whl`（arm64）；
+- `quirewise-0.11.0-py3-none-macosx_11_0_arm64.whl`（macos）；
+- Windows native/full 各 job 的 CLI/wheel/Zig 名称均为 0.11.0。
+
+### 结论
+
+**通过**：四平台构建、冒烟、`verify_release` 全绿；版本、清单、SBOM 与校验和一致。
