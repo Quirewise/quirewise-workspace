@@ -50,7 +50,10 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 | R17 viewport 限定 + TRUNCATED | **缺失** | 依赖内容流解释器与栅格化（视口裁剪、超预算截断语义） |
 
 > 2026-12-11 复核：上表为立项时的初始状态；当前完成度见 R_CHECKLIST.md
-> （R1–R7、R9、R11–R17 完成，R8/R10 部分）。
+> （R1–R9、R11–R17 完成，R10 部分）。
+>
+> 第 102 轮：R8 引用计数落地——qw_pdf_view_retain / qw_pdf_view_release，
+> close 等价 release；非原子计数，需单线程 release。
 
 ## 3. 两个截然不同的工作包
 
