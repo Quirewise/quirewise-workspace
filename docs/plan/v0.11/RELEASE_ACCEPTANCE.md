@@ -1,0 +1,74 @@
+# 发布验收（0.9.0，2026-12-11）
+
+本文件记录 100+ 轮开发后的完整发布闸门：产物构建、校验、清单与已知限制。
+
+## 1. 产物矩阵
+
+| 平台 | 产物 | 构建来源 |
+|---|---|---|
+| win-x64（native） | CLI、C SDK、Python wheel、Zig 包 | 本地 `build_release.py --flavor native`（含 CTest） |
+| win-x64（full） | 同上 + 63 providers | 本地 `build_release.py --flavor full`（含 CTest） |
+| linux-x64 | CLI、C SDK、wheel、Zig 包 | CI `release-build`（Zig 交叉编译） |
+| macos-arm64 | CLI、C SDK、wheel、Zig 包 | CI `release-build`（原生编译） |
+
+## 2. 本地校验
+
+```text
+python tools/build_release.py --workspace F:\Code\06_Toolbox\Quirewise --flavor native
+python tools/verify_release.py --artifacts dist/0.9.0/win-x64
+  → verification passed
+
+python tools/build_release.py --workspace F:\Code\06_Toolbox\Quirewise --flavor full
+python tools/verify_release.py --artifacts dist/0.9.0/win-x64/full
+  → verification passed
+```
+
+`verify_release` 覆盖：CLI 版本/转换/读回、C SDK 消费端（含 raster）、
+Python wheel（raster/thumbnail/status_action）、Zig `build test`。
+
+## 3. 清单与校验和
+
+- `manifest.json`：version 0.9.0；native 8 条、full 4 条 artifact 记录；
+- `sbom.cdx.json`：native 19、full 27 个组件；
+- `SHA256SUMS`：native 与 full 各自覆盖**本 flavor**的文件（已修复此前 native
+  校验和包含 `full/` 子目录、导致重建 full 后 native sums 失效的问题）；
+- 重新校验：native `ok=True`、full `ok=True`。
+
+## 4. CI 三平台
+
+运行 `48811202304`（`flavor=both`）：
+
+```
+windows  completed success
+linux    completed success
+macos    completed success
+```
+
+每个 job 完成：workspace 克隆 → 构建 → CLI 冒烟 → `verify_release` → 产物上传。
+
+## 5. 已知限制（随发布）
+
+| 项 | 状态 |
+|---|---|
+| JPX 4 通道 CMYK | 未支持（`qwjp2_probe` 异常待查，已记录） |
+| 平台矩阵 | win-x64 / linux-x64 / macos-arm64；无 iOS/Android/linux-arm64 |
+| 文本层 | 轴对齐包络 + 四角；回退路径 `code=0`；无 RTL 复杂排版 |
+| ICC | mAB/mBA 的矩阵与 3 输入矩阵路径未实现（CMYK 场景不适用） |
+
+## 6. 验收结论
+
+**通过（带上述已知限制）**。三平台产物可构建、可校验、清单/SBOM/校验和一致；
+Windows native/full 经完整 `verify_release` 通过。
+
+## 7. 复现命令
+
+```bash
+# Windows（本地，分两次 flavor）
+python tools/build_release.py --workspace ../Quirewise --flavor native
+python tools/verify_release.py --artifacts dist/0.9.0/win-x64
+python tools/build_release.py --workspace ../Quirewise --flavor full
+python tools/verify_release.py --artifacts dist/0.9.0/win-x64/full
+
+# 三平台（CI）
+gh workflow run release.yml -R Quirewise/quirewise-dist -f flavor=both
+```
