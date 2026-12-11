@@ -368,6 +368,10 @@ render 在 IMAGE 条目携带 Decode 与 flip_x/flip_y（ABI 22/list 20），
 raster 采样时应用逐通道映射与镜像；新增 image-decode-flip 夹具
 （红/蓝两像素 + 反转 Decode + 负宽度 CTM），断言左右互换且颜色反转。
 像素 golden 44 个、render golden 36 个。
+第 77 轮：可选内容组（OCG）——view 0.33.0 提供 oc_visible_in_scope
+（/Properties 名称 → /OCProperties /D /OFF/ON，含 OC MD 成员数组），
+render 0.38.0 在 BDC/EMC 中抑制默认关闭组的内容输出；新增 ocg-hidden
+夹具：关闭图层不绘制，其余内容正常。像素 golden 45 个、render golden 37 个。
 像素 golden 38 个、render golden 30 个（含 SAVE/RESTORE）。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
