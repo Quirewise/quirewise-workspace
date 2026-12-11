@@ -435,7 +435,11 @@ UNSUPPORTED 前移到 FORMAT（tile-part 校验），说明颜色/分量层已�
 jp2_codec.c 的 qwjp2_probe 检查；但探针内部 memcmp=0、签名匹配，
 仍被判定失败，属于尚未解释的行为（可能与链接/旧符号或构建缓存有关）。
 该问题连续 4 轮（93-96）未解决，决定：JPX 4 通道 CMYK 正式列为已知限制，
-不在本轮继续消耗；后续若重启，先用干净构建目录与最小复现程序验证探针。像素 golden 55 个、
+不在本轮继续消耗；后续若重启，先用干净构建目录与最小复现程序验证探针。
+第 97 轮：ICC mAB（lut16Type）——view 0.46.0 解析 A2B0 的 mAB 结构
+（B 曲线 + CLUT），Lab/XYZ PCS 分支复用；A/M 曲线或矩阵仍回退。
+新增 image-icc-mab 夹具：白角转白、其余转黑。像素 golden 56 个、
+render golden 48 个。像素 golden 55 个、
 render golden 47 个。
 第 85 轮：ICCBased 灰度 TRC——view 0.40.0 解析 kTRC（恒等/gamma/采样表），
 PCS 亮度经 sRGB 编码；新增 image-icc-gray 夹具：0→黑、128→187、255→白。
