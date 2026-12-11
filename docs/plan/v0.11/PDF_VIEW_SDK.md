@@ -109,6 +109,10 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 > 第 118 轮：JP2 CMYK 回归闭环——手写最小 codestream（SIZ 4 分量无 alpha
 > + COD/QCD/SOT），`qwjp2_decode` 与 `qwjp2_decode_status` 均返回
 > `UNSUPPORTED`，作为夹具锁定该错误码。
+>
+> 第 119 轮：健壮性——view 新增确定性变异 fuzz 冒烟（3 个种子 × 80 次，
+> 截断 + 位翻转），驱动 open/page_info/page_text/char_quads/images/
+> annotations；全部返回且可释放，无崩溃。
 
 ## 3. 两个截然不同的工作包
 
