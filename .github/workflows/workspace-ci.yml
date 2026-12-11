@@ -30,8 +30,10 @@ jobs:
 
       - name: Install build tools
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ninja-build
+          # Some Ubuntu images serve a broken third-party apt repo (403). Ninja
+          # from pip is a reliable fallback and lands on PATH.
+          sudo apt-get update || true
+          sudo apt-get install -y ninja-build || python -m pip install ninja
           python -m pip install --upgrade build wheel
 
       - name: Checkout workspace dependencies
