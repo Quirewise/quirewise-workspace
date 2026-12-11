@@ -396,6 +396,10 @@ CMYK 255 → 黑。像素 golden 50 个、render golden 42 个。
 第 84 轮：旋转文本 quad——pdf 提取记录基线原点与 text-space 线性部分，
 view 0.39.0 的 QwPdfViewCharQuad 增加四角（基线方向 + 上方向，ABI 33）；
 text-rotated 夹具断言 A/B 基线竖直、无水平位移。
+第 87 轮：旋转行分组调查——发现多行旋转文本（多 Tm 段）在提取侧生成
+光栅化图像 run，缺少 text-space 矩阵，无法仅凭 view 层投影区分行；
+单行旋转文本仍有布局字段。尝试的投影/bbox 分组在夹具上不稳定，已回退，
+保持树绿。后续需在 pdf 提取侧记录每个 run 的 text matrix 后再做行分组。
 第 85 轮：ICCBased 灰度 TRC——view 0.40.0 解析 kTRC（恒等/gamma/采样表），
 PCS 亮度经 sRGB 编码；新增 image-icc-gray 夹具：0→黑、128→187、255→白。
 像素 golden 51 个、render golden 43 个。
