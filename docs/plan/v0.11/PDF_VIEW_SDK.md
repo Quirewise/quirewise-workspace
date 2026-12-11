@@ -54,6 +54,10 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 >
 > 第 102 轮：R8 引用计数落地——qw_pdf_view_retain / qw_pdf_view_release，
 > close 等价 release；非原子计数，需单线程 release。
+>
+> 第 103 轮：R10 扩展——release 工作流新增 linux-x64 job（Zig 交叉编译 +
+> CLI 冒烟 + verify_release），并修复 POSIX 共享库符号导出（QWC_API
+> visibility）、zip 可执行位与校验解压权限；windows/linux 两个 job 均通过。
 
 ## 3. 两个截然不同的工作包
 
