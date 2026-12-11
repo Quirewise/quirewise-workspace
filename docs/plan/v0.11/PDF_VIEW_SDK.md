@@ -400,6 +400,9 @@ text-rotated 夹具断言 A/B 基线竖直、无水平位移。
 光栅化图像 run，缺少 text-space 矩阵，无法仅凭 view 层投影区分行；
 单行旋转文本仍有布局字段。尝试的投影/bbox 分组在夹具上不稳定，已回退，
 保持树绿。后续需在 pdf 提取侧记录每个 run 的 text matrix 后再做行分组。
+第 88 轮：旋转行分组落地——view 0.42.0 依据 text-space 矩阵（回退 bbox
+长宽）判定文本方向：竖排按 x 中心、横排按 y 中心聚类；text-rotated-lines
+夹具的两条平行旋转行获得不同 line_id，原有横排行分组保持不变。
 第 85 轮：ICCBased 灰度 TRC——view 0.40.0 解析 kTRC（恒等/gamma/采样表），
 PCS 亮度经 sRGB 编码；新增 image-icc-gray 夹具：0→黑、128→187、255→白。
 像素 golden 51 个、render golden 43 个。
