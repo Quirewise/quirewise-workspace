@@ -90,3 +90,40 @@ code       = 'A'
 相关测试：`libraries/quirewise-pdf-view/tests/pdf_view_test.c`
 （`test_text_line_ids`、`test_char_quads`、`test_rotated_char_quads`、
 `test_rotated_line_ids`、`test_rotated_run_order`）。
+
+
+## 示例代码
+
+### C（`libraries/quirewise-pdf-view/examples/text_layer.c`）
+
+构建树内：
+
+```bash
+cmake --build <build> --target quirewise_text_layer_example
+./quirewise_text_layer_example tests/data/pdf/text-lines.pdf
+```
+
+示例打印每页的 run（`line_id`、文本、基线），并断言 bbox 有序、`line_id`
+非递减；CTest 中注册为 `quirewise_text_layer_example`。
+
+### Python（`quirewise` wheel）
+
+```python
+import quirewise
+
+with quirewise.open_pdf("tests/data/pdf/text-lines.pdf") as pdf:
+    runs = pdf.page_text(0)          # JSON snapshot decoded to dicts
+    for run in runs:
+        print(run["line_id"], run.get("text"), run["bbox"])
+    assert all(runs[i]["line_id"] <= runs[i + 1]["line_id"]
+               for i in range(len(runs) - 1))
+```
+
+`page_text()` 返回与 C 结构同名的字段（`bbox`、`text`、`line_id`、
+`font_size`、`origin_x/y` 等），二进制占位图不进入该列表。
+
+## 已知问题（第 111 轮记录）
+
+在 `text-lines.pdf` 上按“先 `page_text`、后 `page_char_quads`”的顺序调用，
+示例进程出现 `0xC0000005` 访问冲突；仅调用 `page_text` 则正常。需下一轮
+用最小复现隔离（怀疑两次快照共享预算记账或 char-quad 过滤路径）。
