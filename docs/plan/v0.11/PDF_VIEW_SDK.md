@@ -393,6 +393,9 @@ CMYK 255 → 黑。像素 golden 50 个、render golden 42 个。
 第 83 轮：字符 quad 的 source code——view 0.38.0 按 UTF-8 序列与字体宽度
 拆分文本 run，填充 QwPdfViewCharQuad.code；text-lines 断言 A/B/C/D。
 光栅化文本段落仍作为 code=0 的回退。
+第 84 轮：旋转文本 quad——pdf 提取记录基线原点与 text-space 线性部分，
+view 0.39.0 的 QwPdfViewCharQuad 增加四角（基线方向 + 上方向，ABI 33）；
+text-rotated 夹具断言 A/B 基线竖直、无水平位移。
 像素 golden 38 个、render golden 30 个（含 SAVE/RESTORE）。
 render 0.27.0 在文本显示时按 FontMatrix×字号×文本矩阵×CTM 内联解释字形，
 raster 0.23.0 增加 Type3 夹具（单位方形字形）；像素 golden 25 个。
