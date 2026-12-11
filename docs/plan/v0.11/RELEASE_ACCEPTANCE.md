@@ -199,3 +199,40 @@ macos       completed success
 ### 结论
 
 **通过**：四平台构建、冒烟、`verify_release` 全绿；版本、清单、SBOM 与校验和一致。
+
+## 13. 0.12.0 发布验收（2026-12-11，第 124 轮）
+
+0.12.0 汇总第 118–123 轮：
+
+- **健壮性**：fuzz 发现的 ICC 图像尺寸不一致堆损坏已修复
+  （`pixels*components <= payload_size` 前置校验 + 未编码图像跳过）；
+  新增 view 与 raster 两套确定性变异冒烟并纳入 CI；
+- **JP2**：CMYK 形态最小码流夹具锁定 `UNSUPPORTED`；
+- **ICC**：mBA A 曲线、RGB mAB（矩阵）等收尾；
+- 版本、清单、SBOM、校验和同步至 0.12.0。
+
+### 本地（Windows）
+
+| 步骤 | 结果 |
+|---|---|
+| `build_release.py --flavor native` | rc=0（含 CTest） |
+| `build_release.py --flavor full` | rc=0（含 CTest） |
+| `verify_release.py dist/0.12.0/win-x64` | **verification passed** |
+| `verify_release.py dist/0.12.0/win-x64/full` | **verification passed** |
+
+### 四平台 CI
+
+运行 `48895439987`（`flavor=both`）：
+
+```
+windows     completed success
+linux       completed success
+linux-arm64 completed success
+macos       completed success
+```
+
+日志确认产物为 `quirewise-0.12.0-*`（wheel/zip/CLI 冒烟）。
+
+### 结论
+
+**通过**：四平台构建、冒烟与 `verify_release` 全绿；健壮性修复进入发布。
