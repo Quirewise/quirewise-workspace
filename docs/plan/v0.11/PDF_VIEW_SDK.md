@@ -62,6 +62,10 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 > 第 104 轮：R10 再扩展——macos-arm64 job（构建 + CLI 冒烟 + 校验）；
 > 修复 macOS 静态库合并（改用 xcrun libtool -static）。windows、
 > linux、macos 三个 job 同时通过。
+>
+> 第 105 轮：ICC mAB A 曲线——支持输入曲线（16 位表）、B 曲线可选、
+> 修正 CLUT 精度字节偏移；新增 A 曲线夹具证明确实走 ICC 路径（白色角
+> 变绿、A 曲线反相）。像素 golden 58 个、render golden 50 个。
 
 ## 3. 两个截然不同的工作包
 
