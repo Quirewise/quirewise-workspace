@@ -445,7 +445,10 @@ render golden 48 个。
 夹具：内容流先 CD(y=40) 后 AB(y=10)，文本层输出 AB、CD。
 第 99 轮：文本层文档固化——新增 docs/plan/v0.11/TEXT_LAYER.md，明确
 run/char quad 结构、行分组与行内排序不变量、旋转示例、回退规则与限制；
-发布工作流增加夜间 schedule（native 构建 + 校验，full 跳过）。像素 golden 55 个、
+发布工作流增加夜间 schedule（native 构建 + 校验，full 跳过）。
+第 100 轮：ICC mBA（lut8Type）——view 0.48.0 解析 mBA 的 B 表（可选
+256 项）与 8 位 CLUT，Lab/XYZ PCS 复用；新增 image-icc-mba 夹具：
+白角转白、其余转黑。像素 golden 57 个、render golden 49 个。像素 golden 55 个、
 render golden 47 个。
 第 85 轮：ICCBased 灰度 TRC——view 0.40.0 解析 kTRC（恒等/gamma/采样表），
 PCS 亮度经 sRGB 编码；新增 image-icc-gray 夹具：0→黑、128→187、255→白。
