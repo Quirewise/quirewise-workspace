@@ -418,7 +418,10 @@ image-calgray 夹具：gamma 0.5 使 128 提升到约 219。像素 golden 54 个
 release-build 期间又发现 py -3.13 的 uild 模块不可用：wheel 构建改用
 当前（re-exec 后）解释器的 sys.executable，并把能力探测收紧为检查
 build.__file__。最终 release-build 在 GitHub Actions 上从构建到
-verify_release 全流程成功。像素 golden 55 个、
+verify_release 全流程成功。
+第 93 轮：发布工作流 flavor 输入——release-build 增加 both/native/full
+选择，可用 native-only 快速验证（脚本侧仍保持完整构建能力）。
+JPX 4 通道 CMYK 需要解码第 4 个分量并新增页面类型，本轮未动。像素 golden 55 个、
 render golden 47 个。
 第 85 轮：ICCBased 灰度 TRC——view 0.40.0 解析 kTRC（恒等/gamma/采样表），
 PCS 亮度经 sRGB 编码；新增 image-icc-gray 夹具：0→黑、128→187、255→白。
