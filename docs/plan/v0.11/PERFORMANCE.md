@@ -151,3 +151,36 @@ QwReadOptions.text_only
 2. 检查是否对每个 block 做了重复的 bbox/坐标格式化或临时分配；
 3. 若文本层已足够，考虑 txt 路径直接流式写出，避免构建完整 IR 文本视图；
 4. 目标：`read --text` 从 9.2 s 降到 1 s 量级。
+
+## 12. 写阶段实测与发现（第 129 轮）
+
+在 CLI 内加计时（CPU 时间）后：
+
+| 阶段 | CPU 时间 |
+|---|---|
+| `qw_read`（含 80 页提取与 IR 构建） | 0.47 s |
+| `qw_write("txt")` | **0.008 s** |
+| CLI 总挂钟时间 | **≈ 7.8–8.4 s** |
+
+写阶段 CPU 只有 8 ms，但挂钟仍有 ~8 s，说明耗时不在解析/扩展/写出计算，
+而在**等待型 I/O**（最可能是输出 sink 的逐次写入/刷新，或输入读取的
+系统调用开销）。
+
+本轮尝试但**回退**的两个实验：
+
+1. txt writer 直接消费 Fixed 视图（绕过 Fixed→Flow 投影）：写出降到 6 ms，
+   但 CLI 挂钟不变，且换行粒度变粗（每个 run 一行），已回退；
+2. `qw_read` 对 seekable 源也一次性缓冲（保留，core 0.11.0）：行为更一致，
+   但未改变挂钟。
+
+结论：下一步必须在 **wall-clock 层面**（而不是 `clock()`）给
+`qw_cli_open_source` / sink 写入 / `qw_cli_finish_sink` 加计时，定位
+~8 s 的系统调用/等待来源。
+
+## 13. 下一步（第 130 轮）
+
+1. 用 `QueryPerformanceCounter` 或 `GetTickCount64` 给 CLI 的
+   open_source / read / write / finish_sink 打点；
+2. 检查 `qw_sink_file` 是否对每次 write 直接调用 `WriteFile`（无缓冲）；
+3. 若确认，给文件 sink 加用户态缓冲（如 64 KiB），一次性刷盘；
+4. 复测并更新本文件。
