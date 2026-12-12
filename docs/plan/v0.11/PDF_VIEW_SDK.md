@@ -187,6 +187,20 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 >
 > 第 139 轮：发布 0.13.0（四平台 CI 全绿）；修正 core 版本字符串由
 > CMake 注入（core 0.17.0），下一版 `--version` 不再显示 core 0.5.0。
+>
+> 第 143 轮：纯文本 PDF 渲染空白修复（`simple-tounicode.pdf`，三方叠加）：
+> ① `pdf_glyph.c` 的 `find_table` 只认 `0x00010000`/`OTTO`，Apple 旧
+> TrueType 标记 `true`/`typ1` 的字体整体被判不可用 → gid 恒 0；
+> ② cmap 只读 Windows（3,1）/（3,10）与 Unicode（0,*），忽略 Macintosh
+> （1,0）format 0 字节表，而该子集字体只有这张表；
+> ③ render 仅在“可打印 UTF-8 非空”时才发 TEXT op，字符码 0x01–0x0B 的
+> run 被整条丢弃（`text=""` 但字形可画）。修复后 gid 1–11 正确解析、
+> 六条 TEXT op 全部发出，光栅得 453 个非背景像素，包围盒
+> `58,72–178,86` 与 MuPDF（AA 关，`57,72–178,86`）一致。
+> 回归：`pdf_glyph_test` 用合成 sfnt 覆盖 `true`+Mac cmap 与
+> Unicode 优先级；`pdf_raster_test` 断言该夹具非空白；像素 golden
+> 更新为 `nonbg=453`。版本：pdf 0.16.0、pdf-render 0.42.0、
+> pdf-raster 0.57.0。
 
 ## 3. 两个截然不同的工作包
 
