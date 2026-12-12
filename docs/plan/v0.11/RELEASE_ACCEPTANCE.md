@@ -236,3 +236,26 @@ macos       completed success
 ### 结论
 
 **通过**：四平台构建、冒烟与 `verify_release` 全绿；健壮性修复进入发布。
+
+## 14. 0.13.0 发布验收
+
+- `VERSION` = 0.13.0；本地 `win-x64` native/full 构建与
+  `verify_release.py` 均通过；
+- CI run `48916714879`：**windows / linux / linux-arm64 / macos 四平台全绿**；
+- 产物：`quirewise-0.13.0-win-x64` / `linux-x64` / `linux-arm64` /
+  `macos-arm64`，含 native 与 full 变体、Python wheel、Zig 包、SBOM、
+  SHA256SUMS。
+
+### 本轮包含的行为变化
+
+- `read --text`：8.8 s → ~0.45 s（字面量分配修复）；
+- `read --json --no-glyph-images`：12.8 s/120.5 MB → 1.27 s/19.1 MB；
+- `read --json` 仍为完整 IR（含字形回退图）；
+- 新增 `cli_text_scale` 回归测试。
+
+### 修正项
+
+0.13.0 的 CLI 版本输出会显示 `core 0.5.0`：`QW_CORE_VERSION_STRING` 是
+`base.h` 里的硬编码常量，未跟随包版本。已在 0.17.0 改为由 CMake
+`PROJECT_VERSION` 注入（`target_compile_definitions`），下一版输出
+将显示正确的 core 版本。

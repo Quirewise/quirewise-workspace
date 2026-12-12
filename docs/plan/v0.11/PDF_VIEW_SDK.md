@@ -176,6 +176,9 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 > 第 138 轮：新增 `--no-glyph-images`（`QwReadOptions.skip_glyph_images`）。
 > big.pdf 的 JSON 从 12.8 s/120.5 MB 降到 1.27 s/19.1 MB；规模测试同时
 > 断言无 image 块、<8 MB。
+>
+> 第 139 轮：发布 0.13.0（四平台 CI 全绿）；修正 core 版本字符串由
+> CMake 注入（core 0.17.0），下一版 `--version` 不再显示 core 0.5.0。
 
 ## 3. 两个截然不同的工作包
 
