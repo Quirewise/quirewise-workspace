@@ -213,3 +213,32 @@ report/metrics、警告收集、sink flush 上的差异；也需要确认
 
 > 注意：本轮未能定位到具体等待点，暂不提交行为改动；core 0.11.0
 > （统一缓冲输入）保留。
+
+## 15. 第 131 轮：定位到 `qw_document_free()`（arena 释放）
+
+在 CLI 里加清理阶段打点后：
+
+```
+TIMING before cleanup t=0.570
+TIMING after report   t=0.570     # qw_report_destroy 很快
+TIMING after cleanup  t=7.930     # qw_document_free
+```
+
+即：**~7.4 s 花在 `qw_document_free()`**，与 report、sink、输入源均无关。
+
+`qw_document_free()` 只做 `qw_arena_destroy(document->arena)`；说明该文档的
+arena 里存在**大量小块**（逐块 `free` 耗时线性于块数）。文本提取路径在
+`text_only` 下虽然跳过了字形 PNG，但仍可能为每个字符/块分配临时对象。
+
+对照：探针进程总耗时 ~16 s（内存源 + 文件源两遍），此前只测了
+read/write 两段，未把释放计入。
+
+## 16. 下一步（第 132 轮）
+
+1. 在 arena 销毁前打印 `block` 数量与 `bytes`（arena 统计）；
+2. 检查 pdf provider 在 `text_only` 下每页的临时分配（UTF-8、宽度、路径）；
+3. 优化方向：
+   - 增大 provider 的 arena block_size；
+   - 复用临时缓冲（按页重置的小 arena）；
+   - 或让 IR 直接引用源页码/偏移，减少逐块字符串复制；
+4. 目标：`read --text` 从 ~8 s 降到 1 s 以内。
