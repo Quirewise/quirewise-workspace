@@ -320,3 +320,29 @@ ARENA_TRACE size=44154 off=0x783cf
    “同 document + 同流对象”缓存；
 2. 确认重复调用的调用者（`qw_pdf_load_font` / ToUnicode / 宽度表）；
 3. 修复后复测：期望 44 MB/页 → 几十 KB/页，`read --text` ≤1 s。
+
+## 22. 第 135 轮：再归因到 `qw_pdf_append_content`
+
+在 `qw_pdf_stream_decode` 包装层打印 caller 偏移并符号化：
+
+```
+DECWRAP caller=0x78b8c  stream=...
+→ qw_pdf_append_content + 0xaa
+```
+
+即真正重复调用的是 **`qw_pdf_append_content`**（页面内容/Form 内容拼接），
+每页约 1000 次、每次解码一个 44 KB 流。`qw_pdf_append_content` 只在
+**页面加载路径**调用（3 个调用点），因此猜测是页面/资源的加载在某处
+被反复触发（每 run ~2 次），而不是 ToUnicode。
+
+本轮同时加了 **ToUnicode CMap 文档级缓存**（`pdf_encoding.c`），但实测
+`read --text` 仍 ~8.8 s，说明主因是内容流重复解码，不是 ToUnicode。
+
+## 23. 下一步（第 136 轮）
+
+1. 给 `qw_pdf_append_content` 的三个调用点各加调用计数/调用者偏移，
+   找出“每页 ~1000 次”的上游（很可能在 `qw_pdf_page()` 或资源解析中
+   每次调用都重新 load 页面）；
+2. 页面/内容解码结果应在 `QwPdfDocument` 上缓存（类似 `stream_decoded`
+   标记），避免重复 inflate；
+3. 修复后复测并更新本文件。
