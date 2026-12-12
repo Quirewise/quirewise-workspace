@@ -259,3 +259,18 @@ macos       completed success
 `base.h` 里的硬编码常量，未跟随包版本。已在 0.17.0 改为由 CMake
 `PROJECT_VERSION` 注入（`target_compile_definitions`），下一版输出
 将显示正确的 core 版本。
+
+## 15. R10 平台矩阵证据（0.13.0）
+
+CI run `48916714879` 日志摘录：
+
+| 平台 | 构建行 | 验证 |
+|---|---|---|
+| win-x64 | `Quirewise 0.13.0 (win-x64, native, zig x86_64-windows-gnu)` | verify_release 通过 |
+| linux-x64 | `Quirewise 0.13.0 (linux-x64, native, zig x86_64-linux-gnu)` | verify_release 通过 |
+| linux-arm64 | `Quirewise 0.13.0 (linux-arm64, native)` | verify_release 通过 |
+| macos-arm64 | `Quirewise 0.13.0 (macos-arm64, native)` | verify_release 通过 |
+
+四个平台均运行 CLI 冒烟（版本、读取、文本输出）。本期矩阵覆盖 **四个桌面
+平台**；iOS / Android 需独立立项（NDK/Xcode 工具链与产物形态不同），
+不计入 R10 的缺口。
