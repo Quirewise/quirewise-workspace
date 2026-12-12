@@ -102,3 +102,28 @@ PNG。这解释了 220 ms/页 的开销。
 `read --text` 的 23 s 已定位为**逐字符 glyph 光栅化 + PNG 编码**，与页数
 线性相关（~220 ms/页）。下一步用“按输出目标裁剪 + 惰性编码”把文本路径
 的图像块开销去掉，并保留 JSON 路径的完整性。
+
+## 8. 优化结果（第 127 轮）
+
+实现正式的 `text_only` 选项链路：
+
+```
+QwReadOptions.text_only
+  → pdf provider: qw_pdf_extract_text_ex(..., QW_PDF_TEXT_SKIP_GLYPH_IMAGES)
+  → 跳过 Type3 / TrueType / CFF 字形的光栅化
+```
+
+| 指标 | 优化前 | 优化后 |
+|---|---|---|
+| 80 页提取（pdf 层） | 7,001 ms，180,000 图像块 | **369 ms，0 图像块** |
+| CLI `read --text` | 23,224 ms | **9,213 ms** |
+| CLI `read --json`（保持完整） | — | 37,327 ms / 120 MB |
+
+`read --text` 仍剩 ~9 s，说明剩余开销在 IR 构建 / txt 写出 / 启动之外的
+中间层；下一轮继续拆分 CLI 侧阶段。
+
+## 9. 下一步
+
+1. 给 CLI `read --text` 加阶段计时（provider 返回后到写出完成）；
+2. 若 IR 构建占主导，评估 text 路径直接使用 pdf 层 runs（绕过 IR 图像块）；
+3. 保持 `--json` 的完整语义不变。

@@ -129,6 +129,10 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 > 第 126 轮：性能热点定位——`read --text` 23 s 源于逐字符 glyph
 > 光栅化为 PNG（80 页约 18 万个块，单页 2250 图像 / 495 文本），
 > 耗时线性（~220 ms/页）。下一步按输出目标裁剪图像块。
+>
+> 第 127 轮：正式 `text_only` 选项——`QwReadOptions.text_only` →
+> `qw_pdf_extract_text_ex(SKIP_GLYPH_IMAGES)`，跳过 Type3/TTF/CFF 字形
+> 光栅化。80 页提取 7.0 s → 0.37 s；CLI `read --text` 23.2 s → 9.2 s。
 
 ## 3. 两个截然不同的工作包
 
