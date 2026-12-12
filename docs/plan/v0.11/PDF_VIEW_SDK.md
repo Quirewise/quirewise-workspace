@@ -133,6 +133,9 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 > 第 127 轮：正式 `text_only` 选项——`QwReadOptions.text_only` →
 > `qw_pdf_extract_text_ex(SKIP_GLYPH_IMAGES)`，跳过 Type3/TTF/CFF 字形
 > 光栅化。80 页提取 7.0 s → 0.37 s；CLI `read --text` 23.2 s → 9.2 s。
+>
+> 第 128 轮：阶段拆分——提取 0.37 s、`qw_read` 0.47 s，剩余 ≈8.7 s
+> 集中在 IR→txt 写出；下一轮针对 txt writer。
 
 ## 3. 两个截然不同的工作包
 

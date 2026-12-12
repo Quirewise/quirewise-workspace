@@ -127,3 +127,27 @@ QwReadOptions.text_only
 1. 给 CLI `read --text` 加阶段计时（provider 返回后到写出完成）；
 2. 若 IR 构建占主导，评估 text 路径直接使用 pdf 层 runs（绕过 IR 图像块）；
 3. 保持 `--json` 的完整语义不变。
+
+## 10. 阶段拆分（第 128 轮）
+
+用 core API 探针（注册 PDF provider 后）测量 `big.pdf`：
+
+| 阶段 | 耗时 |
+|---|---|
+| pdf 层逐页提取（`extract_text_ex`，skip glyph） | 369 ms |
+| `qw_read`（provider → IR 文档构建） | **465 ms** |
+| CLI 总计 `read --text` | 9,213 ms |
+| 推导：txt 写出阶段 | **≈ 8.7 s** |
+
+即：解析与提取已不再是瓶颈（合计 <1 s），剩余时间几乎全部在
+**IR → txt 写出**（`qw_write(document, "txt", ...)`）。
+
+探针里 `qw_write` 因未设置合适的 view 而返回 `UNSUPPORTED`，但 CLI 同一路径
+成功；差值足以说明写阶段占主导。
+
+## 11. 下一步（第 129 轮）
+
+1. 在 txt writer 内加阶段计时（遍历 blocks / 拼接 / 编码）；
+2. 检查是否对每个 block 做了重复的 bbox/坐标格式化或临时分配；
+3. 若文本层已足够，考虑 txt 路径直接流式写出，避免构建完整 IR 文本视图；
+4. 目标：`read --text` 从 9.2 s 降到 1 s 量级。
