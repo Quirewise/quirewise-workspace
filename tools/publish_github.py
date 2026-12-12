@@ -24,9 +24,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 REPOS = [
     ("quirewise-core", ROOT / "libraries/quirewise-core", "Core IR, provider contract, verbs and containers"),
-    ("quirewise-base", ROOT / "libraries/quirewise-base", "Runtime, compression, crypto, charset and page contract"),
     ("quirewise-txt", ROOT / "libraries/quirewise-txt", "TXT, HTML, Markdown and markup text providers"),
     ("quirewise-pdf", ROOT / "libraries/quirewise-pdf", "PDF reader, writer, encryption and repair"),
+    ("quirewise-pdf-sdk", ROOT / "libraries/quirewise-pdf-sdk", "PDF view + render + raster, one version axis"),
     ("quirewise-office", ROOT / "libraries/quirewise-office", "DOCX/ODT/PPTX/ODP/XLSX/ODS, XLS/CSV/TSV and EML/HWPX"),
     ("quirewise-ebook", ROOT / "libraries/quirewise-ebook", "EPUB/FB2/MOBI/AZW3 and ebook extras"),
     ("quirewise-image", ROOT / "libraries/quirewise-image", "Image codecs and provider"),
