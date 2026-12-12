@@ -242,3 +242,26 @@ read/write 两段，未把释放计入。
    - 复用临时缓冲（按页重置的小 arena）；
    - 或让 IR 直接引用源页码/偏移，减少逐块字符串复制；
 4. 目标：`read --text` 从 ~8 s 降到 1 s 以内。
+
+## 17. 第 132 轮：arena 膨胀来源与 reserve API
+
+arena 统计（单页 `--pages 1-1`）：
+
+```
+ARENA blocks=6    bytes=450576
+ARENA blocks=1091 bytes=78688896   # IR 文档 arena，78.7 MB/页
+```
+
+大块分配（≥32 KiB）：**1078 次 / 54.9 MB**（约 2×512+54），与
+“块向量从 8 开始反复翻倍”的序列一致：`QwFixedBlockBox` 约 6 KiB，
+每次翻倍都在 arena 里留下一份旧数组，最终 ~50 MB/页 → 80 页 5 GB，
+销毁时逐块 free 需要 ~7 s。
+
+本轮改动：
+
+- core 新增 `qw_fixed_page_reserve_blocks(page, count)`，一次性预留块数组；
+- pdf provider 在 `add_fixed_page` 后用 `text.run_count` 预留。
+
+但实测 `read --text` 仍 ~8.8 s，说明**还有第二条膨胀路径**（尚未定位）。
+下一轮需要把 arena 统计临时接到环境变量（不常驻），对比 reserve 前后的
+`blocks/bytes/big`，找出剩余分配来源。
