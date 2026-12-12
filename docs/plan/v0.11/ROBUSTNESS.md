@@ -77,3 +77,31 @@ ICCBASED cmyk decode=0 size=277
 - raster fuzz 冒烟已重新接入 CI（第 123 轮）：3 个夹具 × 60 次变异，
   全部通过；`alpha-fill` 22/38、`bezier-circle` 33/27、
   `image-icc-mab` 35/25（opened/rejected）。
+
+## 显示列表模糊测试（第 140 轮）
+
+新增 `quirewise_pdf_render_fuzz_smoke`（pdf-render 0.41.0）：
+
+- 种子：`text-lines.pdf`、`annot-square.pdf`、`form-text.pdf`；
+- 每个种子 60 次确定性变异（1–4 bit 翻转，偶尔截断）；
+- 变异后通过 `qw_pdf_view_open_memory` 打开，最多解析前 3 页为显示列表；
+- 断言每个 op 的 `size == sizeof(QwPdfRenderOp)`，并释放全部列表/文档。
+
+首次运行结果：
+
+```
+text-lines.pdf: 51 opened, 9 rejected
+annot-square.pdf: 39 opened, 21 rejected
+form-text.pdf: ...
+pdf_render_fuzz: 3 seeds, 60 runs each
+```
+
+通过（0.6 s）。覆盖范围：view 解析 → render 解释 → display-list 释放。
+
+## 模糊测试总览
+
+| 目标 | 测试 | 变异数 |
+|---|---|---|
+| pdf-view | `quirewise_pdf_view_fuzz_smoke` | 3 × 80 |
+| pdf-raster | `quirewise_pdf_raster_fuzz_smoke` | 3 × 60 |
+| pdf-render | `quirewise_pdf_render_fuzz_smoke` | 3 × 60 |
