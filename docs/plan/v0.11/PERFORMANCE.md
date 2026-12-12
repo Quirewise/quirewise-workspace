@@ -265,3 +265,29 @@ ARENA blocks=1091 bytes=78688896   # IR 文档 arena，78.7 MB/页
 但实测 `read --text` 仍 ~8.8 s，说明**还有第二条膨胀路径**（尚未定位）。
 下一轮需要把 arena 统计临时接到环境变量（不常驻），对比 reserve 前后的
 `blocks/bytes/big`，找出剩余分配来源。
+
+## 18. 第 133 轮：reserve 生效但 arena 仍膨胀
+
+开启 `QW_ARENA_STATS=1` 后（单页）：
+
+```
+RESERVE page=0 count=495 capacity=0
+ARENA blocks=1089 bytes=78547568 big=1076 bigbytes=54794184 huge=2
+```
+
+- reserve 确实把块容量从 0 提升到一次预留（否则会是 0→8→16… 的序列）；
+- 但 arena 仍是 **78.5 MB/页**、**1076 次 ≥32 KiB 分配**；
+- 说明大块分配来自**另一条逐项分配的路径**，不是页面块向量（约 2×538，
+  形状像“每项 ~6.4 KiB 的向量反复翻倍”）。
+
+下一轮需要**按分配点归因**：在 `qw_arena_alloc` 里临时记录大分配的
+调用者（`__builtin_return_address(0)`），或用 `QW_ARENA_TRACE=1` 打印
+前 N 个 ≥32 KiB 分配的尺寸，定位是哪个向量/结构体。
+
+## 19. 下一步（第 134 轮）
+
+1. 加 `QW_ARENA_TRACE`（按尺寸打印，带 return address，符号化后定位）；
+2. 找到逐项大分配的结构体后，评估：
+   - 结构体拆分（大块指针化）；
+   - 或在构建入口一次性 reserve；
+3. 目标仍是 `read --text` ≤1 s。
