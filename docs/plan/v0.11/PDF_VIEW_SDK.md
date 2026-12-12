@@ -172,6 +172,10 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 > 第 137 轮：修复后基线（80 页）：read_text 452 ms（51×）、
 > read_json 14.3 s/120 MB、render 59 ms、raster 74 ms；新增
 > `quirewise_cli_text_scale` 回归（600 段 <15 s，当前 0.6 s）。
+>
+> 第 138 轮：新增 `--no-glyph-images`（`QwReadOptions.skip_glyph_images`）。
+> big.pdf 的 JSON 从 12.8 s/120.5 MB 降到 1.27 s/19.1 MB；规模测试同时
+> 断言无 image 块、<8 MB。
 
 ## 3. 两个截然不同的工作包
 

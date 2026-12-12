@@ -418,3 +418,24 @@ arena 44 KB 分配 ×~1000/页
    “无图模式”）；
 2. 复查渲染路径的类似“整页分配”模式；
 3. 把本表作为后续基线（每次发布前复跑）。
+
+## 28. 第 138 轮：`--no-glyph-images`（JSON 的无图模式）
+
+新增 CLI 选项 `--no-glyph-images`，通过 `QwReadOptions.skip_glyph_images`
+传给 PDF provider，在**任意输出模式**下跳过字形光栅化：
+
+| 命令（big.pdf） | 耗时 | 输出大小 |
+|---|---|---|
+| `read --json` | 12,846 ms | 120.5 MB |
+| `read --json --no-glyph-images` | **1,270 ms** | **19.1 MB** |
+| `read --text` | ~450 ms | 0.2 MB |
+
+文本/结构化内容完全保留，只去掉光栅化的字形回退图像。
+
+`cli_text_scale` 同时覆盖该路径：JSON 中不得出现 image 块、大小 <8 MB。
+
+## 29. 下一步
+
+1. 评估把 `--no-glyph-images` 作为 `read --json` 的默认（需兼容性决策）；
+2. 复查 render/raster 是否有同类可按需关闭的光栅回退；
+3. 发布前用本表 + 规模测试作为固定闸门。
