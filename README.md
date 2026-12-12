@@ -3,7 +3,7 @@
 Quirewise 是一个纯 C11、MIT 许可的文档转换工具链，运行时零第三方依赖。
 当前发布版本 **0.9.0**（Zig 交叉编译）：native CLI 覆盖 Linux x64/arm64/
 armv7/riscv64、Windows x64/arm64、macOS x64；full flavor 63 providers 提供
-Windows x64 的全套产物。源码树由 **26 个包**组成，不再包含 `legacy/`、
+Windows x64 的全套产物。源码树由 **27 个包**组成，不再包含 `legacy/`、
 `vendor/`、桥接 shim 或 objcopy。
 
 > 状态：**0.9.0 已发布**。新增自研 AVIF（AV1 帧内）、HEIC（HEVC 帧内）与
@@ -47,7 +47,7 @@ CLI 的 `--providers` 直接由 registry 生成，和运行时注册保持一致
 
 ## 包结构
 
-26 个包，均为独立 git 仓库：
+27 个包，均为独立 git 仓库：
 
 | 层 | 包 | 职责 |
 |---|---|---|
@@ -55,6 +55,7 @@ CLI 的 `--providers` 直接由 registry 生成，和运行时注册保持一致
 | 基础 | `base` | runtime、status、compression、crypto、charset、page contract |
 | Native | `txt` | TXT/HTML/Markdown + RTF/AsciiDoc/LaTeX/Org/RST/Textile/Typst/MediaWiki/Man |
 | Native | `pdf` | PDF 读写、加密、R3、字体/CJK |
+| Native | `pdf-sdk` | 应用层 PDF 栈：`view`（句柄/文本层）+ `render`（显示列表）+ `raster`（RGBA8），一仓三库一版本 |
 | Native | `office` | DOCX/ODT/PPTX/ODP/XLSX/ODS + XLS/CSV/TSV + EML/HWPX |
 | Native | `ebook` | EPUB/FB2/MOBI/AZW3 + MDX/HTMLZ/TXTZ/PMLZ |
 | 扩展 | `image` | 62 种图像读（含 AVIF/HEIC/JXL 自研解码）、20 种写 |

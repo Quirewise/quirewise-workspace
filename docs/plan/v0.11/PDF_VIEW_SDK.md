@@ -202,6 +202,19 @@ R3 被标为“主路径”、R2 为“回退路径”，意味着应用层要�
 > 更新为 `nonbg=453`。版本：pdf 0.16.0、pdf-render 0.42.0、
 > pdf-raster 0.57.0。
 
+> 第 144 轮：**三仓合并（0.60.0）**。`quirewise-pdf-view` / `-render` / `-raster`
+> 合并为 [`quirewise-pdf-sdk`](https://github.com/Quirewise/quirewise-pdf-sdk)，
+> 代码位于 `view/`、`render/`、`raster/` 子目录，三条 git 历史完整导入。
+> 依据：三仓同日（2026-12-09）创建，四天内 68/62/61 次提交、59/42/57 个版本，
+> 锁步演进；测试夹具 144 个中 62 个是重复副本；仓内只有一个消费者（dist 的
+> C API 聚合层），对外也只交付一个 C API / 一个 Python 模块。
+> 合并后：一个版本轴（`version.cmake` 的 `QUIREWISE_PDF_SDK_VERSION`）、
+> 一次 CI、一个下游 pin；**三套 ABI 不变**（view 33、render 22 / 显示列表 20、
+> raster 3），安装仍产出三套 CMake 包（`QuirewisePdfView/Render/Raster`），
+> `find_package` 用法不变。`quirewise-pdf` 因消费者与内部 ABI 契约不同保持独立。
+> 原三仓已归档并在 README 标注去向；dist 与 LumaLeaf 的 pin 各自从 3 条降为 1 条
+> （LumaLeaf 的 14 个 pin → 12 个）。dist 版本推进到 **0.15.0**（0.14.1 产物不变）。
+
 ## 3. 两个截然不同的工作包
 
 ### 包 A：句柄与契约层（M0–M2 可交付）

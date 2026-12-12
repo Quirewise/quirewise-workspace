@@ -112,7 +112,7 @@ media、office、page 六处）。
 
 ## 5. 收口（2026-12-08）
 
-四个阶段全部完成，位于严格 DAG 上的 28 个仓库都直接依赖 quirewise-types：
+四个阶段全部完成，位于严格 DAG 上的仓库都直接依赖 quirewise-types（2026-12-12：PDF 的 view/render/raster 三仓合并为 quirewise-pdf-sdk，包数 29 → 27）：
 
 | 阶段 | 结果 |
 |---|---|
