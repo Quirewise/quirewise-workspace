@@ -291,3 +291,32 @@ ARENA blocks=1089 bytes=78547568 big=1076 bigbytes=54794184 huge=2
    - 结构体拆分（大块指针化）；
    - 或在构建入口一次性 reserve；
 3. 目标仍是 `read --text` ≤1 s。
+
+## 20. 第 134 轮：分配点归因
+
+用 `QW_ARENA_TRACE=1` 打印 ≥32 KiB 分配的 `caller - image_base`，再用
+`nm -n` 映射符号：
+
+```
+ARENA_TRACE size=44154 off=0x783cf
+→ qw_pdf_stream_decode_impl + 0x915
+```
+
+即：**每页约 1000 次重复调用 `qw_pdf_stream_decode_impl`，每次分配
+44,154 字节**（正好是某个流的解码长度），合计 ~44 MB/页，与 arena
+~78 MB/页 的规模吻合。
+
+同时 `GROW` 轨迹显示块向量 reserve 已生效（`item=296 needed=495`），
+其余 `item=120 needed=1 capacity=0` 是每块首次 push 的小分配，不是问题。
+
+### 结论
+
+瓶颈是**同一个 44 KB 流被反复解码**（很可能随字符/字宽查找触发），
+属于缺少文档级缓存，而不是块向量膨胀。
+
+## 21. 下一步（第 135 轮）
+
+1. 在 `qw_pdf_stream_decode_impl` 或其上层的字体/CMap 查找处加
+   “同 document + 同流对象”缓存；
+2. 确认重复调用的调用者（`qw_pdf_load_font` / ToUnicode / 宽度表）；
+3. 修复后复测：期望 44 MB/页 → 几十 KB/页，`read --text` ≤1 s。
