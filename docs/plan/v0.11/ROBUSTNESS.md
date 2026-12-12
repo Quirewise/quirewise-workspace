@@ -105,3 +105,17 @@ pdf_render_fuzz: 3 seeds, 60 runs each
 | pdf-view | `quirewise_pdf_view_fuzz_smoke` | 3 × 80 |
 | pdf-raster | `quirewise_pdf_raster_fuzz_smoke` | 3 × 60 |
 | pdf-render | `quirewise_pdf_render_fuzz_smoke` | 3 × 60 |
+
+## 并发引用计数（第 141 轮）
+
+pdf-view 0.59.0：
+
+- `QwPdfViewDoc.refcount` 改为 `atomic_int`，`qw_pdf_view_retain/release`
+  可在**不同线程**调用；`allocated` 快照预算计数改为 `atomic_size_t`，
+  快照可在任意线程释放；
+- 头部契约更新：持有一份引用的线程可并发做只读页面查询；
+- 测试 `test_reference_count_threads`：4 线程 × 40 次
+  retain → page_count/page_info → release，主线程随后释放最后引用；
+  Windows 用 `CreateThread`，POSIX 用 `pthread`。
+
+CTest：`quirewise_pdf_view_test` 通过（0.55 s）。

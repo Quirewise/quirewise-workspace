@@ -12,7 +12,7 @@
 | R5 文本层（line_id/quad） | **完成** | `qw_pdf_view_page_text`（runs + `line_id`）、`qw_pdf_view_page_char_quads`（`code` + 四角 + 行内排序）；`TEXT_LAYER.md`；5 个文本夹具 | 双向文本/跨 run 合并未做 |
 | R6 outline/link/元数据 | **完成（v1）** | outline、page links、named dest、`/PageLabels`、viewer prefs 均已解析 | 无 |
 | R7 加密三态 | **完成** | `LOCKED` / `UNLOCKED` + `WRONG_PASSWORD`（`qw_pdf_view_unlock`）；V5/R5/R6、AES/RC4 | 无 |
-| R8 线程与生命周期 | **部分** | 契约：arena 非线程安全、构建后只读可并发读；单句柄 `close` | 无显式引用计数 / 多句柄共享同一文档 |
+| R8 线程与生命周期 | **完成** | arena 非线程安全、构建后只读可并发读；引用计数为 `atomic_int`，retain/release 可跨线程；快照预算计数为 `atomic_size_t`；`test_reference_count_threads` 用 4 线程 × 40 次 并发 retain/查询/release 验证 | ✅ pytest |
 | R9 handle 级预算 | **完成（内部）** | `QwLimits` + 每个快照的 `reserved` 计费（page_text/images/annotations/links） | 无公开的“剩余预算”查询 |
 | R10 预编译矩阵 | **部分** | **win-x64 / linux-x64 / macos-arm64**（三个 CI job 均完成构建 + CLI 冒烟 + verify_release）；CLI、C SDK、Python wheel、Zig 包 | 无 iOS/Android 与 linux-arm64 |
 | R11 二进制传输 | **完成** | C API 指针 + 长度，无 JSON/base64 | 无 |
@@ -26,7 +26,7 @@
 ## 汇总
 
 - **完成**：R1–R7、R9、R11–R17（15 项，其中 R4/R9 有“仅内部”备注）
-- **部分**：R8（引用计数）、R10（平台矩阵）
+- **部分**：R10（平台矩阵）
 - **限制**：JPX 4 通道 CMYK（已记录为已知限制，不在 R1–R17；
   `cmyk_4comp_8x8.j2k` 夹具锁定 `UNSUPPORTED` 错误码）
 - **缺失**：无
