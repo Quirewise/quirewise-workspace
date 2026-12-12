@@ -184,3 +184,32 @@ QwReadOptions.text_only
 2. 检查 `qw_sink_file` 是否对每次 write 直接调用 `WriteFile`（无缓冲）；
 3. 若确认，给文件 sink 加用户态缓冲（如 64 KiB），一次性刷盘；
 4. 复测并更新本文件。
+
+## 14. 第 130 轮：排除内存/文件源与 sink 后的剩余疑点
+
+实验（同一 `big.pdf`，80 页）：
+
+| 路径 | 结果 |
+|---|---|
+| 探针：内存源 `qw_read` | 0.49 s |
+| 探针：`qw_source_file` + `qw_read` | **0.48 s**（open 0.0 s） |
+| CLI `--text` 输出到文件 | ~8.0 s |
+| CLI `--text` 输出到 stdout | ~8.0 s |
+| CLI `--pages 1-1` | 0.12 s |
+| CLI 内部 `clock()` 打点 | read 0.47 s、write 0.008 s |
+
+结论：
+
+1. **输入源与 sink 都不是原因**（文件源探针同样 0.48 s，stdout 也一样慢）；
+2. CLI 内部 CPU 时间只有 0.48 s，但挂钟 ~8 s，且随页数线性增长
+   （~100 ms/页）；
+3. 说明每页存在**不在 CPU 计时内的等待**，且只在 CLI 进程里出现，
+   探针同路径没有。
+
+下一步必须用**挂钟高精度计时**（Windows `QueryPerformanceCounter`，
+或在 CLI 里 `GetTickCount64`）分页打点，并对比 CLI 与探针在
+report/metrics、警告收集、sink flush 上的差异；也需要确认
+`clock()` 在 MinGW 下是否只统计了部分线程/用户态时间。
+
+> 注意：本轮未能定位到具体等待点，暂不提交行为改动；core 0.11.0
+> （统一缓冲输入）保留。
