@@ -340,3 +340,15 @@ render `8e28bfc`、cli `797ce50`、core `6ccc258`）。
 `simple-tounicode.pdf` 经 LumaLeaf 的 `qwv_*` shim（本机构建 DLL）得 453 暗像素、
 bbox `(58,72,178,86)`，与 MuPDF（`-A 0`）一致；LumaLeaf `native` CI run
 `48942025937` 的 windows-x64 / linux-x64 均通过。
+
+### 四平台 CI
+
+tag `v0.14.1`：
+
+| workflow | 运行 | 结果 |
+|---|---|---|
+| `release-build` | `48943667925` | **success**（windows / linux / linux-arm64 / macos） |
+| `zig-release` | `48943667946` | **success**（7 个 CLI 目标 + release） |
+
+GitHub Release `v0.14.1` 含 7 个跨平台 CLI 附件；产物冒烟
+`quirewise 0.14.1 (core 0.17.0, ir schema 1.0)`。
