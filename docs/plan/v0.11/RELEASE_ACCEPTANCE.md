@@ -274,3 +274,34 @@ CI run `48916714879` 日志摘录：
 四个平台均运行 CLI 冒烟（版本、读取、文本输出）。本期矩阵覆盖 **四个桌面
 平台**；iOS / Android 需独立立项（NDK/Xcode 工具链与产物形态不同），
 不计入 R10 的缺口。
+
+## 16. 0.14.0 发布验收
+
+- `VERSION` = 0.14.0，tag `v0.14.0`；
+- 本地 `win-x64` native/full 构建与 `verify_release.py` 均通过；
+- CI（tag 触发）：
+
+| workflow | 运行 | 结果 |
+|---|---|---|
+| release-build | `48933706704` | **success**（release job + 8 个 cli-matrix 目标） |
+| zig-release | `48933706694` | **success**（windows / linux / linux-arm64 / macos） |
+
+release-build 覆盖的 CLI 目标：win-x64、win-arm64、linux-x64、linux-arm64、
+linux-armv7、linux-riscv64、macos-x64（另含 release 汇总 job）。
+
+### 版本字符串验证
+
+0.14.0 的 CLI 冒烟输出：
+
+```
+quirewise 0.14.0 (core 0.17.0, ir schema 1.0)
+```
+
+确认上一轮修复生效：core 版本由 CMake `PROJECT_VERSION` 注入，不再是
+硬编码的 `core 0.5.0`。
+
+### 产物
+
+`win-x64` 下含 `cli/`、`c/`、`python/`、`zig/` 与 `full/`；
+组件 commit 记录在 `manifest.json`（pdf `01ba4e8`、view `f6b21d1`、
+render `8e28bfc`、cli `797ce50`、core `6ccc258`）。
