@@ -305,3 +305,38 @@ quirewise 0.14.0 (core 0.17.0, ir schema 1.0)
 `win-x64` 下含 `cli/`、`c/`、`python/`、`zig/` 与 `full/`；
 组件 commit 记录在 `manifest.json`（pdf `01ba4e8`、view `f6b21d1`、
 render `8e28bfc`、cli `797ce50`、core `6ccc258`）。
+
+## 17. 0.14.1 发布验收（2026-12-12）
+
+0.14.1 是补丁版：修复纯文本 PDF 光栅空白（第 143 轮），不引入新格式能力。
+
+- `VERSION` = 0.14.1，tag `v0.14.1`；
+- 本地 `win-x64` native/full 构建与 `verify_release.py` 均通过；
+- CLI 冒烟：`quirewise 0.14.1 (core 0.17.0, ir schema 1.0)`，full 63 providers。
+
+| 步骤 | 结果 |
+|---|---|
+| `build_release.py --flavor native` | rc=0，CTest **99/99** |
+| `verify_release.py dist/0.14.1/win-x64` | **verification passed** |
+| `build_release.py --flavor full` | rc=0，CTest **144/144** |
+| `verify_release.py dist/0.14.1/win-x64/full` | **verification passed** |
+
+### 本轮包含的行为变化
+
+- `quirewise-pdf` 0.16.0：sfnt 探测接受 Apple 旧标记 `true`/`typ1`；cmap 增加
+  Macintosh (1,0) format 0 与 format 6，Unicode 子表优先、Mac 兜底；
+- `quirewise-pdf-render` 0.42.0：字符码无可打印 UTF-8 时仍发出 TEXT op；
+- `quirewise-pdf-raster` 0.57.0：`simple-tounicode.pdf` 像素 golden
+  `nonbg=0` → `nonbg=453`，新增非空白回归；README 删除过时的“暂不支持”清单。
+
+### 产物与校验
+
+组件 commit：pdf `da0ec66`、render `6ddf436`、raster `01c783f`、view
+`f6b21d1`、cli `797ce50`、core `6ccc258`。产物大小与 SHA-256 见
+[V0.14.1_RELEASE_2026-12-12.md](../../reports/V0.14.1_RELEASE_2026-12-12.md)。
+
+### 交叉验证
+
+`simple-tounicode.pdf` 经 LumaLeaf 的 `qwv_*` shim（本机构建 DLL）得 453 暗像素、
+bbox `(58,72,178,86)`，与 MuPDF（`-A 0`）一致；LumaLeaf `native` CI run
+`48942025937` 的 windows-x64 / linux-x64 均通过。
